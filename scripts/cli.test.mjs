@@ -11,7 +11,13 @@ const root = path.resolve(import.meta.dirname, '..')
 const cli = path.join(root, 'cli/oceancn.mjs')
 const index = await readFile(path.join(root, 'apps/docs/public/r/index.json'), 'utf8')
 const temporary = await mkdtemp(path.join(os.tmpdir(), 'oceancn-cli-'))
-const server = createServer((_, response) => response.end(index))
+const skill = await readFile(path.join(root, 'apps/docs/public/r/skill.md'), 'utf8')
+const page = await readFile(path.join(root, 'apps/docs/public/r/react/docs/button.md'), 'utf8')
+let guide = skill // null: a registry that has none
+const server = createServer((request, response) => {
+  if (request.url === '/skill.md') return guide ? response.end(guide) : response.writeHead(404).end()
+  response.end(request.url.endsWith('/docs/button.md') ? page : index)
+})
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
 const registry = `http://127.0.0.1:${server.address().port}`
 after(async () => {
@@ -29,6 +35,7 @@ if (args.includes('init')) {
   fs.writeFileSync('components.json', JSON.stringify({ tailwind: { css }, aliases: { components: '@/components', ui: '@/components/ui' } }))
   if (process.env.INIT_FAILS) process.exit(1)
 }
+if (process.env.FONT && args.includes(process.env.FONT_IN)) fs.writeFileSync('src/index.css', process.env.FONT + fs.readFileSync('src/index.css', 'utf8'))
 if (args.includes('add') && args.includes('--yes')) {
   fs.mkdirSync('src/components/ui', { recursive: true })
   for (const name of args.filter((a) => a.startsWith('http')).map((a) => path.basename(a, '.json')).concat('button')) {
@@ -64,7 +71,7 @@ async function project(files) {
       child.stderr.on('data', (chunk) => (output += chunk))
       child.on('close', (code) => resolve({ code, output }))
     })
-  return { read, run }
+  return { directory, read, run }
 }
 
 const vite = {
@@ -128,6 +135,18 @@ test('sets up an empty Vite project, then adds the theme and the component', asy
     'npx -y shadcn@latest init -b base -p nova -y --no-monorepo',
     `npx -y shadcn@latest add ${registry}/react/theme.json ${registry}/react/card.json --yes --overwrite`,
   ])
+})
+
+test('leaves out the font that shadcn brings, unless the project already had it', async () => {
+  const fonts = ['@import "@fontsource-variable/geist";\n', "\n@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap');\n\n"]
+  for (const env of [{ FONT: fonts[0], FONT_IN: 'init' }, { FONT: fonts[1], FONT_IN: 'add' }]) {
+    const { read, run } = await project(vite)
+    await run(['add', 'card'], env)
+    assert.match(await read('src/index.css'), /^@import "tailwindcss";\nbody/)
+  }
+  const { read, run } = await project({ ...vite, 'src/index.css': fonts[0] })
+  await run(['add', 'card'])
+  assert.ok((await read('src/index.css')).includes(fonts[0]))
 })
 
 test('moves the styles of the example page aside, because they override the theme', async () => {
@@ -234,6 +253,50 @@ test('adds Tailwind CSS to SvelteKit in a way that may change the lockfile, and 
   ])
 })
 
+const guides = ['.agents/skills/oceancn/SKILL.md', '.claude/skills/oceancn/SKILL.md']
+
+test('the first component brings the guide for AI tools, later ones do not', async () => {
+  const { directory, read, run } = await project(vite)
+  const { output } = await run(['add', 'card'], { npm_config_user_agent: 'pnpm/11.6.0' })
+  assert.match(output, /Panduan untuk AI ikut dipasang di \.agents dan \.claude/)
+  for (const file of guides) assert.equal(await read(file), skill.replaceAll('npx -y oceancn@latest', 'pnpm dlx oceancn@latest'))
+  for (const file of guides) await rm(path.join(directory, file))
+  assert.doesNotMatch((await run(['add', 'badge'])).output, /Panduan/)
+  for (const file of guides) assert.equal(await read(file), '', 'someone deleted it on purpose')
+})
+
+test('installs components even when the guide cannot be fetched', async () => {
+  const { read, run } = await project(vite)
+  guide = null
+  const { code, output } = await run(['add', 'card'])
+  guide = skill
+  assert.equal(code, 0, output)
+  assert.doesNotMatch(output, /Panduan/)
+  assert.equal(await read(guides[0]), '')
+})
+
+test('`ai` saves the guide in a project, and shows it in an empty folder', async () => {
+  const { read, run } = await project({ ...ready, [guides[1]]: 'an older guide' })
+  assert.match((await run(['ai'])).output, /baca \.agents\/skills\/oceancn\/SKILL\.md/)
+  for (const file of guides) assert.equal(await read(file), skill)
+  const empty = await project({})
+  assert.equal((await empty.run(['ai'])).output.trim(), skill.trim())
+  assert.equal(await empty.read(guides[0]), '', 'tools that create a project want the folder empty')
+})
+
+test('`docs` shows a component the way this project imports it', async () => {
+  const aliases = { components: '#lib/components', ui: '#lib/components/ui' }
+  const { run } = await project({ ...ready, 'components.json': { tailwind: { css: 'src/index.css' }, aliases } })
+  const before = await run(['docs', 'button'], { npm_config_user_agent: 'bun/1.3.1' })
+  assert.equal(before.code, 0, before.output)
+  assert.match(before.output, /^# Button \(React\)/)
+  assert.match(before.output, /from "#lib\/components\/ui\/button\/index\.js"/)
+  assert.doesNotMatch(before.output, /"@\/components/)
+  assert.match(before.output, /Pasang: `bun x oceancn@latest add button`/)
+  await run(['add', 'button'])
+  assert.match((await run(['docs', 'button'])).output, /Sudah terpasang di proyek ini\./)
+})
+
 test('explains what is wrong', async () => {
   const both = { 'package.json': { dependencies: { react: '19', vue: '3' } } }
   const cases = [
@@ -241,6 +304,9 @@ test('explains what is wrong', async () => {
     [{ 'package.json': {} }, ['add', 'card'], /tidak ditemukan di package\.json/],
     [both, ['add', 'card'], /React dan Vue\. Tambahkan salah satu: --react atau --vue/],
     [ready, ['add'], /Sebutkan komponennya/],
+    [ready, ['docs'], /Sebutkan komponennya/],
+    [ready, ['docs', 'table-data'], /Mungkin maksud Anda: table/],
+    [ready, ['add', 'date-picker'], /Tidak ada komponen "date-picker"/],
     [ready, ['add', 'stepper'], /Tidak ada komponen "stepper"\. Lihat daftarnya/],
     [ready, ['add', 'table-data'], /Tidak ada komponen "table-data"\. Mungkin maksud Anda: table/],
     [ready, ['add', 'card', '--force'], /Pilihan tidak dikenal: --force/],

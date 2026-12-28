@@ -8,16 +8,21 @@
 //          components/                  components shadcn lacks in a framework, by hand
 //          packages/styles/*.css        tokens and component styles, by hand
 //          apps/docs/src/examples/*.md  examples for the style guide, written once for all three
+//          skills/oceancn/SKILL.md      the guide for AI tools, by hand except for the list of components
 // Output:  packages/{react,vue,svelte}/src/{ui,hooks,lib}
 //          packages/styles/base.css
 //          apps/docs/public/r/          registry JSON for the shadcn CLIs
 //          apps/docs/src/generated/     previews, examples and API tables for the style guide
+//          apps/docs/public/llms.txt    the guide for AI tools that only know the site
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import postcss from 'postcss'
+import { meanings, primitiveOf, stateOf } from '../apps/docs/src/data/api.ts'
+import { documented, groups } from '../apps/docs/src/data/components.ts'
 import { exportsOf, propsOf } from './lib/api.mjs'
 import { parseExamples, writeExample } from './lib/examples.mjs'
 import { frameworks, importsOf, rewriteImports } from './lib/frameworks.mjs'
+import { componentGuide, fillSkill, llms } from './lib/guide.mjs'
 import { applyStyle, parseStyle } from './lib/style.mjs'
 
 const root = path.resolve(import.meta.dirname, '..')
@@ -343,8 +348,30 @@ export async function build() {
   output.set(`${generated}/examples.json`, json(examples))
 
   const byName = Object.fromEntries(names.map((name, i) => [name, trees[i]]))
-  output.set(`${generated}/api.json`, json(Object.fromEntries(components.map((name) => [name, describe(name, byName)]))))
+  const api = Object.fromEntries(components.map((name) => [name, describe(name, byName)]))
+  output.set(`${generated}/api.json`, json(api))
   output.set('apps/docs/public/r/index.json', json(components)) // for cli/oceancn.mjs
+
+  // What AI tools read. `oceancn docs` and `oceancn ai` fetch it from the registry.
+  for (const entry of documented) {
+    for (const [framework, extension] of Object.entries(EXTENSIONS)) {
+      const guide = componentGuide({
+        entry,
+        framework,
+        demo: await read(`apps/docs/src/demos/${entry.slug}.${extension}`),
+        examples: (examples[entry.slug] ?? []).map((example) => ({ ...example, source: output.get(`${generated}/examples/${example.id}.${extension}`) })),
+        api: api[entry.slug],
+        state: stateOf(entry.slug),
+        primitive: primitiveOf({ id: framework }, entry.slug),
+        meanings,
+      })
+      output.set(`apps/docs/public/r/${framework}/docs/${entry.slug}.md`, guide)
+    }
+  }
+  const skill = fillSkill(await read('skills/oceancn/SKILL.md'), groups)
+  output.set('skills/oceancn/SKILL.md', skill)
+  output.set('apps/docs/public/r/skill.md', skill)
+  output.set('apps/docs/public/llms.txt', llms(skill, registryUrl))
 
   const usage = names.map((name, i) => {
     const patched = patches.filter((patch) => !patch.frameworks || patch.frameworks.includes(name))
@@ -383,7 +410,8 @@ async function main() {
       await writeFile(path.join(root, file), content)
     }),
   )
-  await writeFile(path.join(root, MANIFEST), json([...output.keys()].sort()))
+  const removable = [...output.keys()].filter((file) => !file.startsWith('skills/')) // the skill is mostly written by hand
+  await writeFile(path.join(root, MANIFEST), json(removable.sort()))
 
   for (const [framework, components] of Object.entries(index)) {
     console.log(`${framework.padEnd(7)} ${Object.keys(components).length} components`)

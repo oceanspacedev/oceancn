@@ -9,7 +9,19 @@
   <img src="docs/images/beranda-light.png" alt="Beranda situs oceancn/ui: Button, Button Group, Input, Combobox, Select dan Input Group dalam beberapa keadaan">
 </picture>
 
-## Pakai di proyek Anda
+## Pakai dengan AI
+
+Tempel ini sekali di Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI, atau AI lain yang bisa menjalankan perintah:
+
+```text
+Pakai oceancn/ui untuk semua tampilan di proyek ini. Jalankan `npx -y oceancn@latest ai` lalu ikuti panduannya.
+```
+
+Setelah itu cukup minta, misalnya "Buatkan halaman daftar pelanggan" atau "Ubah halaman pesanan yang lama supaya memakai oceancn/ui". AI-nya sudah tahu komponen yang ada, contoh kodenya untuk framework Anda, dan [aturan mainnya](skills/oceancn/SKILL.md). Berlaku untuk proyek yang sudah berjalan maupun folder kosong.
+
+Panduannya tersimpan di `.agents/skills/oceancn` dan `.claude/skills/oceancn`. Simpan di Git supaya AI teman satu tim ikut tahu.
+
+## Pakai sendiri
 
 1. Jalankan di folder proyek React, Vue atau Svelte Anda:
 
@@ -38,7 +50,9 @@ Itu saja. Perintahnya mengenali framework Anda dan menyiapkan yang belum ada: Ta
 | `add button card dialog` | Memasang beberapa komponen sekaligus |
 | `add --all` | Memasang semua komponen |
 | `add button --overwrite` | Mengganti komponen dengan versi terbaru |
+| `docs select dialog` | Menampilkan contoh dan API untuk framework proyek Anda |
 | `list` | Menampilkan semua nama komponen |
+| `ai` | Memasang atau memperbarui panduan untuk AI |
 
 Komponen yang sudah Anda ubah tidak ditimpa, kecuali dengan `--overwrite`.
 
@@ -159,6 +173,7 @@ Ketiga versi shadcn memakai kelas penanda yang sama, misalnya `cn-button`. Build
 packages/styles     Gaya. Satu-satunya paket yang diedit.
 components          Komponen yang ditulis di sini, bukan dari shadcn
 cli                 Perintah untuk memasang komponen
+skills              Panduan untuk AI
 packages/react      Hasil build, jangan diedit
 packages/vue        Hasil build, jangan diedit
 packages/svelte     Hasil build, jangan diedit
@@ -169,7 +184,7 @@ scripts             Build, sinkronisasi dan tes
 
 ## Pengembangan
 
-Perlu [Node](https://nodejs.org) 22.12 atau lebih baru dan [pnpm](https://pnpm.io).
+Perlu [Node](https://nodejs.org) 22.18 atau lebih baru dan [pnpm](https://pnpm.io).
 
 ```bash
 git clone https://github.com/oceanspacedev/oceancn.git
@@ -209,6 +224,10 @@ Contoh varian ditulis satu kali di `apps/docs/src/examples/<komponen>.md`, lalu 
 Aturan penulisannya ada di awal [`scripts/lib/examples.mjs`](scripts/lib/examples.mjs). Tabel di bagian Referensi API dibuat dari kode komponennya, jadi tidak perlu ditulis.
 
 Demo utama di atas halaman ditulis per framework di `apps/docs/src/demos`, dan daftar halamannya ada di [`apps/docs/src/data/components.ts`](apps/docs/src/data/components.ts). Contoh di beranda ada di `apps/docs/src/showcase`, cukup dalam React karena tampilannya sama di ketiganya. Setelah selesai, jalankan `pnpm build && pnpm test:parity`.
+
+### Mengubah panduan untuk AI
+
+Aturan mainnya ditulis di [`skills/oceancn/SKILL.md`](skills/oceancn/SKILL.md). Daftar komponen di dalamnya, halaman untuk `oceancn docs`, dan `llms.txt` dibuat oleh `pnpm build:style` dari contoh dan API yang sama dengan situsnya. Tes memastikan setiap komponen, bagian dan warna yang disebut memang ada.
 
 ### Memperbarui shadcn
 

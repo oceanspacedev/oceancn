@@ -1,8 +1,12 @@
 ---
 import { managers } from "../lib/frameworks"
 import { CommandCode } from "../site/code"
-type Props = { add: string[] }
-const { add } = Astro.props
+type Props = { add: string[]; prompt: string }
+const { add, prompt } = Astro.props
+const commands = [
+  { id: "ai", label: "AI", code: prompt } as const,
+  ...managers.map(({ id, run }) => ({ id, label: id, code: `${run} oceancn@latest add ${add.join(" ")}` })),
+]
 ---
 
-<CommandCode commands={managers.map(({ id, run }) => ({ id, label: id, code: `${run} oceancn@latest add ${add.join(" ")}` }))} />
+<CommandCode {commands} />

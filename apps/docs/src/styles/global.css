@@ -12,11 +12,12 @@ html[data-fw="svelte"] [data-for]:not([data-for~="svelte"]) {
   display: none;
 }
 
-/* The same for the package manager in commands. */
-html[data-pm="npm"] [data-pm-for]:not([data-pm-for="npm"]),
-html[data-pm="pnpm"] [data-pm-for]:not([data-pm-for="pnpm"]),
-html[data-pm="yarn"] [data-pm-for]:not([data-pm-for="yarn"]),
-html[data-pm="bun"] [data-pm-for]:not([data-pm-for="bun"]) {
+/* The same for how to install: an AI, or one of the package managers. */
+html[data-pm="ai"] [data-pm-for]:not([data-pm-for~="ai"]),
+html[data-pm="npm"] [data-pm-for]:not([data-pm-for~="npm"]),
+html[data-pm="pnpm"] [data-pm-for]:not([data-pm-for~="pnpm"]),
+html[data-pm="yarn"] [data-pm-for]:not([data-pm-for~="yarn"]),
+html[data-pm="bun"] [data-pm-for]:not([data-pm-for~="bun"]) {
   display: none;
 }
 

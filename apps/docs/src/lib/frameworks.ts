@@ -1,4 +1,5 @@
 import type { Entry } from "../data/components"
+import { asWritten } from "../../../../scripts/lib/guide.mjs"
 
 export const frameworks = [
   { id: "react", label: "React", lang: "tsx", extension: "tsx" },
@@ -21,6 +22,10 @@ export const managers = [
   { id: "bun", run: "bunx" },
 ] as const
 
+/** For people who let an AI do the work. The command teaches it the rest. */
+export const prompt = "Pakai oceancn/ui untuk semua tampilan di proyek ini. Jalankan `npx -y oceancn@latest ai` lalu ikuti panduannya."
+export const promptFor = (entry: Entry) => `Pakai ${entry.name} dari oceancn/ui di proyek ini. Lihat caranya dengan \`npx -y oceancn@latest docs ${entry.slug}\`.`
+
 export const installOf = (entry: Entry) => entry.install ?? [entry.slug]
 
 /** Where a component's code lives on GitHub. */
@@ -35,10 +40,5 @@ const sources = {
 /** The code of a demo or an example, as people would write it in their own project. */
 export function codeOf(framework: Framework, id: string) {
   const source = sources[`../demos/${id}.${framework.extension}`] ?? sources[`../generated/examples/${id}.${framework.extension}`]
-  return source
-    .replace(/"@oceancn\/svelte\/hooks\/([\w-]+)"/g, '"@/hooks/$1.svelte.js"')
-    .replace(/"@oceancn\/react\/hooks\/([\w-]+)"/g, '"@/hooks/$1"')
-    .replace(/"@oceancn\/(?:react|vue|svelte)\/([\w-]+)"/g, '"@/components/ui/$1"')
-    .replace(new RegExp(`((?:id|for|htmlFor|aria-labelledby|aria-describedby)="[\\w-]+)-${framework.id}"`, "g"), '$1"') // the previews share one page
-    .trim()
+  return asWritten(source, framework.id)
 }
