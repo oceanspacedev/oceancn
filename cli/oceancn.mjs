@@ -3,7 +3,7 @@
 //   npx oceancn@latest add button
 // Published on npm as "oceancn". It has no dependencies: shadcn's own CLIs do the installing.
 import { spawn } from 'node:child_process'
-import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 
 const REGISTRY = (process.env.OCEANCN_REGISTRY_URL || 'https://raw.githubusercontent.com/oceanspacedev/oceancn/main/apps/docs/public/r').replace(/\/$/, '')
@@ -15,7 +15,9 @@ const frameworks = {
 const help = `oceancn/ui
 
   npx oceancn add button      Memasang komponen. Proyek yang belum siap disiapkan dulu.
+  npx oceancn docs button     Menampilkan contoh dan API untuk framework proyek ini
   npx oceancn list            Menampilkan semua komponen
+  npx oceancn ai              Memasang atau memperbarui panduan untuk AI
 
   --all                       Memasang semua komponen
   --overwrite                 Mengganti komponen yang sudah ada dengan versi terbaru
@@ -82,12 +84,15 @@ function runLocal(...args) {
   return run(program, [...rest, ...args])
 }
 
+/** React has a file per component, Vue and Svelte a folder. */
+const isInstalled = (name, files) => files.some((file) => file.includes(`/${name}/`) || path.posix.basename(file).startsWith(`${name}.`))
+
 /** The project's own code, without what tools install or generate. */
-function sources(directory = '.') {
+function sources(directory = '.', kind = /\.([jt]sx?|vue|svelte)$/) {
   return readdirSync(at(directory), { withFileTypes: true }).flatMap((entry) => {
     const file = path.posix.join(directory, entry.name)
-    if (entry.isDirectory()) return /^(\.|node_modules$|dist$|build$)/.test(entry.name) ? [] : sources(file)
-    return entry.isFile() && /\.([jt]sx?|vue|svelte)$/.test(entry.name) ? [file] : []
+    if (entry.isDirectory()) return /^(\.|node_modules$|dist$|build$)/.test(entry.name) ? [] : sources(file, kind)
+    return entry.isFile() && kind.test(entry.name) ? [file] : []
   })
 }
 
@@ -197,6 +202,54 @@ function svelteOptions() {
   return ['--preset', 'nova', '--base-color', 'neutral', '--css', css, '--no-reinstall', ...Object.entries(alias).flatMap(([name, value]) => [`--${name}-alias`, value])]
 }
 
+async function download(file) {
+  const response = await fetch(`${REGISTRY}/${file}`).catch((error) => {
+    throw new Problem(`${file} tidak bisa diambil: ${error.cause?.message ?? error.message}`)
+  })
+  if (!response.ok) throw new Problem(`${file} tidak bisa diambil: HTTP ${response.status} dari ${REGISTRY}`)
+  return response.text()
+}
+
+/** Where AI tools look for a guide by themselves: Claude Code in its own folder, most others in the shared one. */
+const guides = ['.agents/skills/oceancn/SKILL.md', '.claude/skills/oceancn/SKILL.md']
+/** The guides are written for npx. */
+const inOurWords = (text) => text.replaceAll('npx -y oceancn@latest', [runner, ...runnerArgs, 'oceancn@latest'].join(' '))
+
+async function writeGuide() {
+  const text = inOurWords(await download('skill.md'))
+  for (const file of guides) {
+    mkdirSync(path.dirname(at(file)), { recursive: true })
+    writeFileSync(at(file), text)
+  }
+}
+
+/** Saves the guide in the project. An empty folder gets it on the screen: tools that create a project want the folder empty. */
+async function ai() {
+  if (!existsSync(at('package.json'))) return console.log(inOurWords(await download('skill.md')))
+  await writeGuide()
+  console.log(`Panduan untuk AI tersimpan di:\n${guides.map((file) => `  ${file}`).join('\n')}\n\nKalau Anda AI: baca ${guides[0]} sekarang, lalu ikuti isinya.`)
+}
+
+/** A component's examples and API, with this project's own import paths. */
+async function docs(id, names) {
+  const aliases = existsSync(at('components.json')) ? JSON.parse(read('components.json')).aliases : {}
+  const ui = aliases.ui ?? (aliases.components ? `${aliases.components}/ui` : '@/components/ui')
+  const end = ui.startsWith('#') ? '/index.js' : '' // # imports need the full path
+  const files = sources()
+  const pages = await Promise.all(names.map((name) => download(`${id}/docs/${name}.md`)))
+  const written = pages.map((page) =>
+    inOurWords(page)
+      .replace(/^Pasang: `.* add (.*)`$/m, (line, needed) => (needed.split(' ').every((name) => isInstalled(name, files)) ? 'Sudah terpasang di proyek ini.' : line))
+      .replace(/"@\/components\/ui\/([\w-]+)"/g, `"${ui}/$1${end}"`)
+      .replace(/"@\/hooks\//g, `"${aliases.hooks ?? '@/hooks'}/`),
+  )
+  console.log(written.join('\n---\n\n'))
+}
+
+/** shadcn's CLIs load this font, in Vue from Google. The theme uses another one, so nobody would see it. */
+const geist = /^@import (url\()?["'](@fontsource-variable\/geist|https:\/\/fonts\.googleapis\.com\/css2\?family=Geist[:&]).*\n+/m
+const usesGeist = () => sources('.', /\.css$/).some((file) => geist.test(read(file)))
+
 async function setup(id) {
   await (packages()['@sveltejs/kit'] ? prepareKit() : prepareVite())
   const options = id === 'svelte' ? svelteOptions() : frameworks[id].init
@@ -240,10 +293,13 @@ async function add(id, names, overwrite) {
     process.off('SIGINT', finishFirst)
   }
   const files = sources()
-  const absent = names.filter((name) => name !== 'theme' && !files.some((file) => file.includes(`/${name}/`) || path.posix.basename(file).startsWith(`${name}.`)))
+  const absent = names.filter((name) => name !== 'theme' && !isInstalled(name, files))
   if (absent.length) throw new Problem(`Tidak terpasang: ${absent.join(', ')}. Coba: ${byHand([frameworks[id].cli, 'add', `${REGISTRY}/${id}/${absent[0]}.json`])}`)
   return kept
 }
+
+/** Pages on the site that are made of other components. */
+const recipes = ['date-picker', 'typography']
 
 function check(names, index) {
   for (const name of names) {
@@ -260,29 +316,37 @@ async function main() {
   const unknown = [...flags].filter((flag) => !['--all', '--overwrite', '--help', '-h', ...Object.keys(frameworks).map((id) => `--${id}`)].includes(flag))
   if (unknown.length) throw new Problem(`Pilihan tidak dikenal: ${unknown.join(', ')}\n\n${help}`)
   if (!command || flags.has('--help') || flags.has('-h')) return console.log(help)
-  if (!['add', 'list'].includes(command)) throw new Problem(`Perintah tidak dikenal: ${command}\n\n${help}`)
+  if (!['add', 'docs', 'list', 'ai'].includes(command)) throw new Problem(`Perintah tidak dikenal: ${command}\n\n${help}`)
 
-  const id = command === 'add' && detect(flags) // the list is the same everywhere
-  const response = await fetch(`${REGISTRY}/index.json`).catch((error) => {
-    throw new Problem(`Daftar komponen tidak bisa diambil: ${error.cause?.message ?? error.message}`)
-  })
-  if (!response.ok) throw new Problem(`Daftar komponen tidak bisa diambil: HTTP ${response.status} dari ${REGISTRY}`)
-  const index = await response.json()
+  if (command === 'ai') return ai()
+  const id = command !== 'list' && detect(flags) // the list is the same everywhere
+  const index = JSON.parse(await download('index.json'))
   if (command === 'list') return console.log(index.join('\n'))
+  if (command === 'docs') {
+    if (!names.length) throw new Problem('Sebutkan komponennya, misalnya: docs button')
+    check(names, [...index, ...recipes])
+    return docs(id, [...new Set(names)])
+  }
 
   const wanted = flags.has('--all') ? index : [...new Set(names)]
   if (!wanted.length) throw new Problem('Sebutkan komponennya, misalnya: add button')
   check(wanted, index)
 
+  const ownFont = usesGeist()
   if (!existsSync(at('components.json'))) await setup(id)
   const theme = hasTheme() ? [] : ['theme']
   console.log(`Memasang ${[...(theme.length ? ['tema'] : []), ...(flags.has('--all') ? ['semua komponen'] : wanted)].join(', ')}`)
   const kept = await add(id, [...new Set([...theme, ...wanted])], flags.has('--overwrite'))
+  const { css } = JSON.parse(read('components.json')).tailwind ?? {}
+  if (!ownFont && css && existsSync(at(css)) && geist.test(read(css))) writeFileSync(at(css), read(css).replace(geist, '').trimStart())
+  // Together with the theme, so only once: whoever deletes the guide does not get it back.
+  const guided = theme.length > 0 && !guides.some((file) => existsSync(at(file))) && (await writeGuide().then(() => true, () => false))
   if (kept.length) console.log(`\nDibiarkan karena sudah Anda ubah atau versinya lama:\n${kept.map((file) => `  ${file}`).join('\n')}\nTambahkan --overwrite untuk menggantinya dengan versi terbaru.`)
 
   const { aliases } = JSON.parse(read('components.json'))
   const folder = `${aliases.ui ?? `${aliases.components}/ui`}/${wanted.length === 1 ? wanted[0] : '<komponen>'}`
   console.log(`\nSelesai. Impor dari "${folder}${folder.startsWith('#') ? '/index.js' : ''}".`) // # imports need the full path
+  if (guided) console.log(`Panduan untuk AI ikut dipasang di ${guides.map((file) => file.split('/')[0]).join(' dan ')}. Sekarang cukup minta, misalnya: "Buatkan halaman daftar pelanggan".`)
 }
 
 await main().catch((error) => {

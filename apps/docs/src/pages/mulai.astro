@@ -5,7 +5,7 @@ import Contents from "../components/Contents.astro"
 import FrameworkCode from "../components/FrameworkCode.astro"
 import PageHeader from "../components/PageHeader.astro"
 import Base from "../layouts/Base.astro"
-import { frameworks, link } from "../lib/frameworks"
+import { frameworks, link, prompt } from "../lib/frameworks"
 import { PerFrameworkTable } from "../site/tables"
 
 const usage = {
@@ -38,11 +38,15 @@ const code = "bg-recessed rounded-sm px-1 py-0.5 font-mono text-[13px]"
     <div class="grid max-w-3xl min-w-0 grid-cols-1 content-start gap-14">
       <section class="grid grid-cols-1 gap-4">
         <h2 id="pasang" class={h2}>1. Pasang</h2>
-        <p>Jalankan di folder proyek Anda. Framework-nya dikenali sendiri, dan yang belum ada ikut disiapkan: Tailwind CSS, alias <code class={code}>@</code>, shadcn dan tema.</p>
-        <Command add={["button"]} />
+        <p>Tempel prompt ini di AI yang Anda pakai, atau pilih package manager dan jalankan perintahnya sendiri di folder proyek. Framework-nya dikenali sendiri, dan yang belum ada ikut disiapkan: Tailwind CSS, alias <code class={code}>@</code>, shadcn dan tema.</p>
+        <Command add={["button"]} {prompt} />
         <p>
           Butuh beberapa sekaligus? Tulis namanya berderet, misalnya <code class={code}>add button card dialog</code>. Sudah memakai shadcn?
           Perintah yang sama menambahkan komponen di samping yang sudah ada, dan berkas yang pernah Anda ubah tidak ditimpa.
+        </p>
+        <p>
+          Memakai AI? Setelah pemasangan pertama, ia sudah tahu komponen dan aturannya.
+          <a href={link("/ai")} class="text-link underline underline-offset-4">Lihat cara memintanya</a>.
         </p>
         <p>Masih memakai Yarn 1? Pakai perintah npm, karena <code class={code}>yarn dlx</code> baru ada di Yarn 2.</p>
       </section>

@@ -8,7 +8,7 @@ const root = path.resolve(import.meta.dirname, '..')
 const { output, index } = await build()
 const { exclude } = JSON.parse(await readFile(path.join(root, 'oceancn.config.json'), 'utf8'))
 const files = [...output]
-const items = files.filter(([file]) => file.startsWith('apps/docs/public/r/')).map(([file, text]) => ({ file, ...JSON.parse(text) }))
+const items = files.filter(([file]) => /^apps\/docs\/public\/r\/.*\.json$/.test(file)).map(([file, text]) => ({ file, ...JSON.parse(text) }))
 
 test('React, Vue and Svelte ship exactly the same components', () => {
   const list = (name) => Object.keys(index[name]).sort()

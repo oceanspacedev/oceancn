@@ -19,6 +19,7 @@ export default defineConfig({
   base,
   integrations: [react(), vue(), svelte()],
   devToolbar: { enabled: false },
+  compressHTML: true, // the default drops the space between a word and a link on the next line
   vite: {
     plugins: [publicFiles, tailwindcss()],
     // Find every package the demos use at the start. Otherwise opening a page can make those opened before it fail.

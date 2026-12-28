@@ -1,0 +1,74 @@
+---
+import Contents from "../components/Contents.astro"
+import PageHeader from "../components/PageHeader.astro"
+import Base from "../layouts/Base.astro"
+import { link, prompt } from "../lib/frameworks"
+import { Code } from "../site/code"
+
+const requests = [
+  "Buatkan halaman daftar pelanggan yang bisa dicari, ditambah dan dihapus.",
+  "Buatkan dashboard penjualan bulan ini.",
+  "Ubah halaman pesanan yang lama supaya memakai oceancn/ui.",
+  "Ganti warna utamanya jadi hijau tua.",
+]
+const contents = [
+  { id: "mulai", title: "1. Tempel sekali" },
+  { id: "minta", title: "2. Lalu cukup minta" },
+  { id: "tahu", title: "Yang sudah diketahui AI" },
+  { id: "browser", title: "AI tanpa terminal" },
+]
+const h2 = "scroll-mt-20 text-xl font-semibold tracking-tight"
+const code = "bg-recessed rounded-sm px-1 py-0.5 font-mono text-[13px]"
+---
+
+<Base title="Pakai dengan AI" description="Cukup tulis apa yang Anda mau. AI-nya sudah tahu komponen, contoh kode dan aturan oceancn/ui.">
+  <PageHeader title="Pakai dengan AI" description="Cukup tulis apa yang Anda mau. AI-nya sudah tahu komponennya, cara memakainya dan aturan mainnya." />
+  <div class="grid grid-cols-1 gap-16 px-4 py-10 sm:px-8 lg:px-12 xl:grid-cols-[minmax(0,1fr)_13rem]">
+    <div class="grid max-w-3xl min-w-0 grid-cols-1 content-start gap-14">
+      <section class="grid grid-cols-1 gap-4">
+        <h2 id="mulai" class={h2}>1. Tempel sekali</h2>
+        <p>Di Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI, atau AI lain yang bisa menjalankan perintah di proyek Anda.</p>
+        <Code lines={[[{ content: prompt }]]} wrap />
+        <p>Berlaku untuk React, Vue dan Svelte. Proyek yang sudah berjalan diadaptasi, dan folder kosong dibuatkan proyek baru.</p>
+      </section>
+
+      <section class="grid grid-cols-1 gap-4">
+        <h2 id="minta" class={h2}>2. Lalu cukup minta</h2>
+        <p>Tulis seperti biasa. Nama komponennya tidak perlu disebut.</p>
+        <div class="grid grid-cols-1 gap-2">
+          {requests.map((request) => <Code lines={[[{ content: request }]]} wrap />)}
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 gap-4">
+        <h2 id="tahu" class={h2}>Yang sudah diketahui AI</h2>
+        <p>
+          Prompt tadi menyimpan satu panduan di proyek Anda, di <code class={code}>.agents/skills/oceancn</code> dan
+          <code class={code}>.claude/skills/oceancn</code>. AI membacanya sendiri setiap kali mengerjakan tampilan. Isinya:
+        </p>
+        <ul class="grid list-disc gap-2 pl-5">
+          <li>Kapan memakai komponen yang mana, dan bagaimana menyusunnya jadi halaman.</li>
+          <li>Aturan warna, ukuran teks, jarak, formulir, konfirmasi, dan keadaan kosong atau gagal.</li>
+          <li>Cara mengubah tampilan lama satu per satu tanpa mengubah perilakunya.</li>
+        </ul>
+        <p>
+          Contoh kode tidak ditebak dari ingatan. Panduannya menyuruh AI menjalankan <code class={code}>oceancn docs</code>, yang menampilkan
+          contoh dan API untuk framework proyek Anda.
+        </p>
+        <p>
+          Simpan panduan ini di Git supaya AI teman satu tim ikut tahu. Aturan khusus proyek Anda tulis di <code class={code}>AGENTS.md</code>
+          atau <code class={code}>CLAUDE.md</code>, karena panduannya diganti saat diperbarui dengan <code class={code}>oceancn ai</code>.
+        </p>
+      </section>
+
+      <section class="grid grid-cols-1 gap-4">
+        <h2 id="browser" class={h2}>AI tanpa terminal</h2>
+        <p>
+          Memakai AI di browser? Beri ia alamat <a href={link("/llms.txt")} class="text-link underline underline-offset-4">llms.txt</a>. Isinya
+          panduan yang sama, beserta alamat contoh tiap komponen.
+        </p>
+      </section>
+    </div>
+    <Contents items={contents} />
+  </div>
+</Base>

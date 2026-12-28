@@ -52,14 +52,14 @@ export function Code({ lines, wrap }: { lines: Line[]; wrap?: boolean }) {
 function Choice({ name, label, options }: { name: "fw" | "pm"; label: string; options: { id: LogoName; label: string }[] }) {
   return (
     <CodeBlockHeader>
-      <div role="group" aria-label={label} data-choice={name} className="flex gap-2.5 px-1 sm:gap-4">
+      <div role="group" aria-label={label} data-choice={name} className="no-scrollbar -my-1 flex min-w-0 gap-2.5 overflow-x-auto px-1 py-1 sm:gap-4">
         {options.map(({ id, label }) => (
           <button
             key={id}
             type="button"
             data-value={id}
             aria-pressed="false"
-            className="hover:text-foreground focus-visible:ring-ring aria-pressed:text-foreground flex cursor-pointer items-center gap-1.5 rounded-sm text-[13px] outline-none focus-visible:ring-2"
+            className="hover:text-foreground focus-visible:ring-ring aria-pressed:text-foreground flex shrink-0 cursor-pointer items-center gap-1.5 rounded-sm text-[13px] outline-none focus-visible:ring-2"
           >
             <Logo name={id} />
             {label}
@@ -73,11 +73,11 @@ function Choice({ name, label, options }: { name: "fw" | "pm"; label: string; op
   )
 }
 
-/** A command for the terminal, in the words of each package manager. */
+/** What to give an AI, or type in the terminal in the words of each package manager. */
 export function CommandCode({ commands }: { commands: { id: LogoName; label: string; code: string }[] }) {
   return (
     <CodeBlock className="text-[13px]">
-      <Choice name="pm" label="Package manager" options={commands} />
+      <Choice name="pm" label="Cara memasang" options={commands} />
       {commands.map(({ id, code }) => (
         <CodeBlockContent key={id} data-pm-for={id} wrap className="px-4 data-wrap:wrap-anywhere">
           <Lines lines={[[{ content: code }]]} />

@@ -11,6 +11,7 @@ const isHere = (path: string) => (here === (link(path).replace(/\/$/, "") || "/"
 const guides = [
   { path: "/", name: "Beranda" },
   { path: "/mulai", name: "Mulai" },
+  { path: "/ai", name: "Pakai dengan AI" },
   { path: "/fondasi", name: "Fondasi" },
 ]
 const item =
@@ -18,7 +19,7 @@ const item =
 ---
 
 <!doctype html>
-<html lang="id" data-fw="react" data-pm="npm">
+<html lang="id" data-fw="react" data-pm="ai">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -101,7 +102,7 @@ const item =
         } catch {}
       }
 
-      // The framework ("fw") and the package manager ("pm") are chosen in any code box and count for all of them.
+      // The framework ("fw") and the way to install ("pm") are chosen in any code box and count for all of them.
       const options = [...document.querySelectorAll<HTMLButtonElement>("[data-choice] button")]
       const nameOf = (button: HTMLElement) => button.closest<HTMLElement>("[data-choice]")!.dataset.choice!
       const showChoices = () => options.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.value === root.dataset[nameOf(b)])))

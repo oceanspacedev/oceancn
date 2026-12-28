@@ -2,6 +2,16 @@
 
 65 komponen shadcn bergaya [Kumo](https://kumo-ui.com) untuk React, Vue dan Svelte. Nama, impor dan tampilannya sama di ketiga framework, dan kodenya masuk ke proyek Anda.
 
+## Dengan AI
+
+Tempel ini sekali di Claude Code, Cursor, Codex, atau AI lain yang bisa menjalankan perintah, lalu minta seperti biasa:
+
+```text
+Pakai oceancn/ui untuk semua tampilan di proyek ini. Jalankan `npx -y oceancn@latest ai` lalu ikuti panduannya.
+```
+
+## Sendiri
+
 Jalankan di folder proyek Anda:
 
 ```bash
@@ -25,7 +35,9 @@ bunx oceancn@latest add button
 | `add button card dialog` | Memasang beberapa komponen sekaligus |
 | `add --all` | Memasang semua komponen |
 | `add button --overwrite` | Mengganti komponen dengan versi terbaru |
+| `docs select dialog` | Menampilkan contoh dan API untuk framework proyek Anda |
 | `list` | Menampilkan semua nama komponen |
+| `ai` | Memasang atau memperbarui panduan untuk AI |
 
 Framework-nya dikenali sendiri. Yang belum ada ikut disiapkan: Tailwind CSS, alias `@/`, shadcn dan tema.
 
