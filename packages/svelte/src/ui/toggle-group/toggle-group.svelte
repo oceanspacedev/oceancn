@@ -26,13 +26,14 @@
 	let {
 		ref = $bindable(null),
 		value = $bindable(),
+		type = "single",
 		class: className,
 		size = "default",
 		spacing = 2,
 		orientation = "horizontal",
 		variant = "default",
 		...restProps
-	}: ToggleGroupPrimitive.RootProps &
+	}: (ToggleGroupPrimitive.RootProps | (Omit<Extract<ToggleGroupPrimitive.RootProps, { type: "single" }>, "type"> & { type?: undefined })) &
 		ToggleVariants & {
 			spacing?: number;
 			orientation?: "horizontal" | "vertical";
@@ -60,6 +61,7 @@ get along, so we shut typescript up by casting `value` to `never`.
 -->
 <ToggleGroupPrimitive.Root
 	bind:value={value as never}
+	type={type as never}
 	bind:ref
 	{orientation}
 	data-slot="toggle-group"

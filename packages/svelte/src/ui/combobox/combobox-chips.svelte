@@ -13,7 +13,7 @@
 <div
 	bind:this={combobox.anchor}
 	data-slot="combobox-chips"
-	class={cn("bg-control border-border flex min-h-9 flex-wrap items-center gap-1.5 rounded-lg border bg-clip-padding px-3 py-1 text-sm transition-colors focus-within:border-focus/50 focus-within:ring-[0.5px] focus-within:ring-focus/50 has-aria-invalid:border-destructive has-aria-invalid:ring-destructive/50 has-data-[slot=combobox-chip]:px-1.5 has-data-reka-collection-item:px-1.5", className)}
+	class={cn("bg-control border-border flex min-h-9 flex-wrap items-center gap-1.5 rounded-lg border bg-clip-padding px-3 py-1 text-sm transition-colors focus-within:border-focus/50 focus-within:ring-[0.5px] focus-within:ring-focus/50 has-aria-invalid:border-destructive has-aria-invalid:ring-destructive/50 has-data-[slot=combobox-chip]:px-1.5", className)}
 	onclick={(event) => {
 		if (event.target === event.currentTarget) event.currentTarget.querySelector("input")?.focus();
 	}}

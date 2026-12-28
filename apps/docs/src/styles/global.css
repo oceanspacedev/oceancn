@@ -20,8 +20,19 @@ html[data-fw="all"] [data-preview] + [data-preview] {
   border-top: 1px solid var(--hairline);
 }
 
+/* On the home page, a component sits in the middle of its cell. */
+[data-cell] > div {
+  display: grid;
+  flex: 1;
+}
+
+[data-cell] [data-preview] {
+  align-content: center;
+}
+
 .astro-code {
-  overflow-x: auto;
+  overflow: auto;
+  max-height: 32rem;
   padding: 1rem;
   font-size: 13px;
   line-height: 20px;

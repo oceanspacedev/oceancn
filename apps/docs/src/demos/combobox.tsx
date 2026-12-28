@@ -23,7 +23,7 @@ export default function ComboboxDemo() {
     <div className="grid w-full max-w-xs gap-5">
       <div className="grid gap-2">
         <Label htmlFor="kota-react">Kota pengiriman</Label>
-        <Combobox items={cities} autoHighlight>
+        <Combobox items={cities}>
           <ComboboxInput id="kota-react" placeholder="Cari kota" />
           <ComboboxContent>
             <ComboboxEmpty>Kota tidak ditemukan.</ComboboxEmpty>
@@ -39,7 +39,7 @@ export default function ComboboxDemo() {
       </div>
       <div className="grid gap-2">
         <Label htmlFor="cabang-react">Cabang</Label>
-        <Combobox multiple items={cities} autoHighlight defaultValue={["Jakarta", "Medan"]}>
+        <Combobox multiple items={cities} defaultValue={["Jakarta", "Medan"]}>
           <ComboboxChips ref={anchor}>
             <ComboboxValue>
               {(values: string[]) => (

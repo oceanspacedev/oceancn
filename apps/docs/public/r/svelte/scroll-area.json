@@ -11,7 +11,7 @@
     {
       "target": "scroll-area/index.ts",
       "type": "registry:ui",
-      "content": "import Scrollbar from \"./scroll-area-scrollbar.svelte\";\nimport Root from \"./scroll-area.svelte\";\n\nexport {\n\tRoot,\n\tScrollbar,\n\t//,\n\tRoot as ScrollArea,\n\tScrollbar as ScrollAreaScrollbar,\n};\n"
+      "content": "import Scrollbar from \"./scroll-area-scrollbar.svelte\";\nimport Root from \"./scroll-area.svelte\";\n\nexport {\n\tRoot,\n\tScrollbar,\n\t//,\n\tRoot as ScrollArea,\n\tScrollbar as ScrollAreaScrollbar,\n\tScrollbar as ScrollBar,\n};\n"
     },
     {
       "target": "scroll-area/scroll-area-scrollbar.svelte",

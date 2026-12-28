@@ -8,6 +8,8 @@ export {
 	Handle,
 	//
 	PaneGroup as ResizablePaneGroup,
+	PaneGroup as ResizablePanelGroup,
 	Pane as ResizablePane,
+	Pane as ResizablePanel,
 	Handle as ResizableHandle,
 };

@@ -297,22 +297,15 @@
 .cn-combobox-separator {
   @apply bg-hairline -mx-1.5 my-1.5 h-px;
 }
-.cn-tags-input,
 .cn-combobox-chips {
-  @apply bg-control border-border flex min-h-9 flex-wrap items-center gap-1.5 rounded-lg border bg-clip-padding px-3 py-1 text-sm transition-colors focus-within:border-focus/50 focus-within:ring-[0.5px] focus-within:ring-focus/50 has-aria-invalid:border-destructive has-aria-invalid:ring-destructive/50 has-data-[slot=combobox-chip]:px-1.5 has-data-reka-collection-item:px-1.5;
+  @apply bg-control border-border flex min-h-9 flex-wrap items-center gap-1.5 rounded-lg border bg-clip-padding px-3 py-1 text-sm transition-colors focus-within:border-focus/50 focus-within:ring-[0.5px] focus-within:ring-focus/50 has-aria-invalid:border-destructive has-aria-invalid:ring-destructive/50 has-data-[slot=combobox-chip]:px-1.5;
 }
-.cn-tags-input-item,
 .cn-combobox-chip {
-  @apply bg-elevated border-hairline text-foreground dark:bg-fill flex h-6 w-fit items-center justify-center gap-1 rounded-sm border px-1.5 text-[13px] whitespace-nowrap has-data-[slot=combobox-chip-remove]:pr-0.5 data-[state=active]:ring-2 data-[state=active]:ring-ring;
+  @apply bg-elevated border-hairline text-foreground dark:bg-fill flex h-6 w-fit items-center justify-center gap-1 rounded-sm border px-1.5 text-[13px] whitespace-nowrap has-data-[slot=combobox-chip-remove]:pr-0.5;
 }
-.cn-tags-input-item {
-  @apply has-[button]:pr-0.5;
-}
-.cn-tags-input-item-delete,
 .cn-combobox-chip-remove {
   @apply text-muted-foreground inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-sm hover:text-foreground [&_svg]:size-3!;
 }
-.cn-tags-input-input,
 .cn-combobox-chip-input {
   @apply placeholder:text-placeholder bg-transparent;
 }
@@ -464,9 +457,6 @@
 /* MARK: Input OTP */
 .cn-input-otp-group {
   @apply rounded-lg shadow-xs has-aria-invalid:border-destructive;
-}
-.cn-pin-input-slot {
-  @apply bg-control border-border size-9 border-y border-r text-sm shadow-xs transition-colors first:rounded-l-lg first:border-l last:rounded-r-lg focus:border-focus/50 focus:ring-1 focus:ring-focus/50 aria-invalid:border-destructive;
 }
 .cn-input-otp-slot {
   @apply bg-control border-border size-9 border-y border-r text-sm transition-colors outline-none first:rounded-l-lg first:border-l last:rounded-r-lg aria-invalid:border-destructive data-[active=true]:border-focus/50 data-[active=true]:ring-1 data-[active=true]:ring-focus/50 data-[active=true]:aria-invalid:ring-destructive/50;
@@ -685,14 +675,6 @@
 }
 .cn-slider-thumb {
   @apply relative size-4.5 cursor-grab rounded-full border-0 bg-white shadow-[0_0_1px_0.5px_oklch(0%_0_0/0.16),0_1px_2px_oklch(0%_0_0/0.16)] transition-shadow after:absolute after:-inset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden active:cursor-grabbing;
-}
-
-/* MARK: Stepper */
-.cn-stepper-indicator {
-  @apply border-border bg-control text-muted-foreground size-8 border text-sm font-medium group-data-[state=active]:border-primary group-data-[state=active]:bg-primary group-data-[state=active]:text-primary-foreground group-data-[state=completed]:border-contrast group-data-[state=completed]:bg-contrast group-data-[state=completed]:text-contrast-foreground [&_svg:not([class*='size-'])]:size-4;
-}
-.cn-stepper-separator {
-  @apply bg-border group-data-[state=completed]:bg-contrast;
 }
 
 /* MARK: Switch */

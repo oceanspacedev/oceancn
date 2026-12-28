@@ -31,7 +31,7 @@
         </InputGroupAddon>
         <InputGroupInput aria-label="بحث" placeholder="بحث" />
       </InputGroup>
-      <Slider aria-label="مستوى الصوت" type="multiple" value={[30]} />
+      <Slider aria-label="مستوى الصوت" value={[30]} />
     </div>
   </DirectionProvider>
 </div>

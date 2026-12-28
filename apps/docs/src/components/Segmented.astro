@@ -1,13 +1,13 @@
 ---
-type Props = { label: string; name: string; options: { value: string; label: string }[] }
-const { label, name, options } = Astro.props
+type Props = { label: string; name: string; class?: string; options: { value: string; label: string }[] }
+const { label, name, class: className, options } = Astro.props
 ---
 
 <div
   role="group"
   aria-label={label}
   data-segmented={name}
-  class="bg-recessed ring-hairline/70 inline-flex h-9 w-fit items-stretch rounded-lg ring-1"
+  class:list={["bg-recessed ring-hairline inline-flex h-8 items-stretch rounded-lg ring-1", className]}
 >
   {
     options.map((option) => (
@@ -15,7 +15,7 @@ const { label, name, options } = Astro.props
         type="button"
         data-value={option.value}
         aria-pressed="false"
-        class="text-muted-foreground hover:text-foreground focus-visible:ring-ring aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:ring-border cursor-pointer rounded-lg px-2.5 text-sm font-medium whitespace-nowrap outline-none focus-visible:ring-2 aria-pressed:shadow-sm aria-pressed:ring-1"
+        class="text-muted-foreground hover:text-foreground focus-visible:ring-ring aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:ring-border flex-1 cursor-pointer rounded-lg px-3 text-[13px] font-medium whitespace-nowrap outline-none focus-visible:ring-2 aria-pressed:shadow-xs aria-pressed:ring-1"
       >
         {option.label}
       </button>

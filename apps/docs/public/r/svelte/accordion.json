@@ -27,7 +27,7 @@
     {
       "target": "accordion/accordion.svelte",
       "type": "registry:ui",
-      "content": "<script lang=\"ts\">\n\timport { Accordion as AccordionPrimitive } from \"bits-ui\";\n\timport { cn } from \"$UTILS$.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tvalue = $bindable(),\n\t\tclass: className,\n\t\t...restProps\n\t}: AccordionPrimitive.RootProps = $props();\n</script>\n\n<AccordionPrimitive.Root\n\tbind:ref\n\tbind:value={value as never}\n\tdata-slot=\"accordion\"\n\tclass={cn(\"flex w-full flex-col\", className)}\n\t{...restProps}\n/>\n"
+      "content": "<script lang=\"ts\">\n\timport { Accordion as AccordionPrimitive } from \"bits-ui\";\n\timport { cn } from \"$UTILS$.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tvalue = $bindable(),\n\t\ttype = \"single\",\n\t\tclass: className,\n\t\t...restProps\n\t}: AccordionPrimitive.RootProps | (Omit<Extract<AccordionPrimitive.RootProps, { type: \"single\" }>, \"type\"> & { type?: undefined }) = $props();\n</script>\n\n<AccordionPrimitive.Root\n\tbind:ref\n\tbind:value={value as never}\n\ttype={type as never}\n\tdata-slot=\"accordion\"\n\tclass={cn(\"flex w-full flex-col\", className)}\n\t{...restProps}\n/>\n"
     },
     {
       "target": "accordion/index.ts",

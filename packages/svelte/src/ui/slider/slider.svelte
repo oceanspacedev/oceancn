@@ -5,10 +5,11 @@
 	let {
 		ref = $bindable(null),
 		value = $bindable(),
+		type = "multiple",
 		orientation = "horizontal",
 		class: className,
 		...restProps
-	}: WithoutChildrenOrChild<SliderPrimitive.RootProps> = $props();
+	}: WithoutChildrenOrChild<SliderPrimitive.RootProps | (Omit<Extract<SliderPrimitive.RootProps, { type: "multiple" }>, "type"> & { type?: undefined })> = $props();
 </script>
 
 <!--
@@ -18,6 +19,7 @@ get along, so we shut typescript up by casting `value` to `never`.
 <SliderPrimitive.Root
 	bind:ref
 	bind:value={value as never}
+	type={type as never}
 	data-slot="slider"
 	{orientation}
 	class={cn(

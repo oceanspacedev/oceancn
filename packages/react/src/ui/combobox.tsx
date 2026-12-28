@@ -13,7 +13,12 @@ import {
 } from "./input-group"
 import { CaretDownIcon, CheckIcon, XIcon } from "@phosphor-icons/react"
 
-const Combobox = ComboboxPrimitive.Root
+function Combobox<Value, Multiple extends boolean | undefined = false, Item = Value>({
+  autoHighlight = true,
+  ...props
+}: ComboboxPrimitive.Root.Props<Value, Multiple, Item>) {
+  return <ComboboxPrimitive.Root autoHighlight={autoHighlight} {...props} />
+}
 
 function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {
   return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />
@@ -220,7 +225,7 @@ function ComboboxChips({
   return (
     <ComboboxPrimitive.Chips
       data-slot="combobox-chips"
-      className={cn("bg-control border-border flex min-h-9 flex-wrap items-center gap-1.5 rounded-lg border bg-clip-padding px-3 py-1 text-sm transition-colors focus-within:border-focus/50 focus-within:ring-[0.5px] focus-within:ring-focus/50 has-aria-invalid:border-destructive has-aria-invalid:ring-destructive/50 has-data-[slot=combobox-chip]:px-1.5 has-data-reka-collection-item:px-1.5", className)}
+      className={cn("bg-control border-border flex min-h-9 flex-wrap items-center gap-1.5 rounded-lg border bg-clip-padding px-3 py-1 text-sm transition-colors focus-within:border-focus/50 focus-within:ring-[0.5px] focus-within:ring-focus/50 has-aria-invalid:border-destructive has-aria-invalid:ring-destructive/50 has-data-[slot=combobox-chip]:px-1.5", className)}
       {...props}
     />
   )
@@ -238,7 +243,7 @@ function ComboboxChip({
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
       className={cn(
-        "has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 bg-elevated border-hairline text-foreground dark:bg-fill flex h-6 w-fit items-center justify-center gap-1 rounded-sm border px-1.5 text-[13px] whitespace-nowrap has-data-[slot=combobox-chip-remove]:pr-0.5 data-[state=active]:ring-2 data-[state=active]:ring-ring",
+        "has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 bg-elevated border-hairline text-foreground dark:bg-fill flex h-6 w-fit items-center justify-center gap-1 rounded-sm border px-1.5 text-[13px] whitespace-nowrap has-data-[slot=combobox-chip-remove]:pr-0.5",
         className
       )}
       {...props}

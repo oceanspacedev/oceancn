@@ -183,7 +183,7 @@ const tests = {
   combobox: async ({ scope, expect, texts, count, click, value, press, page, fw }) => {
     const single = `${scope} [placeholder="Cari kota"]`
     const multiple = `${scope} [placeholder="Tambah cabang"]`
-    const chips = async () => (await texts(`${scope} :is([data-slot="combobox-chip"], [data-reka-collection-item])`)).sort()
+    const chips = async () => (await texts(`${scope} [data-slot="combobox-chip"]`)).sort()
     await page.click(single)
     await page.type(single, 'me')
     await expect('filtered', () => texts('[role="option"]'), ['Medan'])
@@ -204,8 +204,18 @@ const tests = {
     await press('Backspace')
     if ((await chips()).length === 3) await press('Backspace')
     await expect('Backspace removes the last chip', chips, ['Jakarta', 'Medan'])
-    await page.click(`${scope} :is([data-slot="combobox-chip"], [data-reka-collection-item]) button`)
+    await page.click(`${scope} [data-slot="combobox-chip"] button`)
     await expect(`the button removes a chip (${fw})`, chips, ['Medan'])
+  },
+
+  select: async ({ scope, expect, texts, count, click }) => {
+    const trigger = `${scope} [aria-label="Penagihan"]`
+    const shown = () => texts(`${trigger} [data-slot="select-value"]`)
+    await expect('shows the text of the first value, not the value', shown, ['Setiap bulan'])
+    await click(trigger)
+    await click('[role="option"]', 'Setiap tahun')
+    await expect('list closed', () => count('[role="option"]'), 0)
+    await expect('shows the text of the choice', shown, ['Setiap tahun'])
   },
 
   direction: async ({ scope, expect, click, page, press, attribute }) => {
@@ -259,47 +269,12 @@ const tests = {
     await press('Escape')
     await expect('closed', () => count('[data-slot="navigation-menu-content"] li'), 0)
   },
-
-  'number-field': async ({ scope, expect, value, page }) => {
-    await page.click(`${scope} [data-slot="increment"]`)
-    await expect('one more', () => value(`${scope} input`), '3')
-  },
-
-  'pin-input': async ({ scope, expect, page }) => {
-    await page.click(`${scope} input`)
-    await page.keyboard.type('123456')
-    await expect('one digit per box', () => page.evaluate((scope) => [...document.querySelectorAll(`${scope} [data-slot="pin-input-slot"]`)].map((e) => e.value).join(''), scope), '123456')
-  },
-
-  stepper: async ({ scope, expect, click, page }) => {
-    await click(`${scope} button`, '3RekeningTujuan pencairan')
-    await expect('third step', () => page.evaluate((scope) => [...document.querySelectorAll(`${scope} [data-slot="stepper-item"], ${scope} [data-state]:has(> button)`)].map((e) => e.dataset.state), scope), ['completed', 'completed', 'active'])
-  },
-
-  'tags-input': async ({ scope, expect, texts, page, press }) => {
-    const tags = () => texts(`${scope} [data-reka-collection-item]`)
-    await page.type(`${scope} input`, 'Baru')
-    await press('Enter')
-    await expect('tag added', tags, ['Prioritas', 'Grosir', 'Baru'])
-    await page.click(`${scope} [data-reka-collection-item] button`)
-    await expect('tag removed', tags, ['Grosir', 'Baru'])
-  },
-
-  form: async ({ scope, expect, texts, click, page }) => {
-    await click(`${scope} button`, 'Simpan')
-    await expect('messages', () => texts(`${scope} [data-slot="form-message"]`), ['Isi nama toko.', 'Isi alamat email yang benar.'])
-    await page.type(`${scope} input[type="text"]`, 'Toko Laut')
-    await page.type(`${scope} input[type="email"]`, 'toko@contoh.com')
-    await click(`${scope} button`, 'Simpan')
-    await expect('saved', () => texts(`${scope} [role="status"]`), ['Tersimpan: Toko Laut'])
-  },
 }
-const only = { form: ['vue'], 'number-field': ['vue'], 'pin-input': ['vue'], stepper: ['vue'], 'tags-input': ['vue'] }
 
 const wanted = process.argv.slice(2)
 const jobs = Object.keys(tests)
   .filter((slug) => !wanted.length || wanted.includes(slug))
-  .flatMap((slug) => (only[slug] ?? all).map((fw) => ({ slug, fw })))
+  .flatMap((slug) => all.map((fw) => ({ slug, fw })))
 const total = jobs.length
 const site = await serve(path.join(root, 'apps/docs/dist'))
 const browser = await launch()

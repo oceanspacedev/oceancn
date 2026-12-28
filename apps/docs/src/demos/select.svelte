@@ -10,7 +10,7 @@
   } from "@oceanui/svelte/select"
 </script>
 
-<Select type="single">
+<Select>
   <SelectTrigger class="w-full max-w-56" aria-label="Region">
     <SelectValue placeholder="Pilih region" />
   </SelectTrigger>

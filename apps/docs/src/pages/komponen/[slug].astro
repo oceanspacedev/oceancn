@@ -1,63 +1,180 @@
 ---
-import { Code } from "astro:components"
+import CodeBox from "../../components/CodeBox.astro"
 import Command from "../../components/Command.astro"
-import Preview from "../../components/Preview.astro"
+import Contents from "../../components/Contents.astro"
+import Example from "../../components/Example.astro"
+import PageHeader from "../../components/PageHeader.astro"
+import { meanings, primitiveOf, stateOf } from "../../data/api"
 import { documented, type Entry } from "../../data/components"
+import api from "../../generated/api.json"
+import examples from "../../generated/examples.json"
 import Base from "../../layouts/Base.astro"
-import { addCommand, availability, demoSource, installOf } from "../../lib/frameworks"
+import { addCommand, frameworks, installOf, sourceOf } from "../../lib/frameworks"
+import { importLine } from "../../../../../scripts/lib/examples.mjs"
+
+type Prop = { part: string; name: string; type: string; default?: string }
 
 export const getStaticPaths = () => documented.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }))
 
 const { entry } = Astro.props as { entry: Entry }
 const install = installOf(entry)
-const { available, missing, shownFor } = availability(entry)
-const list = new Intl.ListFormat("id", { type: "conjunction" })
+const more = (examples as Record<string, { id: string; title: string; text: string }[]>)[entry.slug] ?? []
+const { parts, props } = (api as Record<string, { parts: string[]; props: Prop[] }>)[entry.slug] ?? { parts: [], props: [] }
+const state = stateOf(entry.slug)
+const primitive = primitiveOf(frameworks[0], entry.slug)
+const hasApi = props.length > 0 || state || primitive
+const contents = [
+  ...(install.length ? [{ id: "pasang", title: "Pasang" }] : []),
+  ...(parts.length ? [{ id: "pakai", title: "Pakai" }] : []),
+  ...(more.length ? [{ id: "contoh", title: "Contoh" }] : []),
+  ...more.map(({ id, title }) => ({ id, title, nested: true })),
+  ...(hasApi ? [{ id: "api", title: "Referensi API" }] : []),
+]
+/** Text with `code` in it, as HTML. */
+const inline = (text: string) =>
+  text.replaceAll("<", "&lt;").replace(/`([^`]+)`/g, '<code class="bg-recessed rounded-sm px-1 py-0.5 font-mono text-[13px]">$1</code>')
+const h2 = "scroll-mt-20 text-xl font-semibold tracking-tight"
+const th = "text-muted-foreground px-4 py-2.5 text-left text-[13px] font-medium"
+const td = "border-hairline border-t px-4 py-2.5 align-top"
+const code = "font-mono text-[13px]"
 ---
 
 <Base title={entry.name} description={entry.description}>
-  <div class="mx-auto grid grid-cols-1 max-w-5xl gap-8">
-    <header>
-      <h1 class="text-2xl font-semibold tracking-tight">{entry.name}</h1>
-      <p class="text-muted-foreground mt-1.5 text-base">{entry.description}</p>
-      {
-        missing.length > 0 && (
-          <p class="bg-info-tint text-info-text mt-4 rounded-lg px-3 py-2 text-sm">
-            Hanya ada untuk {list.format(available.map(({ label }) => label))}. {entry.instead}
-          </p>
-        )
-      }
-    </header>
-
-    <section aria-label="Contoh" class="border-border bg-background rounded-lg border">
-      <Preview slug={entry.slug} />
-    </section>
-
+  <PageHeader title={entry.name} description={entry.description}>
     {
-      install.length > 0 && (
-        <section class="grid grid-cols-1 gap-3">
-          <h2 class="text-base font-semibold">Pasang</h2>
-          <Command code={addCommand(...install)} />
-        </section>
+      parts.length > 0 && (
+        <ul class="flex flex-wrap gap-x-4 gap-y-1">
+          {frameworks.map((framework) => (
+            <li data-for={framework.id}>
+              <a
+                href={sourceOf(framework, entry.slug)}
+                class="text-muted-foreground hover:text-foreground text-[13px] underline-offset-4 hover:underline"
+              >
+                Kode sumber {framework.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       )
     }
+  </PageHeader>
 
-    <section class="grid grid-cols-1 gap-3">
-      <h2 class="text-base font-semibold">Kode</h2>
+  <div class="grid grid-cols-1 gap-16 px-4 py-10 sm:px-8 lg:px-12 xl:grid-cols-[minmax(0,1fr)_13rem]">
+    <div class="grid max-w-3xl min-w-0 grid-cols-1 content-start gap-14">
+      <Example id={entry.slug} />
+
       {
-        available.map((framework) => (
-          <div data-for={shownFor(framework)} class="border-fill bg-card min-w-0 overflow-hidden rounded-lg border">
-            <p data-for-label class="border-hairline text-muted-foreground border-b px-4 py-2 text-[13px] font-medium">
-              {framework.label}
-            </p>
-            <Code
-              code={demoSource(framework, entry.slug)}
-              lang={framework.lang}
-              themes={{ light: "github-light", dark: "github-dark" }}
-              defaultColor={false}
-            />
-          </div>
-        ))
+        install.length > 0 && (
+          <section class="grid grid-cols-1 gap-4">
+            <h2 id="pasang" class={h2}>Pasang</h2>
+            <Command code={addCommand(...install)} />
+          </section>
+        )
       }
-    </section>
+
+      {
+        parts.length > 0 && (
+          <section class="grid grid-cols-1 gap-4">
+            <h2 id="pakai" class={h2}>Pakai</h2>
+            <p>Impornya sama di React, Vue dan Svelte. Ambil bagian yang Anda perlukan saja.</p>
+            <div class="border-hairline bg-card overflow-hidden rounded-lg border">
+              <CodeBox code={importLine(parts, `@/components/ui/${entry.slug}`)} lang="tsx" />
+            </div>
+          </section>
+        )
+      }
+
+      {
+        more.length > 0 && (
+          <section class="grid grid-cols-1 gap-8">
+            <h2 id="contoh" class={h2}>Contoh</h2>
+            {more.map(({ id, title, text }) => (
+              <div class="grid grid-cols-1 gap-3">
+                <h3 id={id} class="scroll-mt-20 text-base font-semibold">{title}</h3>
+                {text && <p set:html={inline(text)} />}
+                <Example id={id} />
+              </div>
+            ))}
+          </section>
+        )
+      }
+
+      {
+        hasApi && (
+          <section class="grid grid-cols-1 gap-5">
+            <h2 id="api" class={h2}>Referensi API</h2>
+            {state && (
+              <div class="border-hairline bg-card overflow-x-auto rounded-lg border">
+                <table class="w-full min-w-md">
+                  <thead>
+                    <tr>
+                      <th class={th}>Keperluan</th>
+                      {frameworks.map((framework) => (
+                        <th data-for={framework.id} class={th}>{framework.label}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class={td}>Keadaan awal</td>
+                      {frameworks.map(({ id }) => (
+                        <td data-for={id} class={`${td} ${code}`}>{state.start[id]}</td>
+                      ))}
+                    </tr>
+                    <tr>
+                      <td class={td}>Baca dan ubah dari kode Anda</td>
+                      {frameworks.map(({ id }) => (
+                        <td data-for={id} class={`${td} ${code}`}>{state.control[id]}</td>
+                      ))}
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {props.length > 0 && (
+              <div class="border-hairline bg-card overflow-x-auto rounded-lg border">
+                <table class="w-full min-w-xl">
+                  <thead>
+                    <tr>
+                      <th class={th}>Properti</th>
+                      <th class={th}>Pilihan</th>
+                      <th class={th}>Bawaan</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {props.map((prop) => (
+                      <tr>
+                        <td class={td}>
+                          <span class={code}>
+                            <span class="text-muted-foreground">{prop.part}</span> {prop.name}
+                          </span>
+                          {meanings[prop.name] && <span class="text-muted-foreground mt-0.5 block text-[13px]">{meanings[prop.name]}</span>}
+                        </td>
+                        <td class={`${td} ${code}`}>{prop.type.replaceAll('"', "").replaceAll(" | ", ", ")}</td>
+                        <td class={`${td} ${code}`}>{prop.default ?? "–"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {primitive &&
+              frameworks.map((framework) => {
+                const { name, href } = primitiveOf(framework, entry.slug)!
+                return (
+                  <p data-for={framework.id}>
+                    Properti lain diteruskan ke{" "}
+                    <a href={href} class="text-link underline underline-offset-4">
+                      {name}
+                    </a>
+                    , pustaka {framework.label} di baliknya.
+                  </p>
+                )
+              })}
+          </section>
+        )
+      }
+    </div>
+    <Contents items={contents} />
   </div>
 </Base>

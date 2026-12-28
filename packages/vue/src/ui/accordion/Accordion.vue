@@ -8,7 +8,9 @@ import {
   useForwardPropsEmits,
 } from "reka-ui"
 
-const props = defineProps<AccordionRootProps & { class?: HTMLAttributes["class"] }>()
+const props = withDefaults(defineProps<AccordionRootProps & { class?: HTMLAttributes["class"] }>(), {
+  collapsible: true,
+})
 const emits = defineEmits<AccordionRootEmits>()
 
 const delegatedProps = reactiveOmit(props, "class")

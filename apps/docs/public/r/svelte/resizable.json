@@ -11,7 +11,7 @@
     {
       "target": "resizable/index.ts",
       "type": "registry:ui",
-      "content": "import { Pane } from \"paneforge\";\nimport Handle from \"./resizable-handle.svelte\";\nimport PaneGroup from \"./resizable-pane-group.svelte\";\n\nexport {\n\tPaneGroup,\n\tPane,\n\tHandle,\n\t//\n\tPaneGroup as ResizablePaneGroup,\n\tPane as ResizablePane,\n\tHandle as ResizableHandle,\n};\n"
+      "content": "import { Pane } from \"paneforge\";\nimport Handle from \"./resizable-handle.svelte\";\nimport PaneGroup from \"./resizable-pane-group.svelte\";\n\nexport {\n\tPaneGroup,\n\tPane,\n\tHandle,\n\t//\n\tPaneGroup as ResizablePaneGroup,\n\tPaneGroup as ResizablePanelGroup,\n\tPane as ResizablePane,\n\tPane as ResizablePanel,\n\tHandle as ResizableHandle,\n};\n"
     },
     {
       "target": "resizable/resizable-handle.svelte",
@@ -21,7 +21,7 @@
     {
       "target": "resizable/resizable-pane-group.svelte",
       "type": "registry:ui",
-      "content": "<script lang=\"ts\">\n\timport * as ResizablePrimitive from \"paneforge\";\n\timport { cn } from \"$UTILS$.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tthis: paneGroup = $bindable(),\n\t\tclass: className,\n\t\t...restProps\n\t}: ResizablePrimitive.PaneGroupProps & {\n\t\tthis?: ResizablePrimitive.PaneGroup;\n\t} = $props();\n</script>\n\n<ResizablePrimitive.PaneGroup\n\tbind:ref\n\tbind:this={paneGroup}\n\tdata-slot=\"resizable-pane-group\"\n\tclass={cn(\n\t\t\"flex h-full w-full data-[direction=vertical]:flex-col\",\n\t\tclassName\n\t)}\n\t{...restProps}\n/>\n"
+      "content": "<script lang=\"ts\">\n\timport * as ResizablePrimitive from \"paneforge\";\n\timport { cn } from \"$UTILS$.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tthis: paneGroup = $bindable(),\n\t\torientation = \"horizontal\",\n\t\tdirection = orientation,\n\t\tclass: className,\n\t\t...restProps\n\t}: Omit<ResizablePrimitive.PaneGroupProps, \"direction\"> & {\n\t\torientation?: \"horizontal\" | \"vertical\";\n\t\tdirection?: \"horizontal\" | \"vertical\";\n\t\tthis?: ResizablePrimitive.PaneGroup;\n\t} = $props();\n</script>\n\n<ResizablePrimitive.PaneGroup\n\tbind:ref\n\tbind:this={paneGroup}\n\t{direction}\n\tdata-slot=\"resizable-pane-group\"\n\tclass={cn(\n\t\t\"flex h-full w-full data-[direction=vertical]:flex-col\",\n\t\tclassName\n\t)}\n\t{...restProps}\n/>\n"
     }
   ]
 }

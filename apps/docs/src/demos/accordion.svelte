@@ -7,7 +7,7 @@
   } from "@oceanui/svelte/accordion"
 </script>
 
-<Accordion type="single" value="biaya" class="w-full max-w-md">
+<Accordion value="biaya" class="w-full max-w-md">
   <AccordionItem value="biaya">
     <AccordionTrigger>Bagaimana cara menghitung biayanya?</AccordionTrigger>
     <AccordionContent>Tagihan dihitung per anggota aktif setiap bulan.</AccordionContent>

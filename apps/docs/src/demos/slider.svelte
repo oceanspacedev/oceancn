@@ -3,5 +3,5 @@
 </script>
 
 <div class="w-full max-w-sm py-2">
-  <Slider type="single" value={60} aria-label="Volume" />
+  <Slider value={[60]} aria-label="Volume" />
 </div>

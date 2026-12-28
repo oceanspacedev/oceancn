@@ -2,24 +2,33 @@ import assert from 'node:assert/strict'
 import { access, readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { test } from 'node:test'
-import { build } from './build.mjs'
+import { build, checkParity } from './build.mjs'
 
 const root = path.resolve(import.meta.dirname, '..')
-const { output, index, frameworkOnly } = await build()
+const { output, index } = await build()
+const { exclude } = JSON.parse(await readFile(path.join(root, 'oceanui.config.json'), 'utf8'))
 const files = [...output]
 const items = files.filter(([file]) => file.startsWith('apps/docs/public/r/')).map(([file, text]) => ({ file, ...JSON.parse(text) }))
 
-test('all three frameworks ship the same components, except those listed in frameworkOnly', () => {
-  const shared = (name) => Object.keys(index[name]).filter((component) => !frameworkOnly[component]).sort()
-  assert.deepEqual(shared('vue'), shared('react'))
-  assert.deepEqual(shared('svelte'), shared('react'))
+test('React, Vue and Svelte ship exactly the same components', () => {
+  const list = (name) => Object.keys(index[name]).sort()
+  assert.ok(list('react').length >= 65)
+  assert.deepEqual(list('vue'), list('react'))
+  assert.deepEqual(list('svelte'), list('react'))
 })
 
-test('every shadcn component is in Ocean UI', async () => {
+test('a component that one framework lacks stops the build', () => {
+  const card = { card: {} }
+  assert.throws(() => checkParity({ react: card, vue: { ...card, stepper: {} }, svelte: card }), /"stepper" is missing in react and svelte/)
+  assert.doesNotThrow(() => checkParity({ react: card, vue: card, svelte: card }))
+})
+
+test('every shadcn component is in Ocean UI, except the excluded ones', async () => {
   for (const framework of ['react', 'vue', 'svelte']) {
     const upstream = (await readdir(path.join(root, `upstream/${framework}/ui`))).map((name) => name.replace(/\.tsx$/, ''))
     assert.ok(upstream.length > 50, `${framework}: upstream looks empty`)
-    assert.deepEqual(upstream.filter((component) => !index[framework][component]), [], framework)
+    assert.deepEqual(upstream.filter((component) => !index[framework][component] && !exclude.includes(component)), [], framework)
+    assert.deepEqual(exclude.filter((component) => index[framework][component]), [], framework)
   }
 })
 
@@ -45,22 +54,34 @@ test('icon packages carry a version, or shadcn-vue swaps them for another librar
 test('every component has a page in the style guide', async () => {
   const documented = await readFile(path.join(root, 'apps/docs/src/data/components.ts'), 'utf8')
   const slugs = new Set([...documented.matchAll(/slug: "([\w-]+)"/g)].map((match) => match[1]))
-  const components = new Set(['react', 'vue', 'svelte'].flatMap((name) => Object.keys(index[name])))
-  assert.deepEqual([...components].filter((component) => !slugs.has(component)), [])
+  assert.deepEqual(Object.keys(index.react).filter((component) => !slugs.has(component)), [])
 })
 
-test('every demo exists in each framework that has the component', async () => {
-  const previews = files.filter(([file]) => file.includes('/previews/'))
+test('every demo exists in all three frameworks', async () => {
+  const previews = files.filter(([file]) => file.includes('/previews/') && !file.includes('--')) // examples are generated for all three
   const extensions = { react: 'tsx', vue: 'vue', svelte: 'svelte' }
   await Promise.all(previews.flatMap(([file, text]) => {
     const slug = path.basename(file, '.astro')
     return Object.entries(extensions)
-      .filter(([name]) => frameworkOnly[slug]?.includes(name) ?? true)
       .map(([, extension]) => {
         assert.ok(text.includes(`${slug}.${extension}`), `${slug}: preview lacks ${extension}`)
         return access(path.join(root, `apps/docs/src/demos/${slug}.${extension}`))
       })
   }))
+})
+
+test('variants and sizes in the API tables work in all three frameworks', async () => {
+  const api = JSON.parse(output.get('apps/docs/src/generated/api.json'))
+  for (const [name, { props }] of Object.entries(api)) {
+    for (const prop of props.filter(({ type }) => type.includes('"'))) {
+      const values = [...prop.type.matchAll(/"([\w-]+)"/g)].map((match) => match[1]).filter((value) => value !== 'default')
+      for (const framework of ['vue', 'svelte']) {
+        const code = files.filter(([file]) => file.startsWith(`packages/${framework}/src/ui/${name}/`)).map(([, text]) => text).join('\n')
+        const absent = values.filter((value) => !new RegExp(`(?<![\\w-])${value}(?![\\w-])`).test(code))
+        assert.deepEqual(absent, [], `${framework}: ${prop.part} ${prop.name}`)
+      }
+    }
+  }
 })
 
 test('the code block brings its syntax highlighter', () => {

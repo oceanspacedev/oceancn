@@ -1,1 +1,1 @@
-{ "extends": "../../tsconfig.base.json", "compilerOptions": { "jsx": "preserve", "jsxImportSource": "vue" }, "include": ["src/demos/*.vue"] }
+{ "extends": "../../tsconfig.base.json", "compilerOptions": { "jsx": "preserve", "jsxImportSource": "vue" }, "include": ["src/demos/*.vue", "src/generated/examples/*.vue"] }

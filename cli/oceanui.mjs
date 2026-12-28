@@ -80,7 +80,7 @@
     )
   }
 
-  /** What `create vite` leaves out and shadcn insists on: Tailwind CSS and the @/ alias. */
+  /** What a new Vite project lacks and shadcn insists on: Tailwind CSS and the @/ alias. SvelteKit 3 is one too. */
   async function prepareVite() {
     const config = firstOf(['vite.config.ts', 'vite.config.mts', 'vite.config.js', 'vite.config.mjs'])
     if (!config) return // Next.js, Nuxt and others: shadcn's own setup says what is missing
@@ -119,9 +119,11 @@
       } else edits[file] = `@import "tailwindcss";\n${text}`
     }
     if (needsAlias) {
-      if (/\bresolve:/.test(source) || !/defineConfig\(\{/.test(source)) throw manual(`Alias @/ tidak bisa ditambahkan otomatis di ${config}.`)
-      imports.unshift("import { fileURLToPath } from 'node:url'")
-      source = source.replace('defineConfig({', "defineConfig({\n  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },")
+      const alias = "'@': fileURLToPath(new URL('./src', import.meta.url))"
+      if (!source.includes('fileURLToPath')) imports.unshift("import { fileURLToPath } from 'node:url'")
+      if (/\balias:\s*\{/.test(source)) source = source.replace(/\balias:\s*\{/, (match) => `${match} ${alias},`)
+      else if (/\b(alias|resolve):/.test(source) || !source.includes('defineConfig({')) throw manual(`Alias @/ tidak bisa ditambahkan otomatis di ${config}.`)
+      else source = source.replace('defineConfig({', `defineConfig({\n  resolve: { alias: { ${alias} } },`)
     }
     for (const file of needsPaths) {
       const text = contents[file]
@@ -132,7 +134,7 @@
         ? text.replace(options, (_, open, empty) => `${open}\n    ${paths}${empty ? '\n  }' : ','}`)
         : text.replace(/\{(\s*\})?/, (_, empty) => `{\n  "compilerOptions": {\n    ${paths}\n  }${empty ? '\n}' : ','}`)
     }
-    if (imports.length) edits[config] = `${imports.join('\n')}\n${source}`
+    if (source !== read(config)) edits[config] = [...imports, source].join('\n')
 
     const missing = [...(needsTailwind ? ['tailwindcss', '@tailwindcss/vite'] : []), ...(needsAlias && typescript && !installed['@types/node'] ? ['@types/node'] : [])]
     if (missing.length) await run(manager(), [manager() === 'npm' ? 'install' : 'add', '-D', ...missing])
@@ -140,26 +142,39 @@
     if (note) console.log(note)
   }
 
-  /** shadcn-svelte asks for everything it is not told, so tell it everything. */
-  async function svelteOptions() {
+  /** SvelteKit brings its own ways to add Tailwind CSS and, in version 2, an alias. */
+  async function prepareKit() {
     if (!packages().tailwindcss) {
       console.log('Menyiapkan Tailwind CSS')
       await run('npx', ['-y', 'sv@latest', 'add', 'tailwindcss=plugins:none', '--no-git-check', '--no-install'])
       await run(manager(), ['install'])
     }
-    if (packages()['@sveltejs/kit']) await run('npx', ['svelte-kit', 'sync']) // writes the aliases shadcn-svelte looks for
+    const config = firstOf(['svelte.config.js', 'svelte.config.ts'])
+    if (config && /^\D*2\b/.test(packages()['@sveltejs/kit'])) {
+      const source = read(config)
+      if (!/["']@["']\s*:/.test(source)) {
+        const place = [/\balias:\s*\{/, /\bkit:\s*\{/].find((pattern) => pattern.test(source))
+        if (!place) throw new Problem(`Alias @/ tidak bisa ditambahkan otomatis di ${config}.\nTambahkan alias: { '@': './src' } di dalam kit, lalu ulangi perintah ini.`)
+        console.log('Menyiapkan alias @/')
+        writeFileSync(at(config), source.replace(place, (match) => (match.startsWith('alias') ? `${match} '@': './src',` : `${match}\n    alias: { '@': './src' },`)))
+      }
+    } else await prepareVite()
+    await run('npx', ['svelte-kit', 'sync']) // writes the aliases shadcn-svelte looks for
+  }
+
+  /** shadcn-svelte asks for everything it is not told, so tell it everything. The folders are those of React and Vue. */
+  function svelteOptions() {
     const css = readdirSync(at('src'), { recursive: true })
       .map((file) => path.posix.join('src', String(file).replaceAll('\\', '/')))
       .find((file) => file.endsWith('.css') && /@import\s+["']tailwindcss["']/.test(read(file)))
     if (!css) throw new Problem('File CSS yang mengimpor Tailwind tidak ditemukan di src.')
-    const lib = JSON.parse(read('package.json')).imports?.['#lib/*'] ? '#lib' : '$lib' // SvelteKit 3 and 2
-    const alias = { components: `${lib}/components`, lib, utils: `${lib}/utils`, hooks: `${lib}/hooks`, ui: `${lib}/components/ui` }
+    const alias = { components: '@/components', lib: '@/lib', utils: '@/lib/utils', hooks: '@/hooks', ui: '@/components/ui' }
     return ['--preset', 'nova', '--base-color', 'neutral', '--css', css, '--no-reinstall', ...Object.entries(alias).flatMap(([name, value]) => [`--${name}-alias`, value])]
   }
 
   async function setup(id) {
-    if (id !== 'svelte') await prepareVite()
-    const options = id === 'svelte' ? await svelteOptions() : frameworks[id].init
+    await (packages()['@sveltejs/kit'] ? prepareKit() : prepareVite())
+    const options = id === 'svelte' ? svelteOptions() : frameworks[id].init
     console.log('Menyiapkan shadcn')
     try {
       await run('npx', ['-y', frameworks[id].cli, 'init', ...options], id === 'svelte' && 'Continue?')
@@ -205,12 +220,10 @@
     return kept
   }
 
-  function check(names, id, index) {
+  function check(names, index) {
     for (const name of names) {
-      if (name === 'theme' || index[id].includes(name)) continue
-      const elsewhere = Object.keys(frameworks).filter((other) => index[other].includes(name))
-      if (elsewhere.length) throw new Problem(`"${name}" hanya ada untuk ${elsewhere.map((other) => frameworks[other].label).join(' dan ')}.`)
-      const similar = index[id].filter((known) => known.includes(name) || name.includes(known))
+      if (name === 'theme' || index.includes(name)) continue
+      const similar = index.filter((known) => known.includes(name) || name.includes(known))
       throw new Problem(`Tidak ada komponen "${name}".${similar.length ? ` Mungkin maksud Anda: ${similar.join(', ')}.` : ' Lihat daftarnya dengan "list".'}`)
     }
   }
@@ -224,17 +237,17 @@
     if (!command || flags.has('--help') || flags.has('-h')) return console.log(help)
     if (!['add', 'list'].includes(command)) throw new Problem(`Perintah tidak dikenal: ${command}\n\n${help}`)
 
-    const id = detect(flags)
+    const id = command === 'add' && detect(flags) // the list is the same everywhere
     const response = await fetch(`${REGISTRY}/index.json`).catch((error) => {
       throw new Problem(`Daftar komponen tidak bisa diambil: ${error.cause?.message ?? error.message}`)
     })
     if (!response.ok) throw new Problem(`Daftar komponen tidak bisa diambil: HTTP ${response.status} dari ${REGISTRY}`)
     const index = await response.json()
-    if (command === 'list') return console.log(index[id].join('\n'))
+    if (command === 'list') return console.log(index.join('\n'))
 
-    const wanted = flags.has('--all') ? index[id] : [...new Set(names)]
+    const wanted = flags.has('--all') ? index : [...new Set(names)]
     if (!wanted.length) throw new Problem('Sebutkan komponennya, misalnya: add button')
-    check(wanted, id, index)
+    check(wanted, index)
 
     if (!existsSync(at('components.json'))) await setup(id)
     const theme = hasTheme() ? [] : ['theme']
@@ -244,7 +257,7 @@
 
     const { aliases } = JSON.parse(read('components.json'))
     const folder = `${aliases.ui ?? `${aliases.components}/ui`}/${wanted.length === 1 ? wanted[0] : '<komponen>'}`
-    console.log(`\nSelesai. Impor dari "${folder}${id === 'svelte' ? '/index.js' : ''}".`)
+    console.log(`\nSelesai. Impor dari "${folder}${folder.startsWith('#') ? '/index.js' : ''}".`) // # imports need the full path
   }
 
   await main().catch((error) => {

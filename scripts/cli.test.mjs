@@ -172,14 +172,23 @@ test('a failed setup is tried again the next time', async () => {
   assert.equal(await read('components.json'), '')
 })
 
-for (const [version, imports, lib] of [['3', { '#lib/*': './src/lib/*' }, '#lib'], ['2', undefined, '$lib']]) {
-  test(`uses ${lib} in SvelteKit ${version}`, async () => {
+for (const [version, config, before, after] of [
+  ['^3.2.0', 'vite.config.ts', 'export default defineConfig({\n  plugins: [sveltekit()],\n})\n', /resolve: \{ alias: \{ '@': fileURLToPath/],
+  ['^2.70.0', 'svelte.config.js', 'export default { kit: { adapter: adapter() } }\n', /kit: \{\n    alias: \{ '@': '\.\/src' \}, adapter/],
+  ['^2.70.0', 'svelte.config.js', "export default { kit: { alias: { $data: './data' } } }\n", /alias: \{ '@': '\.\/src', \$data: '\.\/data' \}/],
+]) {
+  test(`SvelteKit ${version} imports from @/ like React and Vue (${config})`, async () => {
     const { read, run } = await project({
-      'package.json': { imports, devDependencies: { svelte: '5', '@sveltejs/kit': version, tailwindcss: '4' } },
+      'package.json': { devDependencies: { svelte: '5', '@sveltejs/kit': version, tailwindcss: '4', '@types/node': '22' } },
+      'tsconfig.json': '{ "compilerOptions": { "strict": true } }',
       'src/routes/layout.css': "@import 'tailwindcss';\n",
+      [config]: before,
     })
-    const { output } = await run(['add', 'card'])
-    assert.ok((await read('calls.log')).includes(`--css src/routes/layout.css --no-reinstall --components-alias ${lib}/components --lib-alias ${lib} `), output)
+    const { code, output } = await run(['add', 'card'])
+    assert.equal(code, 0, output)
+    assert.match(output, /Impor dari "@\/components\/ui\/card"\./)
+    assert.match(await read(config), after)
+    assert.match(await read('calls.log'), /^npx svelte-kit sync\nnpx .* init .*--css src\/routes\/layout\.css .*--ui-alias @\/components\/ui\n/)
   })
 }
 
@@ -190,7 +199,7 @@ test('explains what is wrong', async () => {
     [{ 'package.json': {} }, ['add', 'card'], /tidak ditemukan di package\.json/],
     [both, ['add', 'card'], /React dan Vue\. Tambahkan salah satu: --react atau --vue/],
     [ready, ['add'], /Sebutkan komponennya/],
-    [ready, ['add', 'stepper'], /"stepper" hanya ada untuk Vue/],
+    [ready, ['add', 'stepper'], /Tidak ada komponen "stepper"\. Lihat daftarnya/],
     [ready, ['add', 'table-data'], /Tidak ada komponen "table-data"\. Mungkin maksud Anda: table/],
     [ready, ['add', 'card', '--force'], /Pilihan tidak dikenal: --force/],
   ]
@@ -201,5 +210,5 @@ test('explains what is wrong', async () => {
     assert.match(output, message)
     assert.equal(await read('calls.log'), '')
   }))
-  assert.equal((await (await project(both)).run(['list', '--vue'])).output.trim(), JSON.parse(index).vue.join('\n'))
+  assert.equal((await (await project({})).run(['list'])).output.trim(), JSON.parse(index).join('\n'))
 })

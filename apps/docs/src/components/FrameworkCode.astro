@@ -1,0 +1,17 @@
+---
+import { frameworks, type Framework } from "../lib/frameworks"
+import CodeBox from "./CodeBox.astro"
+type Props = { code: Record<Framework["id"], string> }
+const { code } = Astro.props
+---
+
+{
+  frameworks.map((framework) => (
+    <div data-for={framework.id} class="bg-card min-w-0">
+      <p data-for-label class="border-hairline text-muted-foreground border-b px-4 py-2 text-[13px] font-medium">
+        {framework.label}
+      </p>
+      <CodeBox code={code[framework.id]} lang={framework.lang} />
+    </div>
+  ))
+}

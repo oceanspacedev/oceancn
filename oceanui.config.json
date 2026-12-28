@@ -1,25 +1,17 @@
 {
   "name": "oceanui",
   "registryUrl": "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r",
-  "frameworkOnly": {
-    "form": [
-      "vue"
-    ],
-    "number-field": [
-      "vue"
-    ],
-    "pin-input": [
-      "vue"
-    ],
-    "range-calendar": [
-      "vue",
-      "svelte"
-    ],
-    "stepper": [
-      "vue"
-    ],
-    "tags-input": [
-      "vue"
+  "exclude": [
+    "form",
+    "number-field",
+    "pin-input",
+    "range-calendar",
+    "stepper",
+    "tags-input"
+  ],
+  "replace": {
+    "vue": [
+      "combobox"
     ]
   },
   "upstream": {

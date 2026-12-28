@@ -18,7 +18,13 @@
 	}: WithoutChild<SelectPrimitive.ContentProps> & {
 		portalProps?: WithoutChildrenOrChild<ComponentProps<typeof SelectPortal>>;
 	} = $props();
+
+	const offscreen = typeof document === "undefined" ? undefined : document.createElement("div");
 </script>
+
+<SelectPrimitive.Portal to={offscreen}>
+	{@render children?.()}
+</SelectPrimitive.Portal>
 
 <SelectPortal {...portalProps}>
 	<SelectPrimitive.Content

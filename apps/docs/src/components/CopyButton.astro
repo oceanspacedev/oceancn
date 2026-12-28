@@ -1,0 +1,18 @@
+---
+/** Copies the text of the <pre> or <code> next to it. */
+import { CheckIcon, CopyIcon } from "@phosphor-icons/react"
+type Props = { class?: string }
+---
+
+<button
+  type="button"
+  data-copy
+  aria-label="Salin kode"
+  class:list={[
+    "group text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-ring flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md outline-none focus-visible:ring-2",
+    Astro.props.class,
+  ]}
+>
+  <CopyIcon className="size-4 group-data-copied:hidden" />
+  <CheckIcon className="text-success hidden size-4 group-data-copied:block" />
+</button>

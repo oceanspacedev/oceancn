@@ -6,7 +6,26 @@ import { cn } from "../lib/utils"
 
 import { CaretDownIcon, CaretUpDownIcon, CaretUpIcon, CheckIcon } from "@phosphor-icons/react"
 
-const Select = SelectPrimitive.Root
+/** The value and text of every item in the list, so that SelectValue can show the text. */
+function itemsIn(children: React.ReactNode): { value: unknown; label: React.ReactNode }[] {
+  return React.Children.toArray(children).flatMap((child) => {
+    if (!React.isValidElement<{ value?: unknown; children?: React.ReactNode }>(child)) return []
+    const { value, children } = child.props
+    return value === undefined ? itemsIn(children) : [{ value, label: children }]
+  })
+}
+
+function Select<Value, Multiple extends boolean | undefined = false>({
+  items,
+  children,
+  ...props
+}: SelectPrimitive.Root.Props<Value, Multiple>) {
+  return (
+    <SelectPrimitive.Root items={items ?? itemsIn(children)} {...props}>
+      {children}
+    </SelectPrimitive.Root>
+  )
+}
 
 function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   return (

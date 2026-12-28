@@ -4,8 +4,9 @@
 	let {
 		open = $bindable(false),
 		value = $bindable(),
+		type = "single",
 		...restProps
-	}: SelectPrimitive.RootProps = $props();
+	}: SelectPrimitive.RootProps | (Omit<Extract<SelectPrimitive.RootProps, { type: "single" }>, "type"> & { type?: undefined }) = $props();
 </script>
 
-<SelectPrimitive.Root bind:open bind:value={value as never} {...restProps} />
+<SelectPrimitive.Root bind:open bind:value={value as never} type={type as never} {...restProps} />

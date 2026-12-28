@@ -1,0 +1,28 @@
+---
+/** The page's sections, next to the text on wide screens. */
+type Props = { items: { id: string; title: string; nested?: boolean }[] }
+const { items } = Astro.props
+---
+
+<nav aria-label="Di halaman ini" data-contents class="hidden xl:block">
+  <div class="no-scrollbar sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto">
+    <p class="text-[13px] font-medium">Di halaman ini</p>
+    <ul class="border-hairline mt-3 border-l">
+      {
+        items.map(({ id, title, nested }) => (
+          <li>
+            <a
+              href={`#${id}`}
+              class:list={[
+                "text-muted-foreground hover:text-foreground focus-visible:ring-ring aria-[current=true]:border-primary aria-[current=true]:text-foreground -ml-px block border-l border-transparent py-1.5 text-[13px] outline-none focus-visible:ring-2",
+                nested ? "pl-7" : "pl-4",
+              ]}
+            >
+              {title}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</nav>

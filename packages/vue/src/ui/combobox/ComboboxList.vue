@@ -1,33 +1,25 @@
 <script setup lang="ts">
-import type { ComboboxContentEmits, ComboboxContentProps } from "reka-ui"
+import type { ComboboxViewportProps } from "reka-ui"
 import type { HTMLAttributes } from "vue"
 import { reactiveOmit } from "@vueuse/core"
 import { cn } from "../../lib/utils"
-import { ComboboxContent, ComboboxPortal, useForwardPropsEmits } from "reka-ui"
+import { ComboboxViewport, injectComboboxRootContext, useForwardProps } from "reka-ui"
 
-defineOptions({
-  inheritAttrs: false,
-})
-
-const props = withDefaults(defineProps<ComboboxContentProps & { class?: HTMLAttributes["class"] }>(), {
-  position: "popper",
-  align: "start",
-  sideOffset: 6,
-})
-const emits = defineEmits<ComboboxContentEmits>()
+const props = defineProps<ComboboxViewportProps & { class?: HTMLAttributes["class"] }>()
 
 const delegatedProps = reactiveOmit(props, "class")
-const forwarded = useForwardPropsEmits(delegatedProps, emits)
+
+const forwarded = useForwardProps(delegatedProps)
+const root = injectComboboxRootContext()
 </script>
 
 <template>
-  <ComboboxPortal>
-    <ComboboxContent
-      data-slot="combobox-content"
-      v-bind="{ ...$attrs, ...forwarded }"
-      :class="cn('data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2 group/combobox-content z-50 w-(--reka-combobox-trigger-width) data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 ring-border bg-popover text-popover-foreground overflow-hidden rounded-lg shadow-lg ring-1 duration-150 *:data-[slot=input-group]:m-1.5 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:shadow-none', props.class)"
-    >
-      <slot />
-    </ComboboxContent>
-  </ComboboxPortal>
+  <ComboboxViewport
+    data-slot="combobox-list"
+    :data-empty="root.filterState.value.count === 0 ? '' : undefined"
+    v-bind="forwarded"
+    :class="cn('overscroll-contain no-scrollbar max-h-80 scroll-py-1.5 overflow-y-auto p-1.5 data-empty:p-0', props.class)"
+  >
+    <slot />
+  </ComboboxViewport>
 </template>
