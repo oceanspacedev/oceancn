@@ -14,7 +14,7 @@
 	bind:this={ref}
 	data-slot="attachment-description"
 	class={cn(
-		"block min-w-0 truncate group-data-[state=error]/attachment:text-destructive/80 text-muted-foreground mt-0.5 text-xs",
+		"block min-w-0 truncate text-muted-foreground group-data-[state=error]/attachment:text-destructive-text mt-0.5 text-xs",
 		"max-w-full",
 		className
 	)}

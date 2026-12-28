@@ -20,14 +20,12 @@ html[data-fw="all"] [data-preview] + [data-preview] {
   border-top: 1px solid var(--hairline);
 }
 
-/* On the home page, a component sits in the middle of its cell. */
-[data-cell] > div {
-  display: grid;
+/* On the home page, what is in a cell may use its full width. */
+.cell > astro-island {
+  display: flex;
   flex: 1;
-}
-
-[data-cell] [data-preview] {
-  align-content: center;
+  min-width: 0;
+  justify-content: center;
 }
 
 .astro-code {

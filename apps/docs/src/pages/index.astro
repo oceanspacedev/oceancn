@@ -1,17 +1,23 @@
 ---
+import Cell from "../components/Cell.astro"
 import Command from "../components/Command.astro"
-import Preview from "../components/Preview.astro"
-import { documented } from "../data/components"
 import api from "../generated/api.json"
 import Base from "../layouts/Base.astro"
 import { addCommand, link } from "../lib/frameworks"
+// What each component looks like in use. Written in React only: the other two look the same, which test:parity checks.
+import { ButtonGroups, Buttons, Dialogs, DropdownMenus, ToggleGroups, Tooltips } from "../showcase/actions"
+import { Stay } from "../showcase/calendar"
+import { CashFlow } from "../showcase/chart"
+import { Chat } from "../showcase/chat"
+import { Theme } from "../showcase/code"
+import { Avatars, Items, Orders, Plan } from "../showcase/data"
+import { Alerts, Attachments, Badges, Empties, Skeletons, Toasts, Uploads } from "../showcase/feedback"
+import {
+  Checkboxes, Comboboxes, Fields, InputGroups, Inputs, OneTimeCode, RadioGroups, Selects, Sliders, Switches, Textareas,
+} from "../showcase/forms"
+import { Commands, Pages, Questions, TabSets } from "../showcase/navigation"
 
 const total = Object.keys(api).length
-// Small enough to stand side by side.
-const shown = [
-  "button", "field", "card", "select", "tabs", "alert", "checkbox", "switch", "combobox", "dialog", "table", "badge", "toggle-group",
-  "dropdown-menu", "progress", "accordion", "item", "input-group", "radio-group", "avatar", "tooltip", "slider", "empty", "input-otp",
-].map((slug) => documented.find((entry) => entry.slug === slug)!)
 ---
 
 <Base title="Ocean UI" description="Komponen shadcn bergaya Kumo untuk React, Vue dan Svelte.">
@@ -32,21 +38,42 @@ const shown = [
   </header>
   <div class="overflow-hidden">
     <ul class="-mr-px -mb-px grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
-      {
-        shown.map((entry) => (
-          <li data-cell class="border-hairline flex min-h-80 min-w-0 flex-col border-r border-b">
-            <h2 class="px-6 pt-5">
-              <a
-                href={link(`/komponen/${entry.slug}`)}
-                class="text-muted-foreground hover:text-foreground focus-visible:ring-ring rounded-sm font-medium outline-none hover:underline hover:underline-offset-4 focus-visible:ring-2"
-              >
-                {entry.name}
-              </a>
-            </h2>
-            <Preview slug={entry.slug} />
-          </li>
-        ))
-      }
+      <Cell slug="button"><Buttons client:visible /></Cell>
+      <Cell slug="button-group"><ButtonGroups client:visible /></Cell>
+      <Cell slug="input"><Inputs client:visible /></Cell>
+      <Cell slug="combobox"><Comboboxes client:visible /></Cell>
+      <Cell slug="select"><Selects client:visible /></Cell>
+      <Cell slug="input-group"><InputGroups client:visible /></Cell>
+      <Cell slug="checkbox"><Checkboxes client:visible /></Cell>
+      <Cell slug="switch"><Switches client:visible /></Cell>
+      <Cell slug="radio-group"><RadioGroups client:visible /></Cell>
+      <Cell slug="field"><Fields client:visible /></Cell>
+      <Cell slug="calendar"><Stay client:visible /></Cell>
+      <Cell slug="slider"><Sliders client:visible /></Cell>
+      <Cell slug="tabs"><TabSets client:visible /></Cell>
+      <Cell slug="toggle-group"><ToggleGroups client:visible /></Cell>
+      <Cell slug="dropdown-menu"><DropdownMenus client:visible /></Cell>
+      <Cell slug="dialog"><Dialogs client:visible /></Cell>
+      <Cell slug="tooltip"><Tooltips client:visible /></Cell>
+      <Cell slug="toast"><Toasts client:visible /></Cell>
+      <Cell slug="alert"><Alerts client:visible /></Cell>
+      <Cell slug="badge"><Badges client:visible /></Cell>
+      <Cell slug="progress"><Uploads client:visible /></Cell>
+      <Cell slug="table"><Orders client:visible /></Cell>
+      <Cell slug="chart"><CashFlow client:visible /></Cell>
+      <Cell slug="card"><Plan client:visible /></Cell>
+      <Cell slug="bubble"><Chat client:visible /></Cell>
+      <Cell slug="command"><Commands client:visible /></Cell>
+      <Cell slug="input-otp"><OneTimeCode client:visible /></Cell>
+      <Cell slug="avatar"><Avatars client:visible /></Cell>
+      <Cell slug="item"><Items client:visible /></Cell>
+      <Cell slug="attachment"><Attachments client:visible /></Cell>
+      <Cell slug="accordion"><Questions client:visible /></Cell>
+      <Cell slug="skeleton"><Skeletons client:visible /></Cell>
+      <Cell slug="empty"><Empties client:visible /></Cell>
+      <Cell slug="textarea"><Textareas client:visible /></Cell>
+      <Cell slug="code-block"><Theme client:visible /></Cell>
+      <Cell slug="pagination"><Pages client:visible /></Cell>
     </ul>
   </div>
 </Base>

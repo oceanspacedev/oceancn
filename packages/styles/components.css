@@ -86,10 +86,10 @@
   @apply gap-2.5 text-sm has-data-[slot=attachment-content]:px-2.5 has-data-[slot=attachment-content]:py-2 has-data-[slot=attachment-media]:p-2;
 }
 .cn-attachment-media {
-  @apply bg-recessed text-muted-foreground dark:bg-fill w-10 rounded-md group-data-[orientation=vertical]/attachment:w-full group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:rounded-sm [&_svg:not([class*='size-'])]:size-4 group-data-[orientation=vertical]/attachment:[&_svg:not([class*='size-'])]:size-6 group-data-[size=xs]/attachment:[&_svg:not([class*='size-'])]:size-3.5 group-data-[orientation=vertical]/attachment:*:data-[slot=spinner]:size-6!;
+  @apply bg-recessed text-muted-foreground dark:bg-fill group-data-[state=error]/attachment:text-destructive-text w-10 rounded-md group-data-[orientation=vertical]/attachment:w-full group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:rounded-sm [&_svg:not([class*='size-'])]:size-4 group-data-[orientation=vertical]/attachment:[&_svg:not([class*='size-'])]:size-6 group-data-[size=xs]/attachment:[&_svg:not([class*='size-'])]:size-3.5 group-data-[orientation=vertical]/attachment:*:data-[slot=spinner]:size-6!;
 }
 .cn-attachment-description {
-  @apply text-muted-foreground mt-0.5 text-xs;
+  @apply text-muted-foreground group-data-[state=error]/attachment:text-destructive-text mt-0.5 text-xs;
 }
 
 /* MARK: Avatar */

@@ -1,0 +1,21 @@
+---
+import { documented } from "../data/components"
+import { link } from "../lib/frameworks"
+type Props = { slug: string }
+const { slug } = Astro.props
+const { name } = documented.find((entry) => entry.slug === slug)!
+---
+
+<li class="border-hairline flex min-h-80 min-w-0 flex-col border-r border-b xl:aspect-square">
+  <h2 class="px-6 pt-5">
+    <a
+      href={link(`/komponen/${slug}`)}
+      class="text-muted-foreground hover:text-foreground focus-visible:ring-ring rounded-sm font-medium outline-none hover:underline hover:underline-offset-4 focus-visible:ring-2"
+    >
+      {name}
+    </a>
+  </h2>
+  <div class="cell flex flex-1 items-center justify-center px-6 py-8">
+    <slot />
+  </div>
+</li>

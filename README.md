@@ -6,7 +6,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/beranda-dark.png">
-  <img src="docs/images/beranda-light.png" alt="Beranda situs Ocean UI: contoh Button, Field, Card, Select, Tabs dan Alert">
+  <img src="docs/images/beranda-light.png" alt="Beranda situs Ocean UI: Button, Button Group, Input, Combobox, Select dan Input Group dalam beberapa keadaan">
 </picture>
 
 ## Pakai di proyek Anda
@@ -198,7 +198,7 @@ Contoh varian ditulis satu kali di `apps/docs/src/examples/<komponen>.md`, lalu 
 
 Aturan penulisannya ada di awal [`scripts/lib/examples.mjs`](scripts/lib/examples.mjs). Tabel di bagian Referensi API dibuat dari kode komponennya, jadi tidak perlu ditulis.
 
-Demo utama di atas halaman ditulis per framework di `apps/docs/src/demos`, dan daftar halamannya ada di [`apps/docs/src/data/components.ts`](apps/docs/src/data/components.ts). Setelah selesai, jalankan `pnpm build && pnpm test:parity`.
+Demo utama di atas halaman ditulis per framework di `apps/docs/src/demos`, dan daftar halamannya ada di [`apps/docs/src/data/components.ts`](apps/docs/src/data/components.ts). Contoh di beranda ada di `apps/docs/src/showcase`, cukup dalam React karena tampilannya sama di ketiganya. Setelah selesai, jalankan `pnpm build && pnpm test:parity`.
 
 ### Memperbarui shadcn
 
