@@ -5,6 +5,7 @@ import { codeToTokens } from "shiki"
 import { Button } from "@oceancn/react/button"
 import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockHeader, CodeBlockLine } from "@oceancn/react/code-block"
 import { cn } from "@oceancn/react/lib/utils"
+import { Logo, type LogoName } from "./logos"
 
 type Line = { content: string; style?: CSSProperties }[]
 
@@ -48,18 +49,19 @@ export function Code({ lines, wrap }: { lines: Line[]; wrap?: boolean }) {
 }
 
 /** What is chosen here counts for every code box on every page. `name` is the attribute on <html> that holds it. */
-function Choice({ name, label, options }: { name: "fw" | "pm"; label: string; options: { id: string; label: string }[] }) {
+function Choice({ name, label, options }: { name: "fw" | "pm"; label: string; options: { id: LogoName; label: string }[] }) {
   return (
     <CodeBlockHeader>
-      <div role="group" aria-label={label} data-choice={name} className="flex gap-4 px-1">
+      <div role="group" aria-label={label} data-choice={name} className="flex gap-2.5 px-1 sm:gap-4">
         {options.map(({ id, label }) => (
           <button
             key={id}
             type="button"
             data-value={id}
             aria-pressed="false"
-            className="hover:text-foreground focus-visible:ring-ring aria-pressed:text-foreground cursor-pointer rounded-sm text-[13px] outline-none focus-visible:ring-2"
+            className="hover:text-foreground focus-visible:ring-ring aria-pressed:text-foreground flex cursor-pointer items-center gap-1.5 rounded-sm text-[13px] outline-none focus-visible:ring-2"
           >
+            <Logo name={id} />
             {label}
           </button>
         ))}
@@ -72,7 +74,7 @@ function Choice({ name, label, options }: { name: "fw" | "pm"; label: string; op
 }
 
 /** A command for the terminal, in the words of each package manager. */
-export function CommandCode({ commands }: { commands: { id: string; label: string; code: string }[] }) {
+export function CommandCode({ commands }: { commands: { id: LogoName; label: string; code: string }[] }) {
   return (
     <CodeBlock className="text-[13px]">
       <Choice name="pm" label="Package manager" options={commands} />
@@ -86,7 +88,7 @@ export function CommandCode({ commands }: { commands: { id: string; label: strin
 }
 
 /** Only the code differs between frameworks, so this is where people choose one. The choice counts for every page. */
-export function FrameworkCode({ codes, className }: { codes: { id: string; label: string; lines: Line[] }[]; className?: string }) {
+export function FrameworkCode({ codes, className }: { codes: { id: LogoName; label: string; lines: Line[] }[]; className?: string }) {
   return (
     <CodeBlock className={cn("text-[13px]", className)}>
       <Choice name="fw" label="Framework" options={codes} />
