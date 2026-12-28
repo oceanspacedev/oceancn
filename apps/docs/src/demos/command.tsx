@@ -14,7 +14,7 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut,
-} from "@oceanui/react/command"
+} from "@oceancn/react/command"
 
 export default function CommandDemo() {
   return (

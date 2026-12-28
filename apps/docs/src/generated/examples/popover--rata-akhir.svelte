@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { buttonVariants } from "@oceanui/svelte/button"
+  import { buttonVariants } from "@oceancn/svelte/button"
   import {
     Popover,
     PopoverContent,
@@ -7,7 +7,7 @@
     PopoverHeader,
     PopoverTitle,
     PopoverTrigger,
-  } from "@oceanui/svelte/popover"
+  } from "@oceancn/svelte/popover"
 </script>
 
 <Popover>

@@ -2,7 +2,7 @@
   import TextAlignCenterIcon from "phosphor-svelte/lib/TextAlignCenterIcon"
   import TextAlignLeftIcon from "phosphor-svelte/lib/TextAlignLeftIcon"
   import TextAlignRightIcon from "phosphor-svelte/lib/TextAlignRightIcon"
-  import { ToggleGroup, ToggleGroupItem } from "@oceanui/svelte/toggle-group"
+  import { ToggleGroup, ToggleGroupItem } from "@oceancn/svelte/toggle-group"
 </script>
 
 <ToggleGroup variant="outline" value="kiri">

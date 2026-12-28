@@ -1,6 +1,6 @@
 # Third-party notices
 
-Ocean UI is built from the projects below. It is not affiliated with or endorsed by any of them.
+oceancn/ui is built from the projects below. It is not affiliated with or endorsed by any of them.
 
 | Project | Used for | License |
 | --- | --- | --- |

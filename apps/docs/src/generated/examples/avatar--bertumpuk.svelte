@@ -4,7 +4,7 @@
     AvatarFallback,
     AvatarGroup,
     AvatarGroupCount,
-  } from "@oceanui/svelte/avatar"
+  } from "@oceancn/svelte/avatar"
 </script>
 
 <AvatarGroup>

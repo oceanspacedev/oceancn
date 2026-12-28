@@ -1,4 +1,4 @@
-import { AspectRatio } from "@oceanui/react/aspect-ratio"
+import { AspectRatio } from "@oceancn/react/aspect-ratio"
 
 export default function Contoh() {
   return (

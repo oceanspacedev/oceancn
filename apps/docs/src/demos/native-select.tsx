@@ -1,9 +1,9 @@
-import { Label } from "@oceanui/react/label"
+import { Label } from "@oceancn/react/label"
 import {
   NativeSelect,
   NativeSelectOptGroup,
   NativeSelectOption,
-} from "@oceanui/react/native-select"
+} from "@oceancn/react/native-select"
 
 export default function NativeSelectDemo() {
   return (

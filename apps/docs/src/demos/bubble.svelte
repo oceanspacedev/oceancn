@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from "@oceanui/svelte/bubble"
+  import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from "@oceancn/svelte/bubble"
 </script>
 
 <div class="flex w-full max-w-sm flex-col gap-6">

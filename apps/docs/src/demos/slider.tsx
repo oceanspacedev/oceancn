@@ -1,4 +1,4 @@
-import { Slider } from "@oceanui/react/slider"
+import { Slider } from "@oceancn/react/slider"
 
 export default function SliderDemo() {
   return (

@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { Card, CardContent } from "@oceanui/svelte/card"
+  import { Card, CardContent } from "@oceancn/svelte/card"
   import {
     Carousel,
     CarouselContent,
     CarouselItem,
     CarouselNext,
     CarouselPrevious,
-  } from "@oceanui/svelte/carousel"
+  } from "@oceancn/svelte/carousel"
 
   const slides = ["Januari", "Februari", "Maret", "April", "Mei"]
 </script>

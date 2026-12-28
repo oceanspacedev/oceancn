@@ -1,4 +1,4 @@
-import { Bubble, BubbleContent } from "@oceanui/react/bubble"
+import { Bubble, BubbleContent } from "@oceancn/react/bubble"
 
 export default function Contoh() {
   return (

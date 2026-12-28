@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Skeleton } from "@oceanui/svelte/skeleton"
+  import { Skeleton } from "@oceancn/svelte/skeleton"
 </script>
 
 <div class="flex w-full max-w-sm items-center gap-3">

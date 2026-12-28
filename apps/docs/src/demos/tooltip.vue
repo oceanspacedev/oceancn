@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Button } from "@oceanui/vue/button"
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@oceanui/vue/tooltip"
+import { Button } from "@oceancn/vue/button"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@oceancn/vue/tooltip"
 </script>
 
 <template>

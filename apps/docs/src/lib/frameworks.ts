@@ -8,12 +8,12 @@ export const frameworks = [
 
 export type Framework = (typeof frameworks)[number]
 
-export const repository = "https://github.com/oceanspacedev/oceanui"
+export const repository = "https://github.com/oceanspacedev/oceancn"
 
 /** A path on this site, also when it is served from a folder. */
 export const link = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}${path}`
 
-/** What runs the `@oceanspace/ui` package from npm. The rest of the command is the same everywhere: it finds out which framework the project uses. */
+/** What runs the `oceancn` package from npm. The rest of the command is the same everywhere: it finds out which framework the project uses. */
 export const managers = [
   { id: "npm", run: "npx" },
   { id: "pnpm", run: "pnpm dlx" },
@@ -36,9 +36,9 @@ const sources = {
 export function codeOf(framework: Framework, id: string) {
   const source = sources[`../demos/${id}.${framework.extension}`] ?? sources[`../generated/examples/${id}.${framework.extension}`]
   return source
-    .replace(/"@oceanui\/svelte\/hooks\/([\w-]+)"/g, '"@/hooks/$1.svelte.js"')
-    .replace(/"@oceanui\/react\/hooks\/([\w-]+)"/g, '"@/hooks/$1"')
-    .replace(/"@oceanui\/(?:react|vue|svelte)\/([\w-]+)"/g, '"@/components/ui/$1"')
+    .replace(/"@oceancn\/svelte\/hooks\/([\w-]+)"/g, '"@/hooks/$1.svelte.js"')
+    .replace(/"@oceancn\/react\/hooks\/([\w-]+)"/g, '"@/hooks/$1"')
+    .replace(/"@oceancn\/(?:react|vue|svelte)\/([\w-]+)"/g, '"@/components/ui/$1"')
     .replace(new RegExp(`((?:id|for|htmlFor|aria-labelledby|aria-describedby)="[\\w-]+)-${framework.id}"`, "g"), '$1"') // the previews share one page
     .trim()
 }

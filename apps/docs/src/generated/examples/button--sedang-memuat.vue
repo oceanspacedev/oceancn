@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Button } from "@oceanui/vue/button"
-import { Spinner } from "@oceanui/vue/spinner"
+import { Button } from "@oceancn/vue/button"
+import { Spinner } from "@oceancn/vue/spinner"
 </script>
 
 <template>

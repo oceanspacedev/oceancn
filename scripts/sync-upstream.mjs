@@ -1,5 +1,5 @@
 // Copies the shadcn component sources (React, Vue, Svelte) into upstream/ at the
-// commits pinned in oceanui.config.json. Never edit upstream/ by hand.
+// commits pinned in oceancn.config.json. Never edit upstream/ by hand.
 //
 //   pnpm sync            use the pinned commits
 //   pnpm sync --latest   move every pin to the newest commit first
@@ -11,7 +11,7 @@ import { promisify } from 'node:util'
 
 const run = promisify(execFile)
 const root = path.resolve(import.meta.dirname, '..')
-const configPath = path.join(root, 'oceanui.config.json')
+const configPath = path.join(root, 'oceancn.config.json')
 const config = JSON.parse(await readFile(configPath, 'utf8'))
 const latest = process.argv.includes('--latest')
 
@@ -19,7 +19,7 @@ const isSource = (file) => !/(^|\/)_registry\.ts$|\.(test|spec)\.[jt]sx?$/.test(
 
 async function sync(framework, source) {
   const git = (...args) => run('git', args, { cwd: checkout, maxBuffer: 1 << 26 })
-  const checkout = await mkdtemp(path.join(tmpdir(), `oceanui-${framework}-`))
+  const checkout = await mkdtemp(path.join(tmpdir(), `oceancn-${framework}-`))
   try {
     if (latest) {
       const { stdout } = await run('git', ['ls-remote', source.repo, 'HEAD'])

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Separator } from "@oceanui/svelte/separator"
+  import { Separator } from "@oceancn/svelte/separator"
 </script>
 
 <div class="flex h-5 items-center gap-3 text-sm">

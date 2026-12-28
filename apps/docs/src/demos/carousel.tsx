@@ -1,11 +1,11 @@
-import { Card, CardContent } from "@oceanui/react/card"
+import { Card, CardContent } from "@oceancn/react/card"
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "@oceanui/react/carousel"
+} from "@oceancn/react/carousel"
 
 const slides = ["Januari", "Februari", "Maret", "April", "Mei"]
 

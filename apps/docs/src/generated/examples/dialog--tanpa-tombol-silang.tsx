@@ -1,4 +1,4 @@
-import { Button } from "@oceanui/react/button"
+import { Button } from "@oceancn/react/button"
 import {
   Dialog,
   DialogClose,
@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@oceanui/react/dialog"
+} from "@oceancn/react/dialog"
 
 export default function Contoh() {
   return (

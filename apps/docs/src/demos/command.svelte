@@ -13,7 +13,7 @@
     CommandList,
     CommandSeparator,
     CommandShortcut,
-  } from "@oceanui/svelte/command"
+  } from "@oceancn/svelte/command"
 </script>
 
 <Command class="border-border w-full max-w-md border">

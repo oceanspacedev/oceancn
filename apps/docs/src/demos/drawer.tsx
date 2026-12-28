@@ -1,5 +1,5 @@
-import { Button } from "@oceanui/react/button"
-import { Checkbox } from "@oceanui/react/checkbox"
+import { Button } from "@oceancn/react/button"
+import { Checkbox } from "@oceancn/react/checkbox"
 import {
   Drawer,
   DrawerClose,
@@ -9,8 +9,8 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@oceanui/react/drawer"
-import { Label } from "@oceanui/react/label"
+} from "@oceancn/react/drawer"
+import { Label } from "@oceancn/react/label"
 
 export default function DrawerDemo() {
   return (

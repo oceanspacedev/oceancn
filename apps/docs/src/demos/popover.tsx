@@ -1,5 +1,5 @@
-import { Button } from "@oceanui/react/button"
-import { Input } from "@oceanui/react/input"
+import { Button } from "@oceancn/react/button"
+import { Input } from "@oceancn/react/input"
 import {
   Popover,
   PopoverContent,
@@ -7,7 +7,7 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from "@oceanui/react/popover"
+} from "@oceancn/react/popover"
 
 export default function PopoverDemo() {
   return (

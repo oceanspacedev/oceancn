@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Item, ItemContent, ItemDescription, ItemTitle } from "@oceanui/svelte/item"
+  import { Item, ItemContent, ItemDescription, ItemTitle } from "@oceancn/svelte/item"
 </script>
 
 <div class="grid w-full max-w-md gap-3">

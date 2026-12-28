@@ -1,6 +1,6 @@
-import { Badge } from "@oceanui/react/badge"
-import { Button } from "@oceanui/react/button"
-import { DataTable, createDataTableColumnHelper } from "@oceanui/react/data-table"
+import { Badge } from "@oceancn/react/badge"
+import { Button } from "@oceancn/react/button"
+import { DataTable, createDataTableColumnHelper } from "@oceancn/react/data-table"
 
 type Invoice = { id: string; customer: string; status: string; due: Date; total: number }
 

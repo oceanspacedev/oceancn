@@ -14,7 +14,7 @@
     ContextMenuSubContent,
     ContextMenuSubTrigger,
     ContextMenuTrigger,
-  } from "@oceanui/svelte/context-menu"
+  } from "@oceancn/svelte/context-menu"
 
   let hidden = $state(false)
   let sort = $state("nama")

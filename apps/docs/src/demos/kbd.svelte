@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Button } from "@oceanui/svelte/button"
-  import { Kbd, KbdGroup } from "@oceanui/svelte/kbd"
+  import { Button } from "@oceancn/svelte/button"
+  import { Kbd, KbdGroup } from "@oceancn/svelte/kbd"
 </script>
 
 <div class="grid gap-3 text-sm">

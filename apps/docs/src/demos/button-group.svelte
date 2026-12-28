@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Button } from "@oceanui/svelte/button"
-  import { ButtonGroup } from "@oceanui/svelte/button-group"
+  import { Button } from "@oceancn/svelte/button"
+  import { ButtonGroup } from "@oceancn/svelte/button-group"
 </script>
 
 <ButtonGroup>

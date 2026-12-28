@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@oceanui/svelte/resizable"
+  import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@oceancn/svelte/resizable"
 </script>
 
 <ResizablePanelGroup orientation="horizontal" class="border-border h-56 w-full max-w-lg rounded-lg border">

@@ -7,7 +7,7 @@
     "tailwind-variants"
   ],
   "registryDependencies": [
-    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/separator.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceancn/main/apps/docs/public/r/svelte/separator.json"
   ],
   "files": [
     {

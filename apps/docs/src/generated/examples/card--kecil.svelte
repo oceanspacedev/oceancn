@@ -5,7 +5,7 @@
     CardDescription,
     CardHeader,
     CardTitle,
-  } from "@oceanui/svelte/card"
+  } from "@oceancn/svelte/card"
 </script>
 
 <Card size="sm" class="w-full max-w-xs">

@@ -7,7 +7,7 @@
     SelectLabel,
     SelectTrigger,
     SelectValue,
-  } from "@oceanui/svelte/select"
+  } from "@oceancn/svelte/select"
 </script>
 
 <Select>

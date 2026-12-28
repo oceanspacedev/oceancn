@@ -13,7 +13,7 @@
     QuestionnaireSkip,
     QuestionnaireSubmit,
     QuestionnaireTitle,
-  } from "@oceanui/svelte/questionnaire"
+  } from "@oceancn/svelte/questionnaire"
 
   const items = [
     { name: "tujuan", required: true, choices: [{ value: "penjualan" }, { value: "stok" }, { value: "keuangan" }] },

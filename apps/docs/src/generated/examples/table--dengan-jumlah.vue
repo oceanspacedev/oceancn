@@ -7,7 +7,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@oceanui/vue/table"
+} from "@oceancn/vue/table"
 </script>
 
 <template>

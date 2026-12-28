@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { buttonVariants } from "@oceanui/svelte/button"
-  import { Checkbox } from "@oceanui/svelte/checkbox"
+  import { buttonVariants } from "@oceancn/svelte/button"
+  import { Checkbox } from "@oceancn/svelte/checkbox"
   import {
     Drawer,
     DrawerClose,
@@ -10,8 +10,8 @@
     DrawerHeader,
     DrawerTitle,
     DrawerTrigger,
-  } from "@oceanui/svelte/drawer"
-  import { Label } from "@oceanui/svelte/label"
+  } from "@oceancn/svelte/drawer"
+  import { Label } from "@oceancn/svelte/label"
 </script>
 
 <Drawer>

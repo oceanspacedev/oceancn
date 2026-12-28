@@ -1,5 +1,5 @@
 import { FileTextIcon, MagnifyingGlassIcon, PencilSimpleIcon } from "@phosphor-icons/react"
-import { Badge } from "@oceanui/react/badge"
+import { Badge } from "@oceancn/react/badge"
 import {
   Trace,
   TraceCollapsible,
@@ -8,7 +8,7 @@ import {
   TraceIcon,
   TraceLine,
   TraceTitle,
-} from "@oceanui/react/trace"
+} from "@oceancn/react/trace"
 
 export default function TraceDemo() {
   return (

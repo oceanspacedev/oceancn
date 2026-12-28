@@ -1,6 +1,6 @@
 <script lang="ts">
   import MagnifyingGlassIcon from "phosphor-svelte/lib/MagnifyingGlassIcon"
-  import { Button } from "@oceanui/svelte/button"
+  import { Button } from "@oceancn/svelte/button"
   import {
     Empty,
     EmptyContent,
@@ -8,7 +8,7 @@
     EmptyHeader,
     EmptyMedia,
     EmptyTitle,
-  } from "@oceanui/svelte/empty"
+  } from "@oceancn/svelte/empty"
 </script>
 
 <Empty>

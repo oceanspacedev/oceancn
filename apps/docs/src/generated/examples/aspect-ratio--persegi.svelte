@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { AspectRatio } from "@oceanui/svelte/aspect-ratio"
+  import { AspectRatio } from "@oceancn/svelte/aspect-ratio"
 </script>
 
 <div class="w-40">

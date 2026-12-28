@@ -1,5 +1,5 @@
 import { CheckCircleIcon } from "@phosphor-icons/react"
-import { Badge } from "@oceanui/react/badge"
+import { Badge } from "@oceancn/react/badge"
 
 export default function Contoh() {
   return (

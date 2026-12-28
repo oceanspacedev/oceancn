@@ -1,5 +1,5 @@
-import { Label } from "@oceanui/react/label"
-import { RadioGroup, RadioGroupItem } from "@oceanui/react/radio-group"
+import { Label } from "@oceancn/react/label"
+import { RadioGroup, RadioGroupItem } from "@oceancn/react/radio-group"
 
 export default function RadioGroupDemo() {
   return (

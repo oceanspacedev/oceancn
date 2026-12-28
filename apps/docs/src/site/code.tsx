@@ -1,10 +1,10 @@
-/** The site's own code boxes, made of the Ocean UI Code Block. They are plain HTML: the script in Base.astro copies and switches. */
+/** The site's own code boxes, made of the oceancn/ui Code Block. They are plain HTML: the script in Base.astro copies and switches. */
 import type { CSSProperties } from "react"
 import { CheckIcon, CopyIcon } from "@phosphor-icons/react"
 import { codeToTokens } from "shiki"
-import { Button } from "@oceanui/react/button"
-import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockHeader, CodeBlockLine } from "@oceanui/react/code-block"
-import { cn } from "@oceanui/react/lib/utils"
+import { Button } from "@oceancn/react/button"
+import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockHeader, CodeBlockLine } from "@oceancn/react/code-block"
+import { cn } from "@oceancn/react/lib/utils"
 
 type Line = { content: string; style?: CSSProperties }[]
 

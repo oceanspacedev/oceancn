@@ -1,5 +1,5 @@
 {
-  "name": "oceanui-workspace",
+  "name": "oceancn-workspace",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.6.0",
@@ -10,7 +10,7 @@
     "sync": "node scripts/sync-upstream.mjs",
     "build:style": "node scripts/build.mjs",
     "dev": "node scripts/dev.mjs",
-    "build": "node scripts/build.mjs && pnpm --filter @oceanui/docs build",
+    "build": "node scripts/build.mjs && pnpm --filter @oceancn/docs build",
     "typecheck": "pnpm -r --parallel typecheck",
     "test": "node --test scripts/*.test.mjs",
     "test:parity": "node scripts/parity.mjs",

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Kbd, KbdGroup } from "@oceanui/svelte/kbd"
+  import { Kbd, KbdGroup } from "@oceancn/svelte/kbd"
 </script>
 
 <KbdGroup>

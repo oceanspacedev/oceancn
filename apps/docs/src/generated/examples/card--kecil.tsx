@@ -4,7 +4,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@oceanui/react/card"
+} from "@oceancn/react/card"
 
 export default function Contoh() {
   return (

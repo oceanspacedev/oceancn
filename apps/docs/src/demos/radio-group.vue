@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Label } from "@oceanui/vue/label"
-import { RadioGroup, RadioGroupItem } from "@oceanui/vue/radio-group"
+import { Label } from "@oceancn/vue/label"
+import { RadioGroup, RadioGroupItem } from "@oceancn/vue/radio-group"
 </script>
 
 <template>

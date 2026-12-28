@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { ref } from "vue"
 import { PhMagnifyingGlass } from "@phosphor-icons/vue"
-import { Button } from "@oceanui/vue/button"
-import { DirectionProvider } from "@oceanui/vue/direction"
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@oceanui/vue/input-group"
-import { Slider } from "@oceanui/vue/slider"
-import { Tabs, TabsList, TabsTrigger } from "@oceanui/vue/tabs"
+import { Button } from "@oceancn/vue/button"
+import { DirectionProvider } from "@oceancn/vue/direction"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@oceancn/vue/input-group"
+import { Slider } from "@oceancn/vue/slider"
+import { Tabs, TabsList, TabsTrigger } from "@oceancn/vue/tabs"
 
 const direction = ref<"ltr" | "rtl">("rtl")
 </script>

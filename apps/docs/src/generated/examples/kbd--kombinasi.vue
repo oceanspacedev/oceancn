@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Kbd, KbdGroup } from "@oceanui/vue/kbd"
+import { Kbd, KbdGroup } from "@oceancn/vue/kbd"
 </script>
 
 <template>

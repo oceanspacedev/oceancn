@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Button } from "@oceanui/vue/button"
-import { Input } from "@oceanui/vue/input"
+import { Button } from "@oceancn/vue/button"
+import { Input } from "@oceancn/vue/input"
 import {
   Popover,
   PopoverContent,
@@ -8,7 +8,7 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from "@oceanui/vue/popover"
+} from "@oceancn/vue/popover"
 </script>
 
 <template>

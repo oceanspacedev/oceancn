@@ -9,8 +9,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@oceanui/vue/alert-dialog"
-import { Button } from "@oceanui/vue/button"
+} from "@oceancn/vue/alert-dialog"
+import { Button } from "@oceancn/vue/button"
 </script>
 
 <template>

@@ -10,7 +10,7 @@ import {
   CodeBlockTitle,
   CodeBlockToken,
   useHighlightedCode,
-} from "@oceanui/vue/code-block"
+} from "@oceancn/vue/code-block"
 
 const code = `export async function kirimFaktur(id: string) {
   const faktur = await db.faktur.cari(id)

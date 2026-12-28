@@ -1,12 +1,12 @@
 <script lang="ts">
   import DownloadSimpleIcon from "phosphor-svelte/lib/DownloadSimpleIcon"
-  import { buttonVariants } from "@oceanui/svelte/button"
+  import { buttonVariants } from "@oceancn/svelte/button"
   import {
     Tooltip,
     TooltipContent,
     TooltipProvider,
     TooltipTrigger,
-  } from "@oceanui/svelte/tooltip"
+  } from "@oceancn/svelte/tooltip"
 </script>
 
 <TooltipProvider>

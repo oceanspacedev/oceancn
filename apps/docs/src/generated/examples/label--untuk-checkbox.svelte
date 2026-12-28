@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Checkbox } from "@oceanui/svelte/checkbox"
-  import { Label } from "@oceanui/svelte/label"
+  import { Checkbox } from "@oceancn/svelte/checkbox"
+  import { Label } from "@oceancn/svelte/label"
 </script>
 
 <Label>

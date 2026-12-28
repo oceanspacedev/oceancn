@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Input } from "@oceanui/vue/input"
-import { Label } from "@oceanui/vue/label"
+import { Input } from "@oceancn/vue/input"
+import { Label } from "@oceancn/vue/label"
 </script>
 
 <template>

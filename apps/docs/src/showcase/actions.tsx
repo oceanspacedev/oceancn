@@ -6,21 +6,21 @@ import {
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader,
   AlertDialogTitle, AlertDialogTrigger,
-} from "@oceanui/react/alert-dialog"
-import { Badge } from "@oceanui/react/badge"
-import { Button } from "@oceanui/react/button"
-import { ButtonGroup, ButtonGroupText } from "@oceanui/react/button-group"
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@oceanui/react/dialog"
+} from "@oceancn/react/alert-dialog"
+import { Badge } from "@oceancn/react/badge"
+import { Button } from "@oceancn/react/button"
+import { ButtonGroup, ButtonGroupText } from "@oceancn/react/button-group"
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@oceancn/react/dialog"
 import {
   DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup,
   DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger,
-} from "@oceanui/react/dropdown-menu"
-import { Input } from "@oceanui/react/input"
-import { Kbd } from "@oceanui/react/kbd"
-import { Label } from "@oceanui/react/label"
-import { Spinner } from "@oceanui/react/spinner"
-import { ToggleGroup, ToggleGroupItem } from "@oceanui/react/toggle-group"
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@oceanui/react/tooltip"
+} from "@oceancn/react/dropdown-menu"
+import { Input } from "@oceancn/react/input"
+import { Kbd } from "@oceancn/react/kbd"
+import { Label } from "@oceancn/react/label"
+import { Spinner } from "@oceancn/react/spinner"
+import { ToggleGroup, ToggleGroupItem } from "@oceancn/react/toggle-group"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@oceancn/react/tooltip"
 
 export function Buttons() {
   const [step, setStep] = useState<"idle" | "saving" | "saved">("idle")

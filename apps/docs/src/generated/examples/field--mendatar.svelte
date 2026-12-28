@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Field, FieldContent, FieldDescription, FieldLabel } from "@oceanui/svelte/field"
-  import { Switch } from "@oceanui/svelte/switch"
+  import { Field, FieldContent, FieldDescription, FieldLabel } from "@oceancn/svelte/field"
+  import { Switch } from "@oceancn/svelte/switch"
 </script>
 
 <Field orientation="horizontal" class="w-full max-w-sm">

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Skeleton } from "@oceanui/vue/skeleton"
+import { Skeleton } from "@oceancn/vue/skeleton"
 </script>
 
 <template>

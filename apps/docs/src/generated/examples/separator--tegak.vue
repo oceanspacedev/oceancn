@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Separator } from "@oceanui/vue/separator"
+import { Separator } from "@oceancn/vue/separator"
 </script>
 
 <template>

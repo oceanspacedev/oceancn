@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Bubble, BubbleContent } from "@oceanui/svelte/bubble"
-  import { Button } from "@oceanui/svelte/button"
-  import { Message, MessageContent } from "@oceanui/svelte/message"
+  import { Bubble, BubbleContent } from "@oceancn/svelte/bubble"
+  import { Button } from "@oceancn/svelte/button"
+  import { Message, MessageContent } from "@oceancn/svelte/message"
   import {
     MessageScroller,
     MessageScrollerButton,
@@ -9,7 +9,7 @@
     MessageScrollerItem,
     MessageScrollerProvider,
     MessageScrollerViewport,
-  } from "@oceanui/svelte/message-scroller"
+  } from "@oceancn/svelte/message-scroller"
 
   const replies = [
     "Stok kopi tersisa 18 kantong, cukup untuk sekitar enam hari.",

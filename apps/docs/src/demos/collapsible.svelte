@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { buttonVariants } from "@oceanui/svelte/button"
-  import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@oceanui/svelte/collapsible"
+  import { buttonVariants } from "@oceancn/svelte/button"
+  import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@oceancn/svelte/collapsible"
 </script>
 
 <Collapsible open class="w-full max-w-sm">

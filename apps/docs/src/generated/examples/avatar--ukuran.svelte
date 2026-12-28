@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Avatar, AvatarFallback } from "@oceanui/svelte/avatar"
+  import { Avatar, AvatarFallback } from "@oceancn/svelte/avatar"
 </script>
 
 <div class="flex items-center gap-3">

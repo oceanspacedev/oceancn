@@ -5,7 +5,7 @@
     InputGroupAddon,
     InputGroupInput,
     InputGroupText,
-  } from "@oceanui/svelte/input-group"
+  } from "@oceancn/svelte/input-group"
 </script>
 
 <div class="grid w-full max-w-sm gap-3">

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Input } from "@oceanui/vue/input"
+import { Input } from "@oceancn/vue/input"
 </script>
 
 <template>

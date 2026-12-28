@@ -1,12 +1,12 @@
-# Ocean UI
+# oceancn/ui
 
 **shadcn/ui untuk React, Vue dan Svelte, dengan gaya [Kumo](https://kumo-ui.com).** 65 komponen yang nama, impor dan tampilannya sama di ketiga framework. Kodenya masuk ke proyek Anda dan bebas diubah.
 
-**[Lihat semua komponen dan contohnya](https://oceanspacedev.github.io/oceanui/)**
+**[Lihat semua komponen dan contohnya](https://oceanspacedev.github.io/oceancn/)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/beranda-dark.png">
-  <img src="docs/images/beranda-light.png" alt="Beranda situs Ocean UI: Button, Button Group, Input, Combobox, Select dan Input Group dalam beberapa keadaan">
+  <img src="docs/images/beranda-light.png" alt="Beranda situs oceancn/ui: Button, Button Group, Input, Combobox, Select dan Input Group dalam beberapa keadaan">
 </picture>
 
 ## Pakai di proyek Anda
@@ -14,14 +14,14 @@
 1. Jalankan di folder proyek React, Vue atau Svelte Anda:
 
    ```bash
-   npx @oceanspace/ui@latest add button
+   npx oceancn@latest add button
    ```
 
    | Selain npm | Perintah |
    | --- | --- |
-   | pnpm | `pnpm dlx @oceanspace/ui@latest add button` |
-   | Yarn | `yarn dlx @oceanspace/ui@latest add button` (Yarn 1: pakai `npx`) |
-   | Bun | `bunx @oceanspace/ui@latest add button` |
+   | pnpm | `pnpm dlx oceancn@latest add button` |
+   | Yarn | `yarn dlx oceancn@latest add button` (Yarn 1: pakai `npx`) |
+   | Bun | `bunx oceancn@latest add button` |
 
 2. Pakai. Impornya sama di ketiga framework:
 
@@ -31,9 +31,9 @@
    <Button>Simpan</Button>
    ```
 
-Itu saja. Perintahnya mengenali framework Anda dan menyiapkan yang belum ada: Tailwind CSS, alias `@/`, shadcn dan tema Ocean UI. Tema mengganti warna, radius dan font proyek, dan hanya dipasang sekali. Di proyek Vite baru, CSS contoh bawaannya dipindahkan ke file `.contoh.css` karena menimpa tema.
+Itu saja. Perintahnya mengenali framework Anda dan menyiapkan yang belum ada: Tailwind CSS, alias `@/`, shadcn dan tema oceancn/ui. Tema mengganti warna, radius dan font proyek, dan hanya dipasang sekali. Di proyek Vite baru, CSS contoh bawaannya dipindahkan ke file `.contoh.css` karena menimpa tema.
 
-| Setelah `@oceanspace/ui@latest` | Fungsi |
+| Setelah `oceancn@latest` | Fungsi |
 | --- | --- |
 | `add button card dialog` | Memasang beberapa komponen sekaligus |
 | `add --all` | Memasang semua komponen |
@@ -172,8 +172,8 @@ scripts             Build, sinkronisasi dan tes
 Perlu [Node](https://nodejs.org) 22.12 atau lebih baru dan [pnpm](https://pnpm.io).
 
 ```bash
-git clone https://github.com/oceanspacedev/oceanui.git
-cd oceanui
+git clone https://github.com/oceanspacedev/oceancn.git
+cd oceancn
 pnpm install
 pnpm dev
 ```
@@ -217,13 +217,13 @@ pnpm sync --latest
 pnpm build && pnpm check && pnpm test:parity
 ```
 
-Build berhenti dan menyebut penyebabnya kalau ada patch yang tidak cocok lagi dengan sumber baru, atau ada komponen baru yang belum tersedia di ketiga framework. Tulis versi yang belum ada di `components/`, atau masukkan namanya ke `exclude` di [`oceanui.config.json`](oceanui.config.json).
+Build berhenti dan menyebut penyebabnya kalau ada patch yang tidak cocok lagi dengan sumber baru, atau ada komponen baru yang belum tersedia di ketiga framework. Tulis versi yang belum ada di `components/`, atau masukkan namanya ke `exclude` di [`oceancn.config.json`](oceancn.config.json).
 
 ### Merilis perubahan
 
 Komponen diambil langsung dari cabang `main` di GitHub, jadi perubahan terbit begitu masuk ke `main`. Jalankan `pnpm build:style` dan ikutkan hasilnya di commit. Situsnya ikut diterbitkan ke GitHub Pages.
 
-Perintah pemasangnya ada di [`cli/`](cli) dan terbit di npm sebagai `@oceanspace/ui`. Paket itu hanya mengambil komponen dari `main`, jadi cukup diterbitkan ulang kalau isi `cli/` berubah: naikkan `version` di [`cli/package.json`](cli/package.json), lalu
+Perintah pemasangnya ada di [`cli/`](cli) dan terbit di npm sebagai `oceancn`. Paket itu hanya mengambil komponen dari `main`, jadi cukup diterbitkan ulang kalau isi `cli/` berubah: naikkan `version` di [`cli/package.json`](cli/package.json), lalu
 
 ```bash
 cd cli && npm publish
@@ -234,17 +234,17 @@ Yarn 4 baru mau memakai versi yang umurnya sudah satu hari.
 Untuk mencoba registry sebelum terbit, biarkan server ini berjalan:
 
 ```bash
-OCEANUI_REGISTRY_URL=http://localhost:4321/r pnpm dev
+OCEANCN_REGISTRY_URL=http://localhost:4321/r pnpm dev
 ```
 
-Lalu di proyek percobaan, dengan `../oceanui` sebagai letak repo ini:
+Lalu di proyek percobaan, dengan `../oceancn` sebagai letak repo ini:
 
 ```bash
-OCEANUI_REGISTRY_URL=http://localhost:4321/r node ../oceanui/cli/oceanui.mjs add button
+OCEANCN_REGISTRY_URL=http://localhost:4321/r node ../oceancn/cli/oceancn.mjs add button
 ```
 
 Setelah selesai, jalankan `pnpm build:style` untuk mengembalikan alamat aslinya.
 
 ## Kredit
 
-Dibangun dari [shadcn/ui](https://github.com/shadcn-ui/ui), [shadcn-vue](https://github.com/unovue/shadcn-vue), [shadcn-svelte](https://github.com/huntabyte/shadcn-svelte) dan [Cloudflare Kumo](https://github.com/cloudflare/kumo), dengan gerakan yang dipelajari dari [affectUI](https://github.com/flohoeller/affectui). Ocean UI tidak berafiliasi dengan proyek-proyek tersebut. Lisensinya ada di [NOTICE.md](NOTICE.md).
+Dibangun dari [shadcn/ui](https://github.com/shadcn-ui/ui), [shadcn-vue](https://github.com/unovue/shadcn-vue), [shadcn-svelte](https://github.com/huntabyte/shadcn-svelte) dan [Cloudflare Kumo](https://github.com/cloudflare/kumo), dengan gerakan yang dipelajari dari [affectUI](https://github.com/flohoeller/affectui). oceancn/ui tidak berafiliasi dengan proyek-proyek tersebut. Lisensinya ada di [NOTICE.md](NOTICE.md).

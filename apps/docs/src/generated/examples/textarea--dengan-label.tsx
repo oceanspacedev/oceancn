@@ -1,5 +1,5 @@
-import { Label } from "@oceanui/react/label"
-import { Textarea } from "@oceanui/react/textarea"
+import { Label } from "@oceancn/react/label"
+import { Textarea } from "@oceancn/react/textarea"
 
 export default function Contoh() {
   return (

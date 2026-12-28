@@ -1,4 +1,4 @@
-import { Spinner } from "@oceanui/react/spinner"
+import { Spinner } from "@oceancn/react/spinner"
 
 export default function Contoh() {
   return (

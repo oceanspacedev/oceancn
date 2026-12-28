@@ -1,5 +1,5 @@
-import { Field, FieldContent, FieldDescription, FieldLabel } from "@oceanui/react/field"
-import { Switch } from "@oceanui/react/switch"
+import { Field, FieldContent, FieldDescription, FieldLabel } from "@oceancn/react/field"
+import { Switch } from "@oceancn/react/switch"
 
 export default function Contoh() {
   return (

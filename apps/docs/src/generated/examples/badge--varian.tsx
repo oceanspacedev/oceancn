@@ -1,4 +1,4 @@
-import { Badge } from "@oceanui/react/badge"
+import { Badge } from "@oceancn/react/badge"
 
 export default function Contoh() {
   return (

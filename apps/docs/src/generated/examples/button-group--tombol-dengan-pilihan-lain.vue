@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { PhCaretDown } from "@phosphor-icons/vue"
-import { Button } from "@oceanui/vue/button"
-import { ButtonGroup } from "@oceanui/vue/button-group"
+import { Button } from "@oceancn/vue/button"
+import { ButtonGroup } from "@oceancn/vue/button-group"
 </script>
 
 <template>

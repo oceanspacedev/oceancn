@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Switch } from "@oceanui/svelte/switch"
+  import { Switch } from "@oceancn/svelte/switch"
 </script>
 
 <div class="flex items-center gap-4">

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PhTextAlignCenter, PhTextAlignLeft, PhTextAlignRight } from "@phosphor-icons/vue"
-import { ToggleGroup, ToggleGroupItem } from "@oceanui/vue/toggle-group"
+import { ToggleGroup, ToggleGroupItem } from "@oceancn/vue/toggle-group"
 </script>
 
 <template>

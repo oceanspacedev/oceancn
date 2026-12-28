@@ -1,5 +1,5 @@
 import { TextBIcon, TextItalicIcon, TextUnderlineIcon } from "@phosphor-icons/react"
-import { ToggleGroup, ToggleGroupItem } from "@oceanui/react/toggle-group"
+import { ToggleGroup, ToggleGroupItem } from "@oceancn/react/toggle-group"
 
 export default function ToggleGroupDemo() {
   return (

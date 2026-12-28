@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Card, CardContent, CardHeader } from "@oceanui/svelte/card"
-  import { Skeleton } from "@oceanui/svelte/skeleton"
+  import { Card, CardContent, CardHeader } from "@oceancn/svelte/card"
+  import { Skeleton } from "@oceancn/svelte/skeleton"
 </script>
 
 <Card class="w-full max-w-xs">

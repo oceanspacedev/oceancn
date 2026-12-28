@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Item, ItemContent, ItemDescription, ItemTitle } from "@oceanui/vue/item"
+import { Item, ItemContent, ItemDescription, ItemTitle } from "@oceancn/vue/item"
 </script>
 
 <template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Progress } from "@oceanui/vue/progress"
+import { Progress } from "@oceancn/vue/progress"
 </script>
 
 <template>

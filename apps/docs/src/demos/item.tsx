@@ -1,6 +1,6 @@
 import { DotsThreeIcon, ShieldCheckIcon } from "@phosphor-icons/react"
-import { Avatar, AvatarFallback } from "@oceanui/react/avatar"
-import { Button } from "@oceanui/react/button"
+import { Avatar, AvatarFallback } from "@oceancn/react/avatar"
+import { Button } from "@oceancn/react/button"
 import {
   Item,
   ItemActions,
@@ -9,7 +9,7 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
-} from "@oceanui/react/item"
+} from "@oceancn/react/item"
 
 const members = [
   { name: "Rina Ayu", initials: "RA", role: "Pemilik" },

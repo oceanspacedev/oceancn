@@ -7,7 +7,7 @@
     NavigationMenuList,
     NavigationMenuTrigger,
     navigationMenuTriggerStyle,
-  } from "@oceanui/svelte/navigation-menu"
+  } from "@oceancn/svelte/navigation-menu"
 
   const products = [
     { title: "Pembayaran", description: "Terima kartu, transfer bank dan QRIS." },

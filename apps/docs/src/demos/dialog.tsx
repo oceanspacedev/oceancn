@@ -1,4 +1,4 @@
-import { Button } from "@oceanui/react/button"
+import { Button } from "@oceancn/react/button"
 import {
   Dialog,
   DialogClose,
@@ -8,9 +8,9 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@oceanui/react/dialog"
-import { Field, FieldLabel } from "@oceanui/react/field"
-import { Input } from "@oceanui/react/input"
+} from "@oceancn/react/dialog"
+import { Field, FieldLabel } from "@oceancn/react/field"
+import { Input } from "@oceancn/react/input"
 
 export default function DialogDemo() {
   return (

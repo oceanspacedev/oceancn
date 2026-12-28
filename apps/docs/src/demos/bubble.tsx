@@ -1,4 +1,4 @@
-import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from "@oceanui/react/bubble"
+import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from "@oceancn/react/bubble"
 
 export default function BubbleDemo() {
   return (

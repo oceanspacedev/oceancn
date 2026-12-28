@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Spinner } from "@oceanui/vue/spinner"
+import { Spinner } from "@oceancn/vue/spinner"
 </script>
 
 <template>

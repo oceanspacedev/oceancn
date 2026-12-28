@@ -8,7 +8,7 @@
     "reka-ui"
   ],
   "registryDependencies": [
-    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/button.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceancn/main/apps/docs/public/r/vue/button.json"
   ],
   "files": [
     {
@@ -19,12 +19,12 @@
     {
       "path": "ui/alert-dialog/AlertDialogAction.vue",
       "type": "registry:ui",
-      "content": "<script setup lang=\"ts\">\nimport type { AlertDialogActionProps } from \"reka-ui\"\nimport type { HTMLAttributes } from \"vue\"\nimport type { ButtonVariants } from \"@/registry/oceanui/ui/button\"\nimport { reactiveOmit } from \"@vueuse/core\"\nimport { cn } from \"@/lib/utils\"\nimport { AlertDialogAction } from \"reka-ui\"\nimport { buttonVariants } from \"@/registry/oceanui/ui/button\"\n\nconst props = withDefaults(\n  defineProps<AlertDialogActionProps & {\n    class?: HTMLAttributes[\"class\"]\n    variant?: ButtonVariants[\"variant\"]\n    size?: ButtonVariants[\"size\"]\n  }>(),\n  {\n    variant: \"default\",\n    size: \"default\",\n  },\n)\n\nconst delegatedProps = reactiveOmit(props, \"class\", \"variant\", \"size\")\n</script>\n\n<template>\n  <AlertDialogAction\n    data-slot=\"alert-dialog-action\"\n    v-bind=\"delegatedProps\"\n    :class=\"cn(buttonVariants({ variant, size }), props.class)\"\n  >\n    <slot />\n  </AlertDialogAction>\n</template>\n"
+      "content": "<script setup lang=\"ts\">\nimport type { AlertDialogActionProps } from \"reka-ui\"\nimport type { HTMLAttributes } from \"vue\"\nimport type { ButtonVariants } from \"@/registry/oceancn/ui/button\"\nimport { reactiveOmit } from \"@vueuse/core\"\nimport { cn } from \"@/lib/utils\"\nimport { AlertDialogAction } from \"reka-ui\"\nimport { buttonVariants } from \"@/registry/oceancn/ui/button\"\n\nconst props = withDefaults(\n  defineProps<AlertDialogActionProps & {\n    class?: HTMLAttributes[\"class\"]\n    variant?: ButtonVariants[\"variant\"]\n    size?: ButtonVariants[\"size\"]\n  }>(),\n  {\n    variant: \"default\",\n    size: \"default\",\n  },\n)\n\nconst delegatedProps = reactiveOmit(props, \"class\", \"variant\", \"size\")\n</script>\n\n<template>\n  <AlertDialogAction\n    data-slot=\"alert-dialog-action\"\n    v-bind=\"delegatedProps\"\n    :class=\"cn(buttonVariants({ variant, size }), props.class)\"\n  >\n    <slot />\n  </AlertDialogAction>\n</template>\n"
     },
     {
       "path": "ui/alert-dialog/AlertDialogCancel.vue",
       "type": "registry:ui",
-      "content": "<script setup lang=\"ts\">\nimport type { AlertDialogCancelProps } from \"reka-ui\"\nimport type { HTMLAttributes } from \"vue\"\nimport type { ButtonVariants } from \"@/registry/oceanui/ui/button\"\nimport { reactiveOmit } from \"@vueuse/core\"\nimport { cn } from \"@/lib/utils\"\nimport { AlertDialogCancel } from \"reka-ui\"\nimport { buttonVariants } from \"@/registry/oceanui/ui/button\"\n\nconst props = withDefaults(\n  defineProps<AlertDialogCancelProps & {\n    class?: HTMLAttributes[\"class\"]\n    variant?: ButtonVariants[\"variant\"]\n    size?: ButtonVariants[\"size\"]\n  }>(),\n  {\n    variant: \"outline\",\n    size: \"default\",\n  },\n)\n\nconst delegatedProps = reactiveOmit(props, \"class\", \"variant\", \"size\")\n</script>\n\n<template>\n  <AlertDialogCancel\n    data-slot=\"alert-dialog-cancel\"\n    v-bind=\"delegatedProps\"\n    :class=\"cn(buttonVariants({ variant, size }),\n      props.class,\n    )\"\n  >\n    <slot />\n  </AlertDialogCancel>\n</template>\n"
+      "content": "<script setup lang=\"ts\">\nimport type { AlertDialogCancelProps } from \"reka-ui\"\nimport type { HTMLAttributes } from \"vue\"\nimport type { ButtonVariants } from \"@/registry/oceancn/ui/button\"\nimport { reactiveOmit } from \"@vueuse/core\"\nimport { cn } from \"@/lib/utils\"\nimport { AlertDialogCancel } from \"reka-ui\"\nimport { buttonVariants } from \"@/registry/oceancn/ui/button\"\n\nconst props = withDefaults(\n  defineProps<AlertDialogCancelProps & {\n    class?: HTMLAttributes[\"class\"]\n    variant?: ButtonVariants[\"variant\"]\n    size?: ButtonVariants[\"size\"]\n  }>(),\n  {\n    variant: \"outline\",\n    size: \"default\",\n  },\n)\n\nconst delegatedProps = reactiveOmit(props, \"class\", \"variant\", \"size\")\n</script>\n\n<template>\n  <AlertDialogCancel\n    data-slot=\"alert-dialog-cancel\"\n    v-bind=\"delegatedProps\"\n    :class=\"cn(buttonVariants({ variant, size }),\n      props.class,\n    )\"\n  >\n    <slot />\n  </AlertDialogCancel>\n</template>\n"
     },
     {
       "path": "ui/alert-dialog/AlertDialogContent.vue",

@@ -14,7 +14,7 @@
     MenubarSubContent,
     MenubarSubTrigger,
     MenubarTrigger,
-  } from "@oceanui/svelte/menubar"
+  } from "@oceancn/svelte/menubar"
 
   let ruler = $state(true)
   let zoom = $state("100")

@@ -6,7 +6,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@oceanui/vue/breadcrumb"
+} from "@oceancn/vue/breadcrumb"
 </script>
 
 <template>

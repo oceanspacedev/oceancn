@@ -1,4 +1,4 @@
-import { Separator } from "@oceanui/react/separator"
+import { Separator } from "@oceancn/react/separator"
 
 export default function Contoh() {
   return (

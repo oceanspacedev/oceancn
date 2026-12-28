@@ -6,7 +6,7 @@ import { build, checkParity, readRules } from './build.mjs'
 
 const root = path.resolve(import.meta.dirname, '..')
 const { output, index } = await build()
-const { exclude } = JSON.parse(await readFile(path.join(root, 'oceanui.config.json'), 'utf8'))
+const { exclude } = JSON.parse(await readFile(path.join(root, 'oceancn.config.json'), 'utf8'))
 const files = [...output]
 const items = files.filter(([file]) => file.startsWith('apps/docs/public/r/')).map(([file, text]) => ({ file, ...JSON.parse(text) }))
 
@@ -23,7 +23,7 @@ test('a component that one framework lacks stops the build', () => {
   assert.doesNotThrow(() => checkParity({ react: card, vue: card, svelte: card }))
 })
 
-test('every shadcn component is in Ocean UI, except the excluded ones', async () => {
+test('every shadcn component is in oceancn/ui, except the excluded ones', async () => {
   for (const framework of ['react', 'vue', 'svelte']) {
     const upstream = (await readdir(path.join(root, `upstream/${framework}/ui`))).map((name) => name.replace(/\.tsx$/, ''))
     assert.ok(upstream.length > 50, `${framework}: upstream looks empty`)

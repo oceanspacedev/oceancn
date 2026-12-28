@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { Card, CardContent } from "@oceanui/vue/card"
+import { Card, CardContent } from "@oceancn/vue/card"
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "@oceanui/vue/carousel"
+} from "@oceancn/vue/carousel"
 
 const slides = ["Januari", "Februari", "Maret", "April", "Mei"]
 </script>

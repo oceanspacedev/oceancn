@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { AspectRatio } from "@oceanui/svelte/aspect-ratio"
+  import { AspectRatio } from "@oceancn/svelte/aspect-ratio"
 </script>
 
 <div class="border-border w-full max-w-md overflow-hidden rounded-lg border">

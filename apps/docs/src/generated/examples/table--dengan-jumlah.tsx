@@ -6,7 +6,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@oceanui/react/table"
+} from "@oceancn/react/table"
 
 export default function Contoh() {
   return (

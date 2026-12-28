@@ -1,8 +1,8 @@
 import { useState } from "react"
 import { PaperPlaneRightIcon } from "@phosphor-icons/react"
-import { Bubble, BubbleContent } from "@oceanui/react/bubble"
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@oceanui/react/input-group"
-import { Spinner } from "@oceanui/react/spinner"
+import { Bubble, BubbleContent } from "@oceancn/react/bubble"
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@oceancn/react/input-group"
+import { Spinner } from "@oceancn/react/spinner"
 
 const answers = ["Siap, saya cek dulu.", "Sudah saya teruskan ke gudang.", "Oke, ada lagi?"]
 

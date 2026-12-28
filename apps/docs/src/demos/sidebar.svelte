@@ -19,7 +19,7 @@
     SidebarMenuItem,
     SidebarProvider,
     SidebarTrigger,
-  } from "@oceanui/svelte/sidebar"
+  } from "@oceancn/svelte/sidebar"
 
   const pages = [
     { title: "Beranda", icon: HouseIcon, active: true },

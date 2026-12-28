@@ -4,7 +4,7 @@
     InputGroupAddon,
     InputGroupInput,
     InputGroupText,
-  } from "@oceanui/svelte/input-group"
+  } from "@oceancn/svelte/input-group"
 </script>
 
 <InputGroup class="max-w-sm">

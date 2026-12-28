@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PhWarningCircle } from "@phosphor-icons/vue"
-import { Alert, AlertDescription, AlertTitle } from "@oceanui/vue/alert"
+import { Alert, AlertDescription, AlertTitle } from "@oceancn/vue/alert"
 </script>
 
 <template>

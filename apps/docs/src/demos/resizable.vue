@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@oceanui/vue/resizable"
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@oceancn/vue/resizable"
 </script>
 
 <template>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button } from "@oceanui/svelte/button"
+  import { Button } from "@oceancn/svelte/button"
   import {
     Card,
     CardAction,
@@ -7,7 +7,7 @@
     CardDescription,
     CardHeader,
     CardTitle,
-  } from "@oceanui/svelte/card"
+  } from "@oceancn/svelte/card"
 </script>
 
 <Card class="w-full max-w-sm">

@@ -6,7 +6,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@oceanui/react/pagination"
+} from "@oceancn/react/pagination"
 
 export default function PaginationDemo() {
   return (

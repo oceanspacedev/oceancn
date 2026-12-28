@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { Button } from "@oceanui/vue/button"
-import { Checkbox } from "@oceanui/vue/checkbox"
-import { Label } from "@oceanui/vue/label"
+import { Button } from "@oceancn/vue/button"
+import { Checkbox } from "@oceancn/vue/checkbox"
+import { Label } from "@oceancn/vue/label"
 import {
   Sheet,
   SheetContent,
@@ -10,7 +10,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@oceanui/vue/sheet"
+} from "@oceancn/vue/sheet"
 </script>
 
 <template>

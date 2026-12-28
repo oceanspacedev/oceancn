@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Marker, MarkerContent } from "@oceanui/vue/marker"
+import { Marker, MarkerContent } from "@oceancn/vue/marker"
 </script>
 
 <template>

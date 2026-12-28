@@ -1,6 +1,6 @@
-import { Checkbox } from "@oceanui/react/checkbox"
-import { Input } from "@oceanui/react/input"
-import { Label } from "@oceanui/react/label"
+import { Checkbox } from "@oceancn/react/checkbox"
+import { Input } from "@oceancn/react/input"
+import { Label } from "@oceancn/react/label"
 
 export default function LabelDemo() {
   return (

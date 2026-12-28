@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@oceanui/vue/input-otp"
-import { Label } from "@oceanui/vue/label"
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@oceancn/vue/input-otp"
+import { Label } from "@oceancn/vue/label"
 </script>
 
 <template>

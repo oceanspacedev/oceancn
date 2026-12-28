@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Button, buttonVariants } from "@oceanui/svelte/button"
-  import { Checkbox } from "@oceanui/svelte/checkbox"
-  import { Label } from "@oceanui/svelte/label"
+  import { Button, buttonVariants } from "@oceancn/svelte/button"
+  import { Checkbox } from "@oceancn/svelte/checkbox"
+  import { Label } from "@oceancn/svelte/label"
   import {
     Sheet,
     SheetContent,
@@ -10,7 +10,7 @@
     SheetHeader,
     SheetTitle,
     SheetTrigger,
-  } from "@oceanui/svelte/sheet"
+  } from "@oceancn/svelte/sheet"
 </script>
 
 <Sheet>

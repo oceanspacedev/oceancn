@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PhPushPin, PhStar } from "@phosphor-icons/vue"
-import { Toggle } from "@oceanui/vue/toggle"
+import { Toggle } from "@oceancn/vue/toggle"
 </script>
 
 <template>

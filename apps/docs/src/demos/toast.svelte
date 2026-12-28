@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Button } from "@oceanui/svelte/button"
-  import { toast, Toaster } from "@oceanui/svelte/toast"
+  import { Button } from "@oceancn/svelte/button"
+  import { toast, Toaster } from "@oceancn/svelte/toast"
 
   function send() {
     const id = toast.add({

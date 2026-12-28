@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { PhDownloadSimple } from "@phosphor-icons/vue"
-import { Button } from "@oceanui/vue/button"
+import { Button } from "@oceancn/vue/button"
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@oceanui/vue/tooltip"
+} from "@oceancn/vue/tooltip"
 </script>
 
 <template>

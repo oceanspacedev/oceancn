@@ -1,5 +1,5 @@
-import { Button } from "@oceanui/react/button"
-import { Kbd, KbdGroup } from "@oceanui/react/kbd"
+import { Button } from "@oceancn/react/button"
+import { Kbd, KbdGroup } from "@oceancn/react/kbd"
 
 export default function KbdDemo() {
   return (

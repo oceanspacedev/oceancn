@@ -1,6 +1,6 @@
 import { toast } from "sonner"
-import { Button } from "@oceanui/react/button"
-import { Toaster } from "@oceanui/react/sonner"
+import { Button } from "@oceancn/react/button"
+import { Toaster } from "@oceancn/react/sonner"
 
 function send() {
   toast("Faktur dikirim", {

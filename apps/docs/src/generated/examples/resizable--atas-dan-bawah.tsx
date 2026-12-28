@@ -2,7 +2,7 @@ import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-} from "@oceanui/react/resizable"
+} from "@oceancn/react/resizable"
 
 export default function Contoh() {
   return (

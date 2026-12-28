@@ -4,7 +4,7 @@ import {
   AvatarFallback,
   AvatarGroup,
   AvatarGroupCount,
-} from "@oceanui/vue/avatar"
+} from "@oceancn/vue/avatar"
 </script>
 
 <template>

@@ -1,5 +1,5 @@
-import { Button } from "@oceanui/react/button"
-import { toast, Toaster } from "@oceanui/react/toast"
+import { Button } from "@oceancn/react/button"
+import { toast, Toaster } from "@oceancn/react/toast"
 
 function send() {
   const id = toast.add({

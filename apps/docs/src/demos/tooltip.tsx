@@ -1,5 +1,5 @@
-import { Button } from "@oceanui/react/button"
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@oceanui/react/tooltip"
+import { Button } from "@oceancn/react/button"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@oceancn/react/tooltip"
 
 export default function TooltipDemo() {
   return (

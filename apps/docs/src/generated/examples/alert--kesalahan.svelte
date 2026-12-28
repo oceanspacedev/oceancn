@@ -1,6 +1,6 @@
 <script lang="ts">
   import WarningCircleIcon from "phosphor-svelte/lib/WarningCircleIcon"
-  import { Alert, AlertDescription, AlertTitle } from "@oceanui/svelte/alert"
+  import { Alert, AlertDescription, AlertTitle } from "@oceancn/svelte/alert"
 </script>
 
 <Alert variant="destructive" class="max-w-md">

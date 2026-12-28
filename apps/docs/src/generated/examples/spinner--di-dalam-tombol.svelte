@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Button } from "@oceanui/svelte/button"
-  import { Spinner } from "@oceanui/svelte/spinner"
+  import { Button } from "@oceancn/svelte/button"
+  import { Spinner } from "@oceancn/svelte/spinner"
 </script>
 
 <Button variant="secondary" disabled>

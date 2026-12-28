@@ -1,4 +1,4 @@
-import { Button } from "@oceanui/react/button"
+import { Button } from "@oceancn/react/button"
 import {
   Popover,
   PopoverContent,
@@ -6,7 +6,7 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from "@oceanui/react/popover"
+} from "@oceancn/react/popover"
 
 export default function Contoh() {
   return (

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@oceanui/vue/field"
-import { Input } from "@oceanui/vue/input"
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@oceancn/vue/field"
+import { Input } from "@oceancn/vue/input"
 </script>
 
 <template>

@@ -1,4 +1,4 @@
-import { NativeSelect, NativeSelectOption } from "@oceanui/react/native-select"
+import { NativeSelect, NativeSelectOption } from "@oceancn/react/native-select"
 
 export default function Contoh() {
   return (

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Button } from "@oceanui/vue/button"
-import { toast, Toaster } from "@oceanui/vue/toast"
+import { Button } from "@oceancn/vue/button"
+import { toast, Toaster } from "@oceancn/vue/toast"
 
 function send() {
   const id = toast.add({

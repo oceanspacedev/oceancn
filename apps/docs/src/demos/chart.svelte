@@ -1,6 +1,6 @@
 <script lang="ts">
   import { BarChart } from "layerchart"
-  import { ChartContainer, ChartTooltip, type ChartConfig } from "@oceanui/svelte/chart"
+  import { ChartContainer, ChartTooltip, type ChartConfig } from "@oceancn/svelte/chart"
 
   const data = [
     { month: "Jan", masuk: 186, keluar: 80 },

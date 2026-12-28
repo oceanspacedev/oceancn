@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@oceanui/vue/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@oceancn/vue/tabs"
 </script>
 
 <template>

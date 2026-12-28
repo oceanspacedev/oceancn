@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback } from "@oceanui/react/avatar"
+import { Avatar, AvatarFallback } from "@oceancn/react/avatar"
 
 export default function Contoh() {
   return (

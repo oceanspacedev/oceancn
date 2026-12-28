@@ -1,21 +1,21 @@
 import { Fragment, useState } from "react"
 import { EyeIcon, EyeSlashIcon, LockSimpleIcon, MagnifyingGlassIcon } from "@phosphor-icons/react"
-import { Checkbox } from "@oceanui/react/checkbox"
+import { Checkbox } from "@oceancn/react/checkbox"
 import {
   Combobox, ComboboxChip, ComboboxChips, ComboboxChipsInput, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList,
   ComboboxValue, useComboboxAnchor,
-} from "@oceanui/react/combobox"
-import { Field, FieldContent, FieldDescription, FieldError, FieldLabel, FieldTitle } from "@oceanui/react/field"
-import { Input } from "@oceanui/react/input"
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText } from "@oceanui/react/input-group"
-import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@oceanui/react/input-otp"
-import { Kbd } from "@oceanui/react/kbd"
-import { Label } from "@oceanui/react/label"
-import { RadioGroup, RadioGroupItem } from "@oceanui/react/radio-group"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@oceanui/react/select"
-import { Slider } from "@oceanui/react/slider"
-import { Switch } from "@oceanui/react/switch"
-import { Textarea } from "@oceanui/react/textarea"
+} from "@oceancn/react/combobox"
+import { Field, FieldContent, FieldDescription, FieldError, FieldLabel, FieldTitle } from "@oceancn/react/field"
+import { Input } from "@oceancn/react/input"
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText } from "@oceancn/react/input-group"
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@oceancn/react/input-otp"
+import { Kbd } from "@oceancn/react/kbd"
+import { Label } from "@oceancn/react/label"
+import { RadioGroup, RadioGroupItem } from "@oceancn/react/radio-group"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@oceancn/react/select"
+import { Slider } from "@oceancn/react/slider"
+import { Switch } from "@oceancn/react/switch"
+import { Textarea } from "@oceancn/react/textarea"
 
 export function Inputs() {
   const [email, setEmail] = useState("rina@contoh")

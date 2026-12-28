@@ -6,7 +6,7 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from "@oceanui/react/select"
+} from "@oceancn/react/select"
 
 export default function SelectDemo() {
   return (

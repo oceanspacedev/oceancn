@@ -1,4 +1,4 @@
-import { Item, ItemContent, ItemDescription, ItemTitle } from "@oceanui/react/item"
+import { Item, ItemContent, ItemDescription, ItemTitle } from "@oceancn/react/item"
 
 export default function Contoh() {
   return (

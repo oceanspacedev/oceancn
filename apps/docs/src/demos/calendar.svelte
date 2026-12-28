@@ -1,6 +1,6 @@
 <script lang="ts">
   import { CalendarDate, type DateValue } from "@internationalized/date"
-  import { Calendar } from "@oceanui/svelte/calendar"
+  import { Calendar } from "@oceancn/svelte/calendar"
 
   let date = $state<DateValue | undefined>(new CalendarDate(2026, 1, 15))
 </script>

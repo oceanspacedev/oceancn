@@ -9,8 +9,8 @@
     ComboboxInput,
     ComboboxItem,
     ComboboxList,
-  } from "@oceanui/svelte/combobox"
-  import { Label } from "@oceanui/svelte/label"
+  } from "@oceancn/svelte/combobox"
+  import { Label } from "@oceancn/svelte/label"
 
   const cities = ["Bandung", "Denpasar", "Jakarta", "Makassar", "Medan", "Surabaya", "Yogyakarta"]
   let city = $state("")

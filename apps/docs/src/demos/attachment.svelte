@@ -10,8 +10,8 @@
     AttachmentDescription,
     AttachmentMedia,
     AttachmentTitle,
-  } from "@oceanui/svelte/attachment"
-  import { Spinner } from "@oceanui/svelte/spinner"
+  } from "@oceancn/svelte/attachment"
+  import { Spinner } from "@oceancn/svelte/spinner"
 </script>
 
 <div class="grid w-full max-w-sm gap-3">

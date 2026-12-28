@@ -6,7 +6,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@oceanui/react/chart"
+} from "@oceancn/react/chart"
 
 const data = [
   { month: "Jan", masuk: 186, keluar: 80 },

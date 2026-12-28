@@ -4,7 +4,7 @@
     AccordionContent,
     AccordionItem,
     AccordionTrigger,
-  } from "@oceanui/svelte/accordion"
+  } from "@oceancn/svelte/accordion"
 </script>
 
 <Accordion value="biaya" class="w-full max-w-md">

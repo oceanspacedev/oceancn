@@ -1,5 +1,5 @@
-import { Checkbox } from "@oceanui/react/checkbox"
-import { Field, FieldContent, FieldDescription, FieldLabel } from "@oceanui/react/field"
+import { Checkbox } from "@oceancn/react/checkbox"
+import { Field, FieldContent, FieldDescription, FieldLabel } from "@oceancn/react/field"
 
 export default function Contoh() {
   return (

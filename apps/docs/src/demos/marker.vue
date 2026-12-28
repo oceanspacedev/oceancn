@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { PhMagnifyingGlass } from "@phosphor-icons/vue"
-import { Marker, MarkerContent, MarkerIcon } from "@oceanui/vue/marker"
-import { Spinner } from "@oceanui/vue/spinner"
+import { Marker, MarkerContent, MarkerIcon } from "@oceancn/vue/marker"
+import { Spinner } from "@oceancn/vue/spinner"
 </script>
 
 <template>

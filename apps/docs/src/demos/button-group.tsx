@@ -1,5 +1,5 @@
-import { Button } from "@oceanui/react/button"
-import { ButtonGroup } from "@oceanui/react/button-group"
+import { Button } from "@oceancn/react/button"
+import { ButtonGroup } from "@oceancn/react/button-group"
 
 export default function ButtonGroupDemo() {
   return (

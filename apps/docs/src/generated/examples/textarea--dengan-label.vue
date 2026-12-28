@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Label } from "@oceanui/vue/label"
-import { Textarea } from "@oceanui/vue/textarea"
+import { Label } from "@oceancn/vue/label"
+import { Textarea } from "@oceancn/vue/textarea"
 </script>
 
 <template>

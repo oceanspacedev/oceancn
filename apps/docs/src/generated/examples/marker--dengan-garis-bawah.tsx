@@ -1,4 +1,4 @@
-import { Marker, MarkerContent } from "@oceanui/react/marker"
+import { Marker, MarkerContent } from "@oceancn/react/marker"
 
 export default function Contoh() {
   return (

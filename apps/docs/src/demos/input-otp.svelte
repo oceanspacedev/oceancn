@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@oceanui/svelte/input-otp"
-  import { Label } from "@oceanui/svelte/label"
+  import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@oceancn/svelte/input-otp"
+  import { Label } from "@oceancn/svelte/label"
 </script>
 
 <div class="grid gap-2">

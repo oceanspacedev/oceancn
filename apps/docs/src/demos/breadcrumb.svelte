@@ -6,7 +6,7 @@
     BreadcrumbList,
     BreadcrumbPage,
     BreadcrumbSeparator,
-  } from "@oceanui/svelte/breadcrumb"
+  } from "@oceancn/svelte/breadcrumb"
 </script>
 
 <Breadcrumb>

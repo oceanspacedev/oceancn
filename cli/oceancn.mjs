@@ -1,25 +1,25 @@
 #!/usr/bin/env node
-// Adds Ocean UI components to a React, Vue or Svelte project, and sets the project up first when needed.
-//   npx @oceanspace/ui@latest add button
-// Published on npm as "@oceanspace/ui". It has no dependencies: shadcn's own CLIs do the installing.
+// Adds oceancn/ui components to a React, Vue or Svelte project, and sets the project up first when needed.
+//   npx oceancn@latest add button
+// Published on npm as "oceancn". It has no dependencies: shadcn's own CLIs do the installing.
 import { spawn } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 
-const REGISTRY = (process.env.OCEANUI_REGISTRY_URL || 'https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r').replace(/\/$/, '')
+const REGISTRY = (process.env.OCEANCN_REGISTRY_URL || 'https://raw.githubusercontent.com/oceanspacedev/oceancn/main/apps/docs/public/r').replace(/\/$/, '')
 const frameworks = {
   react: { label: 'React', cli: 'shadcn@latest', init: ['-b', 'base', '-p', 'nova', '-y', '--no-monorepo'] },
   vue: { label: 'Vue', cli: 'shadcn-vue@latest', init: ['-p', 'nova', '-y'] },
   svelte: { label: 'Svelte', cli: 'shadcn-svelte@latest' },
 }
-const help = `Ocean UI
+const help = `oceancn/ui
 
-  npx @oceanspace/ui add button   Memasang komponen. Proyek yang belum siap disiapkan dulu.
-  npx @oceanspace/ui list         Menampilkan semua komponen
+  npx oceancn add button      Memasang komponen. Proyek yang belum siap disiapkan dulu.
+  npx oceancn list            Menampilkan semua komponen
 
-  --all                           Memasang semua komponen
-  --overwrite                     Mengganti komponen yang sudah ada dengan versi terbaru
-  --react, --vue, --svelte        Memilih framework, kalau proyek memakai lebih dari satu`
+  --all                       Memasang semua komponen
+  --overwrite                 Mengganti komponen yang sudah ada dengan versi terbaru
+  --react, --vue, --svelte    Memilih framework, kalau proyek memakai lebih dari satu`
 
 /** An error the person can act on. It is shown without a stack trace. */
 class Problem extends Error {}
@@ -139,7 +139,7 @@ async function prepareVite() {
       const example = file.replace(/\.css$/, '.contoh.css')
       edits[example] = text
       edits[file] = '@import "tailwindcss";\n'
-      note = `Gaya contoh di ${file} menimpa warna Ocean UI, jadi dipindahkan ke ${example}`
+      note = `Gaya contoh di ${file} menimpa warna oceancn/ui, jadi dipindahkan ke ${example}`
     } else edits[file] = `@import "tailwindcss";\n${text}`
   }
   if (needsAlias) {

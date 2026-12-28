@@ -5,7 +5,7 @@ import {
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@oceanui/vue/input-group"
+} from "@oceancn/vue/input-group"
 </script>
 
 <template>

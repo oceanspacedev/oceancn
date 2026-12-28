@@ -7,8 +7,8 @@ import {
   AttachmentDescription,
   AttachmentMedia,
   AttachmentTitle,
-} from "@oceanui/react/attachment"
-import { Spinner } from "@oceanui/react/spinner"
+} from "@oceancn/react/attachment"
+import { Spinner } from "@oceancn/react/spinner"
 
 export default function AttachmentDemo() {
   return (

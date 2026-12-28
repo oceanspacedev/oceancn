@@ -20,7 +20,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
-} from "@oceanui/react/sidebar"
+} from "@oceancn/react/sidebar"
 
 const pages = [
   { title: "Beranda", icon: HouseIcon, active: true },

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Badge } from "@oceanui/svelte/badge"
+  import { Badge } from "@oceancn/svelte/badge"
   import {
     Table,
     TableBody,
@@ -7,7 +7,7 @@
     TableHead,
     TableHeader,
     TableRow,
-  } from "@oceanui/svelte/table"
+  } from "@oceancn/svelte/table"
 </script>
 
 <Table>

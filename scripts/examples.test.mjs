@@ -44,9 +44,9 @@ test('a button can be the trigger of something else', () => {
 test('imports parts from their own component, and icons from the icon library', () => {
   const file = writeExample('<ButtonGroup><Button><PlusIcon /></Button><InputOTP /></ButtonGroup>', 'vue', components)
   assert.match(file, /import \{ PhPlus \} from "@phosphor-icons\/vue"/)
-  assert.match(file, /import \{ Button \} from "@oceanui\/vue\/button"\n/)
-  assert.match(file, /import \{ ButtonGroup \} from "@oceanui\/vue\/button-group"/)
-  assert.match(file, /import \{ InputOTP \} from "@oceanui\/vue\/input-otp"/)
+  assert.match(file, /import \{ Button \} from "@oceancn\/vue\/button"\n/)
+  assert.match(file, /import \{ ButtonGroup \} from "@oceancn\/vue\/button-group"/)
+  assert.match(file, /import \{ InputOTP \} from "@oceancn\/vue\/input-otp"/)
 })
 
 test('refuses markup that cannot work', () => {

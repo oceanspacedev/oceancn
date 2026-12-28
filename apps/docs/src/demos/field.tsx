@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@oceanui/react/field"
-import { Input } from "@oceanui/react/input"
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@oceancn/react/field"
+import { Input } from "@oceancn/react/input"
 
 export default function FieldDemo() {
   return (

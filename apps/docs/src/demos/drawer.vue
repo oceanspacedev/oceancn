@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Button } from "@oceanui/vue/button"
-import { Checkbox } from "@oceanui/vue/checkbox"
+import { Button } from "@oceancn/vue/button"
+import { Checkbox } from "@oceancn/vue/checkbox"
 import {
   Drawer,
   DrawerClose,
@@ -10,8 +10,8 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@oceanui/vue/drawer"
-import { Label } from "@oceanui/vue/label"
+} from "@oceancn/vue/drawer"
+import { Label } from "@oceancn/vue/label"
 </script>
 
 <template>

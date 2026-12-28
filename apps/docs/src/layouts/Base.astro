@@ -23,13 +23,13 @@ const item =
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href={link("/favicon.svg")} />
-    <title>{title === "Ocean UI" ? title : `${title} · Ocean UI`}</title>
+    <title>{title === "oceancn/ui" ? title : `${title} · oceancn/ui`}</title>
     <meta name="description" content={description} />
     <script is:inline>
       try {
         const root = document.documentElement
-        for (const name of ["fw", "pm"]) root.dataset[name] = localStorage.getItem(`oceanui-${name}`) || root.dataset[name]
-        const theme = localStorage.getItem("oceanui-theme")
+        for (const name of ["fw", "pm"]) root.dataset[name] = localStorage.getItem(`oceancn-${name}`) || root.dataset[name]
+        const theme = localStorage.getItem("oceancn-theme")
         const dark = theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches
         root.classList.toggle("dark", dark)
       } catch {}
@@ -45,7 +45,7 @@ const item =
         <MenuButton />
         <a href={link("/")} class="focus-visible:ring-ring flex items-center gap-2 rounded-sm font-semibold outline-none focus-visible:ring-2">
           <img src={link("/favicon.svg")} alt="" class="size-5" />
-          Ocean UI
+          oceancn/ui
         </a>
       </div>
       <BarActions {repository} />
@@ -109,7 +109,7 @@ const item =
         button.addEventListener("click", () => {
           const before = button.getBoundingClientRect().top
           root.dataset[nameOf(button)] = button.dataset.value!
-          save(`oceanui-${nameOf(button)}`, button.dataset.value!)
+          save(`oceancn-${nameOf(button)}`, button.dataset.value!)
           showChoices()
           // Code higher up gets longer or shorter too. Keep the button under the pointer.
           scrollBy({ top: button.getBoundingClientRect().top - before, behavior: "instant" })
@@ -118,7 +118,7 @@ const item =
       showChoices()
 
       document.querySelector("[data-theme]")!.addEventListener("click", () => {
-        save("oceanui-theme", root.classList.toggle("dark") ? "dark" : "light")
+        save("oceancn-theme", root.classList.toggle("dark") ? "dark" : "light")
       })
 
       for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {

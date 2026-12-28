@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PhCheckCircle } from "@phosphor-icons/vue"
-import { Badge } from "@oceanui/vue/badge"
+import { Badge } from "@oceancn/vue/badge"
 </script>
 
 <template>

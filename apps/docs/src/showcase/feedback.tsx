@@ -2,17 +2,17 @@ import { useEffect, useState } from "react"
 import {
   ArrowClockwiseIcon, CheckCircleIcon, ClockIcon, FileTextIcon, FolderOpenIcon, InfoIcon, SparkleIcon, WarningCircleIcon, WarningIcon, XIcon,
 } from "@phosphor-icons/react"
-import { Alert, AlertTitle } from "@oceanui/react/alert"
+import { Alert, AlertTitle } from "@oceancn/react/alert"
 import {
   Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentMedia, AttachmentTitle,
-} from "@oceanui/react/attachment"
-import { Badge } from "@oceanui/react/badge"
-import { Button } from "@oceanui/react/button"
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@oceanui/react/empty"
-import { Progress } from "@oceanui/react/progress"
-import { Skeleton } from "@oceanui/react/skeleton"
-import { Spinner } from "@oceanui/react/spinner"
-import { toast, Toaster } from "@oceanui/react/toast"
+} from "@oceancn/react/attachment"
+import { Badge } from "@oceancn/react/badge"
+import { Button } from "@oceancn/react/button"
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@oceancn/react/empty"
+import { Progress } from "@oceancn/react/progress"
+import { Skeleton } from "@oceancn/react/skeleton"
+import { Spinner } from "@oceancn/react/spinner"
+import { toast, Toaster } from "@oceancn/react/toast"
 
 export function Alerts() {
   return (

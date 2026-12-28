@@ -1,8 +1,8 @@
-/** The bar at the top and the search, made of Ocean UI components. The script in Base.astro makes them work. */
+/** The bar at the top and the search, made of oceancn/ui components. The script in Base.astro makes them work. */
 import { GithubLogoIcon, ListIcon, MagnifyingGlassIcon, MoonIcon, SunIcon } from "@phosphor-icons/react"
-import { Button, buttonVariants } from "@oceanui/react/button"
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@oceanui/react/input-group"
-import { Kbd } from "@oceanui/react/kbd"
+import { Button, buttonVariants } from "@oceancn/react/button"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@oceancn/react/input-group"
+import { Kbd } from "@oceancn/react/kbd"
 
 export function MenuButton() {
   return (
@@ -15,7 +15,7 @@ export function MenuButton() {
 export function BarActions({ repository }: { repository: string }) {
   return (
     <div className="flex items-center gap-1 px-4 lg:ml-auto">
-      <a href={repository} aria-label="Ocean UI di GitHub" className={buttonVariants({ variant: "ghost", size: "icon" })}>
+      <a href={repository} aria-label="oceancn/ui di GitHub" className={buttonVariants({ variant: "ghost", size: "icon" })}>
         <GithubLogoIcon className="size-5" />
       </a>
       <Button variant="ghost" size="icon" data-theme aria-label="Ganti mode terang atau gelap">

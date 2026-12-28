@@ -9,7 +9,7 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut,
-} from "@oceanui/vue/command"
+} from "@oceancn/vue/command"
 </script>
 
 <template>

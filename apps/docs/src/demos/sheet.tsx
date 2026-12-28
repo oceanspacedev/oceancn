@@ -1,6 +1,6 @@
-import { Button } from "@oceanui/react/button"
-import { Checkbox } from "@oceanui/react/checkbox"
-import { Label } from "@oceanui/react/label"
+import { Button } from "@oceancn/react/button"
+import { Checkbox } from "@oceancn/react/checkbox"
+import { Label } from "@oceancn/react/label"
 import {
   Sheet,
   SheetContent,
@@ -9,7 +9,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@oceanui/react/sheet"
+} from "@oceancn/react/sheet"
 
 export default function SheetDemo() {
   return (
