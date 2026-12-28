@@ -3,7 +3,7 @@ import Cell from "../components/Cell.astro"
 import Command from "../components/Command.astro"
 import api from "../generated/api.json"
 import Base from "../layouts/Base.astro"
-import { addCommand, link } from "../lib/frameworks"
+import { link } from "../lib/frameworks"
 // What each component looks like in use. Written in React only: the other two look the same, which test:parity checks.
 import { ButtonGroups, Buttons, Dialogs, DropdownMenus, ToggleGroups, Tooltips } from "../showcase/actions"
 import { Stay } from "../showcase/calendar"
@@ -30,7 +30,7 @@ const total = Object.keys(api).length
       </p>
     </div>
     <div class="grid max-w-3xl grid-cols-1 gap-3">
-      <Command code={addCommand("button")} />
+      <Command add={["button"]} />
       <p class="text-muted-foreground">
         Jalankan di folder proyek Anda. <a href={link("/mulai")} class="text-link underline underline-offset-4">Cara memasang dan memakai</a>
       </p>

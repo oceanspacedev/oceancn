@@ -1,7 +1,8 @@
 ---
-import { Code } from "../site/code"
-type Props = { code: string }
-const { code } = Astro.props
+import { managers } from "../lib/frameworks"
+import { CommandCode } from "../site/code"
+type Props = { add: string[] }
+const { add } = Astro.props
 ---
 
-<Code lines={[[{ content: code }]]} wrap />
+<CommandCode commands={managers.map(({ id, run }) => ({ id, label: id, code: `${run} oceanui@latest add ${add.join(" ")}` }))} />

@@ -1,4 +1,4 @@
-// Runs cli/oceanui.mjs in small projects. npm and npx are stand-ins that note how they were called, so nothing is downloaded.
+// Runs cli/oceanui.mjs in small projects. The package managers are stand-ins that note how they were called, so nothing is downloaded.
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
@@ -8,7 +8,7 @@ import path from 'node:path'
 import { after, test } from 'node:test'
 
 const root = path.resolve(import.meta.dirname, '..')
-const cli = await readFile(path.join(root, 'cli/oceanui.mjs'), 'utf8')
+const cli = path.join(root, 'cli/oceanui.mjs')
 const index = await readFile(path.join(root, 'apps/docs/public/r/index.json'), 'utf8')
 const temporary = await mkdtemp(path.join(os.tmpdir(), 'oceanui-cli-'))
 const server = createServer((_, response) => response.end(index))
@@ -39,7 +39,7 @@ if (args.includes('add') && args.includes('--yes')) {
 }`
 const bin = path.join(temporary, 'bin')
 await mkdir(bin)
-for (const name of ['npm', 'npx']) {
+for (const name of ['npm', 'npx', 'pnpm', 'yarn', 'bun']) {
   await writeFile(path.join(bin, name), standIn)
   await chmod(path.join(bin, name), 0o755)
 }
@@ -53,18 +53,16 @@ async function project(files) {
   }
   await mkdir(directory, { recursive: true })
   const read = (file) => readFile(path.join(directory, file), 'utf8').catch(() => '')
-  /** Pipes the script into Node, as the README does. */
   const run = (args, env = {}) =>
     new Promise((resolve) => {
-      const child = spawn(process.execPath, ['-', ...args], {
+      const child = spawn(process.execPath, [cli, ...args], {
         cwd: directory,
-        env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}`, OCEANUI_REGISTRY_URL: registry, ...env },
+        env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}`, OCEANUI_REGISTRY_URL: registry, npm_config_user_agent: 'npm/11.0.0 node/v22.12.0', ...env },
       })
       let output = ''
       child.stdout.on('data', (chunk) => (output += chunk))
       child.stderr.on('data', (chunk) => (output += chunk))
       child.on('close', (code) => resolve({ code, output }))
-      child.stdin.end(cli)
     })
   return { read, run }
 }
@@ -85,7 +83,33 @@ const ready = {
 
 test('uses the registry that the components are built for', async () => {
   const { registryUrl } = JSON.parse(await readFile(path.join(root, 'oceanui.config.json'), 'utf8'))
-  assert.ok(cli.includes(`'${registryUrl}'`), registryUrl)
+  assert.ok((await readFile(cli, 'utf8')).includes(`'${registryUrl}'`), registryUrl)
+})
+
+for (const [agent, add, dlx] of [
+  ['npm/10.9.4 node/v22.12.0', 'npm install', 'npx -y'],
+  ['pnpm/11.6.0 npm/? node/v22.12.0', 'pnpm add', 'pnpm dlx'],
+  ['yarn/4.19.0 npm/? node/v22.12.0', 'yarn add', 'yarn dlx -q'],
+  ['yarn/1.22.19 npm/? node/v22.12.0', 'yarn add', 'npx -y'], // it has no dlx
+  ['bun/1.3.1 npm/? node/v22.12.0', 'bun add', 'bun x'],
+  ['', 'npm install', 'npx -y'], // started with node
+]) {
+  test(`keeps to what started it: ${agent || 'nothing'}`, async () => {
+    const { read, run } = await project(vite)
+    const { code, output } = await run(['add', 'card'], { npm_config_user_agent: agent })
+    assert.equal(code, 0, output)
+    const calls = (await read('calls.log')).trim().split('\n')
+    assert.equal(calls.length, 3)
+    assert.ok(calls[0].startsWith(`${add} -D tailwindcss `), calls[0])
+    assert.ok(calls[1].startsWith(`${dlx} shadcn@latest init `), calls[1])
+    assert.ok(calls[2].startsWith(`${dlx} shadcn@latest add `), calls[2])
+  })
+}
+
+test('installs with what the project already uses', async () => {
+  const { read, run } = await project({ ...vite, 'pnpm-lock.yaml': '' })
+  await run(['add', 'card'])
+  assert.match(await read('calls.log'), /^pnpm add -D tailwindcss .*\nnpx -y shadcn@latest init /)
 })
 
 test('sets up an empty Vite project, then adds the theme and the component', async () => {
@@ -191,6 +215,24 @@ for (const [version, config, before, after] of [
     assert.match(await read('calls.log'), /^npx svelte-kit sync\nnpx .* init .*--css src\/routes\/layout\.css .*--ui-alias @\/components\/ui\n/)
   })
 }
+
+test('adds Tailwind CSS to SvelteKit in a way that may change the lockfile, and gives yarn dlx the Svelte that shadcn-svelte needs', async () => {
+  const { read, run } = await project({
+    'package.json': { devDependencies: { svelte: '5', '@sveltejs/kit': '^2.70.0' } },
+    'svelte.config.js': 'export default { kit: {} }\n',
+    'src/routes/layout.css': "@import 'tailwindcss';\n", // `sv` writes it
+  })
+  const { code, output } = await run(['add', 'card'], { npm_config_user_agent: 'yarn/4.19.0' })
+  assert.equal(code, 0, output)
+  const calls = (await read('calls.log')).trim().split('\n').map((call) => call.split(' ').slice(0, 8).join(' '))
+  assert.deepEqual(calls, [
+    'yarn dlx -q sv@latest add tailwindcss=plugins:none --no-git-check --no-install',
+    'yarn add -D tailwindcss @tailwindcss/vite',
+    'yarn run svelte-kit sync',
+    'yarn dlx -q -p shadcn-svelte@latest -p svelte@5 shadcn-svelte',
+    'yarn dlx -q -p shadcn-svelte@latest -p svelte@5 shadcn-svelte',
+  ])
+})
 
 test('explains what is wrong', async () => {
   const both = { 'package.json': { dependencies: { react: '19', vue: '3' } } }

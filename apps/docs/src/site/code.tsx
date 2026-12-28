@@ -47,28 +47,49 @@ export function Code({ lines, wrap }: { lines: Line[]; wrap?: boolean }) {
   )
 }
 
+/** What is chosen here counts for every code box on every page. `name` is the attribute on <html> that holds it. */
+function Choice({ name, label, options }: { name: "fw" | "pm"; label: string; options: { id: string; label: string }[] }) {
+  return (
+    <CodeBlockHeader>
+      <div role="group" aria-label={label} data-choice={name} className="flex gap-4 px-1">
+        {options.map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            data-value={id}
+            aria-pressed="false"
+            className="hover:text-foreground focus-visible:ring-ring aria-pressed:text-foreground cursor-pointer rounded-sm text-[13px] outline-none focus-visible:ring-2"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <CodeBlockActions>
+        <CopyButton />
+      </CodeBlockActions>
+    </CodeBlockHeader>
+  )
+}
+
+/** A command for the terminal, in the words of each package manager. */
+export function CommandCode({ commands }: { commands: { id: string; label: string; code: string }[] }) {
+  return (
+    <CodeBlock className="text-[13px]">
+      <Choice name="pm" label="Package manager" options={commands} />
+      {commands.map(({ id, code }) => (
+        <CodeBlockContent key={id} data-pm-for={id} wrap className="px-4 data-wrap:wrap-anywhere">
+          <Lines lines={[[{ content: code }]]} />
+        </CodeBlockContent>
+      ))}
+    </CodeBlock>
+  )
+}
+
 /** Only the code differs between frameworks, so this is where people choose one. The choice counts for every page. */
 export function FrameworkCode({ codes, className }: { codes: { id: string; label: string; lines: Line[] }[]; className?: string }) {
   return (
     <CodeBlock className={cn("text-[13px]", className)}>
-      <CodeBlockHeader>
-        <div role="group" aria-label="Framework" data-frameworks className="flex gap-4 px-1">
-          {codes.map(({ id, label }) => (
-            <button
-              key={id}
-              type="button"
-              data-value={id}
-              aria-pressed="false"
-              className="hover:text-foreground focus-visible:ring-ring aria-pressed:text-foreground cursor-pointer rounded-sm text-[13px] outline-none focus-visible:ring-2"
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <CodeBlockActions>
-          <CopyButton />
-        </CodeBlockActions>
-      </CodeBlockHeader>
+      <Choice name="fw" label="Framework" options={codes} />
       {codes.map(({ id, lines }) => (
         <CodeBlockContent key={id} data-for={id} className="max-h-128 px-4">
           <Lines lines={lines} />
