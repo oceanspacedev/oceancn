@@ -631,7 +631,6 @@
 .cn-sheet-footer {
   @apply gap-2 p-6;
 }
-.cn-sheet-title,
 .cn-drawer-handle {
   @apply bg-fill mx-auto mt-2 hidden h-1 w-24 shrink-0 rounded-full;
 }
@@ -642,6 +641,7 @@
 .cn-drawer-header-base {
   @apply gap-1 p-4;
 }
+.cn-sheet-title,
 .cn-drawer-title {
   @apply text-foreground text-base font-semibold;
 }

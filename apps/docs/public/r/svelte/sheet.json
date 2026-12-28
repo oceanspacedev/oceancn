@@ -54,7 +54,7 @@
     {
       "target": "sheet/sheet-title.svelte",
       "type": "registry:ui",
-      "content": "<script lang=\"ts\">\n\timport { Dialog as SheetPrimitive } from \"bits-ui\";\n\timport { cn } from \"$UTILS$.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\t...restProps\n\t}: SheetPrimitive.TitleProps = $props();\n</script>\n\n<SheetPrimitive.Title\n\tbind:ref\n\tdata-slot=\"sheet-title\"\n\tclass={cn(\"bg-fill mx-auto mt-2 hidden h-1 w-24 shrink-0 rounded-full\", className)}\n\t{...restProps}\n/>\n"
+      "content": "<script lang=\"ts\">\n\timport { Dialog as SheetPrimitive } from \"bits-ui\";\n\timport { cn } from \"$UTILS$.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\t...restProps\n\t}: SheetPrimitive.TitleProps = $props();\n</script>\n\n<SheetPrimitive.Title\n\tbind:ref\n\tdata-slot=\"sheet-title\"\n\tclass={cn(\"text-foreground text-base font-semibold\", className)}\n\t{...restProps}\n/>\n"
     },
     {
       "target": "sheet/sheet-trigger.svelte",

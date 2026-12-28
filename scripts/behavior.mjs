@@ -324,4 +324,4 @@ await Promise.all(Array.from({ length: 6 }, async () => {
 await browser.close()
 site.close()
 console.log(failures ? `\n${failures} of ${total} failed.` : `\nAll ${total} passed.`)
-process.exitCode = failures ? 1 : 0
+process.exit(failures ? 1 : 0) // Chrome can leave a socket behind that keeps Node waiting

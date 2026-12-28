@@ -96,6 +96,11 @@ async function capture(browser, base, slug, fw) {
         .catch(() => null)
       if (!opened) errors.push('did not open')
       await new Promise((resolve) => setTimeout(resolve, 250))
+      // The three frameworks share one style, so a title that it hides is missing everywhere and still counts as equal.
+      const hidden = await page.evaluate(() =>
+        [...document.querySelectorAll('[data-slot$="-title"]')].filter((e) => getComputedStyle(e).display === 'none').map((e) => e.dataset.slot),
+      )
+      for (const slot of new Set(hidden)) errors.push(`${slot} is hidden`)
       await shoot('open')
     }
   }
@@ -173,4 +178,4 @@ console.log(
     ? `\n${failures} of ${slugs.length} demos differ. Screenshots are in .parity/`
     : `✓ ${slugs.length} demos, ${comparisons} comparisons: Vue and Svelte match React in light and dark (not compared: ${Object.keys(different).join(', ')})`,
 )
-process.exitCode = failures ? 1 : 0
+process.exit(failures ? 1 : 0) // Chrome can leave a socket behind that keeps Node waiting
