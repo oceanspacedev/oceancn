@@ -18,7 +18,7 @@ const forwardedProps = useForwardProps(delegatedProps)
     v-bind="forwardedProps"
     :class="
       cn(
-        'gap-0 group flex flex-1 list-none items-center justify-center',
+        'group flex flex-1 list-none items-center justify-center gap-0.5',
         props.class,
       )
     "

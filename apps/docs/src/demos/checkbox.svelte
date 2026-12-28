@@ -9,6 +9,10 @@
     Kirim ringkasan mingguan
   </Label>
   <Label>
+    <Checkbox indeterminate />
+    Kirim ke sebagian anggota
+  </Label>
+  <Label>
     <Checkbox />
     Kirim pemberitahuan masuk
   </Label>

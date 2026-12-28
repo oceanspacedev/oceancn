@@ -49,7 +49,7 @@ const tooltipLabel = computed(() => {
 <template>
   <div
     :class="cn(
-      'border-border/50 bg-background gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs shadow-xl grid min-w-32 items-start',
+      'grid min-w-32 items-start bg-popover ring-border gap-1.5 rounded-lg border-0 px-3 py-2 text-xs shadow-md ring-1',
       props.class,
     )"
   >
@@ -85,7 +85,7 @@ const tooltipLabel = computed(() => {
             />
           </template>
 
-          <div :class="cn('flex flex-1 justify-between leading-none', nestLabel ? 'items-end' : 'items-center')">
+          <div :class="cn('flex flex-1 justify-between gap-4 leading-none', nestLabel ? 'items-end' : 'items-center')">
             <div class="grid gap-1.5">
               <div v-if="nestLabel" class="font-medium">
                 {{ tooltipLabel }}

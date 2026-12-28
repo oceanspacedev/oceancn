@@ -4,11 +4,14 @@ import Command from "../../components/Command.astro"
 import Preview from "../../components/Preview.astro"
 import { documented, type Entry } from "../../data/components"
 import Base from "../../layouts/Base.astro"
-import { addCommand, demoSource, frameworks } from "../../lib/frameworks"
+import { addCommand, availability, demoSource, installOf } from "../../lib/frameworks"
 
 export const getStaticPaths = () => documented.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }))
 
 const { entry } = Astro.props as { entry: Entry }
+const install = installOf(entry)
+const { available, missing, shownFor } = availability(entry)
+const list = new Intl.ListFormat("id", { type: "conjunction" })
 ---
 
 <Base title={entry.name} description={entry.description}>
@@ -16,28 +19,37 @@ const { entry } = Astro.props as { entry: Entry }
     <header>
       <h1 class="text-2xl font-semibold tracking-tight">{entry.name}</h1>
       <p class="text-muted-foreground mt-1.5 text-base">{entry.description}</p>
+      {
+        missing.length > 0 && (
+          <p class="bg-info-tint text-info-text mt-4 rounded-lg px-3 py-2 text-sm">
+            Hanya ada untuk {list.format(available.map(({ label }) => label))}. {entry.instead}
+          </p>
+        )
+      }
     </header>
 
-    <section aria-label="Contoh" class="border-border bg-background overflow-hidden rounded-lg border">
+    <section aria-label="Contoh" class="border-border bg-background rounded-lg border">
       <Preview slug={entry.slug} />
     </section>
 
-    <section class="grid grid-cols-1 gap-3">
-      <h2 class="text-base font-semibold">Pasang</h2>
-      {
-        frameworks.map((framework) => (
-          <div data-for={framework.id}>
-            <Command code={addCommand(framework, entry.slug)} />
-          </div>
-        ))
-      }
-    </section>
+    {
+      install.length > 0 && (
+        <section class="grid grid-cols-1 gap-3">
+          <h2 class="text-base font-semibold">Pasang</h2>
+          {available.map((framework) => (
+            <div data-for={shownFor(framework)}>
+              <Command code={addCommand(framework, ...install)} />
+            </div>
+          ))}
+        </section>
+      )
+    }
 
     <section class="grid grid-cols-1 gap-3">
       <h2 class="text-base font-semibold">Kode</h2>
       {
-        frameworks.map((framework) => (
-          <div data-for={framework.id} class="border-fill bg-card min-w-0 overflow-hidden rounded-lg border">
+        available.map((framework) => (
+          <div data-for={shownFor(framework)} class="border-fill bg-card min-w-0 overflow-hidden rounded-lg border">
             <p data-for-label class="border-hairline text-muted-foreground border-b px-4 py-2 text-[13px] font-medium">
               {framework.label}
             </p>

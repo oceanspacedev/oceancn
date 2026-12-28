@@ -103,5 +103,519 @@
     "why": "Unused variable. New Vite projects reject it (noUnusedLocals).",
     "find": "Object.entries(config.value).map(([key, value]) => {\n  return {\n    key: props.nameKey || key,\n    itemConfig: config.value[key],",
     "replace": "Object.entries(config.value).map(([key]) => {\n  return {\n    key: props.nameKey || key,\n    itemConfig: config.value[key],"
+  },
+  {
+    "component": "message-scroller",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "The one icon shadcn-vue does not take from the shared set.",
+    "find": "import { ArrowDownIcon } from \"@lucide/vue\"\n",
+    "replace": "import { PhArrowDown as ArrowDownIcon } from \"@phosphor-icons/vue\"\n"
+  },
+  {
+    "component": "combobox",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Opens on click, as React does.",
+    "find": "const props = defineProps<ComboboxRootProps>()\n",
+    "replace": "const props = withDefaults(defineProps<ComboboxRootProps>(), {\n  openOnClick: true,\n})\n"
+  },
+  {
+    "component": "combobox",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Same input as React: a trigger at the end instead of a search icon at the start, and the same focus ring.",
+    "find": "import { ComboboxInput, useForwardPropsEmits } from \"reka-ui\"\n",
+    "replace": "import { ComboboxInput, ComboboxTrigger, useForwardPropsEmits } from \"reka-ui\"\n"
+  },
+  {
+    "component": "combobox",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Same input as React: a trigger at the end instead of a search icon at the start, and the same focus ring.",
+    "find": "import { InputGroup, InputGroupAddon } from \"@/registry/bases/reka/ui/input-group\"",
+    "replace": "import { InputGroup, InputGroupAddon, InputGroupButton } from \"@/registry/bases/reka/ui/input-group\""
+  },
+  {
+    "component": "combobox",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Same input as React: a trigger at the end instead of a search icon at the start, and the same focus ring.",
+    "find": "    <InputGroupAddon>\n      <IconPlaceholder lucide=\"SearchIcon\" tabler=\"IconSearch\" hugeicons=\"Search01Icon\" phosphor=\"MagnifyingGlassIcon\" remixicon=\"RiSearchLine\" class=\"cn-command-input-icon\" />\n    </InputGroupAddon>\n    <ComboboxInput\n      data-slot=\"combobox-input\"\n      :class=\"cn('flex-1 outline-hidden disabled:cursor-not-allowed disabled:opacity-50', props.class)\"\n      v-bind=\"{ ...$attrs, ...forwarded }\"\n    />",
+    "replace": "    <ComboboxInput\n      data-slot=\"input-group-control\"\n      :class=\"cn('cn-input cn-input-group-input w-full min-w-0 flex-1 outline-hidden disabled:cursor-not-allowed disabled:opacity-50', props.class)\"\n      v-bind=\"{ ...$attrs, ...forwarded }\"\n    />\n    <InputGroupAddon v-if=\"showTrigger\" align=\"inline-end\">\n      <ComboboxTrigger as-child>\n        <InputGroupButton size=\"icon-xs\" aria-label=\"Show options\" class=\"data-[state=open]:bg-transparent\">\n          <IconPlaceholder lucide=\"ChevronDownIcon\" tabler=\"IconChevronDown\" hugeicons=\"ArrowDown01Icon\" phosphor=\"CaretDownIcon\" remixicon=\"RiArrowDownSLine\" class=\"cn-combobox-trigger-icon pointer-events-none\" />\n        </InputGroupButton>\n      </ComboboxTrigger>\n    </InputGroupAddon>"
+  },
+  {
+    "component": "combobox",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Same input as React: a trigger at the end instead of a search icon at the start, and the same focus ring.",
+    "find": "const props = defineProps<ComboboxInputProps & {\n  class?: HTMLAttributes[\"class\"]\n}>()",
+    "replace": "const props = withDefaults(defineProps<ComboboxInputProps & {\n  class?: HTMLAttributes[\"class\"]\n  showTrigger?: boolean\n}>(), {\n  showTrigger: true,\n})"
+  },
+  {
+    "component": "combobox",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Same input as React: a trigger at the end instead of a search icon at the start, and the same focus ring.",
+    "find": "const delegatedProps = reactiveOmit(props, \"class\")\n\nconst forwarded = useForwardPropsEmits(delegatedProps, emits)\n</script>\n\n<template>\n  <InputGroup",
+    "replace": "const delegatedProps = reactiveOmit(props, \"class\", \"showTrigger\")\n\nconst forwarded = useForwardPropsEmits(delegatedProps, emits)\n</script>\n\n<template>\n  <InputGroup"
+  },
+  {
+    "component": "combobox",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Same position as React.",
+    "find": "  align: \"center\",\n  sideOffset: 4,",
+    "replace": "  align: \"start\",\n  sideOffset: 6,"
+  },
+  {
+    "component": "tags-input",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
+    "find": "      'flex flex-wrap gap-2 items-center rounded-md border border-input bg-background px-2 py-1 text-sm shadow-xs transition-[color,box-shadow] outline-none',\n      'focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-3',\n      'aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive',\n",
+    "replace": "      'cn-tags-input outline-none',\n"
+  },
+  {
+    "component": "tags-input",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
+    "find": "'text-sm min-h-5 focus:outline-none flex-1 bg-transparent px-1'",
+    "replace": "'cn-tags-input-input min-w-16 flex-1 bg-transparent outline-none'"
+  },
+  {
+    "component": "tags-input",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
+    "find": "'flex h-5 items-center rounded-md bg-secondary data-[state=active]:ring-ring data-[state=active]:ring-2 data-[state=active]:ring-offset-2 ring-offset-background'",
+    "replace": "'cn-tags-input-item'"
+  },
+  {
+    "component": "tags-input",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
+    "find": "'flex rounded bg-transparent mr-1'",
+    "replace": "'cn-tags-input-item-delete'"
+  },
+  {
+    "component": "tags-input",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
+    "find": "'py-0.5 px-2 text-sm rounded bg-transparent'",
+    "replace": "'cn-tags-input-item-text'"
+  },
+  {
+    "component": "pin-input",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
+    "find": "'border-input focus:border-ring focus:ring-ring/50 focus:aria-invalid:ring-destructive/20 dark:bg-input/30 dark:focus:aria-invalid:ring-destructive/40 aria-invalid:border-destructive focus:aria-invalid:border-destructive relative flex h-9 w-9 items-center justify-center border-y border-r text-sm shadow-xs transition-all outline-none text-center first:rounded-l-md first:border-l last:rounded-r-md focus:z-10 focus:ring-3'",
+    "replace": "'cn-pin-input-slot relative flex items-center justify-center text-center outline-none focus:z-10'"
+  },
+  {
+    "component": "stepper",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
+    "find": "'inline-flex items-center justify-center rounded-full text-muted-foreground/50 w-8 h-8'",
+    "replace": "'cn-stepper-indicator inline-flex items-center justify-center rounded-full'"
+  },
+  {
+    "component": "stepper",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
+    "find": "      'group-data-[disabled]:text-muted-foreground group-data-[disabled]:opacity-50',\n      // Active\n      'group-data-[state=active]:bg-primary group-data-[state=active]:text-primary-foreground',\n      // Completed\n      'group-data-[state=completed]:bg-accent group-data-[state=completed]:text-accent-foreground',\n",
+    "replace": "      'group-data-[disabled]:opacity-50',\n"
+  },
+  {
+    "component": "form",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
+    "find": "'text-destructive text-sm'",
+    "replace": "'cn-field-error'"
+  },
+  {
+    "component": "form",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
+    "find": "'text-muted-foreground text-sm'",
+    "replace": "'cn-field-description'"
+  },
+  {
+    "component": "form",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Readable error color: --destructive is meant for backgrounds.",
+    "find": "'data-[error=true]:text-destructive'",
+    "replace": "'data-[error=true]:text-destructive-text'"
+  },
+  {
+    "component": "navigation-menu",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "React and Vue export navigationMenuTriggerStyle from the component too.",
+    "find": "import Trigger from \"./navigation-menu-trigger.svelte\";",
+    "replace": "import Trigger from \"./navigation-menu-trigger.svelte\";\nexport { navigationMenuTriggerStyle } from \"./navigation-menu-trigger.svelte\";"
+  },
+  {
+    "component": "native-select",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Takes a default-value, as React's does.",
+    "find": "  modelValue?: AcceptableValue | AcceptableValue[]\n  class?",
+    "replace": "  modelValue?: AcceptableValue | AcceptableValue[]\n  defaultValue?: AcceptableValue\n  class?"
+  },
+  {
+    "component": "native-select",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Takes a default-value, as React's does.",
+    "find": "defaultValue: \"\",",
+    "replace": "defaultValue: props.defaultValue ?? \"\","
+  },
+  {
+    "component": "native-select",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Takes a default-value, as React's does.",
+    "find": "reactiveOmit(props, \"class\", \"size\", \"modelValue\")",
+    "replace": "reactiveOmit(props, \"class\", \"size\", \"modelValue\", \"defaultValue\")"
+  },
+  {
+    "component": "command",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "shadcn-vue writes the disabled state as an attribute value that Reka never sets.",
+    "find": "data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50",
+    "replace": "data-disabled:pointer-events-none data-disabled:opacity-50"
+  },
+  {
+    "component": "calendar",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Opens on the month of its value, as React and Svelte do.",
+    "find": "defaultValue: props.defaultPlaceholder ?? today(getLocalTimeZone()),",
+    "replace": "defaultValue: props.defaultPlaceholder ?? [props.modelValue ?? props.defaultValue].flat()[0] ?? today(getLocalTimeZone()),"
+  },
+  {
+    "component": "calendar",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "The select shows its own value. shadcn-vue lays a copy of the text under it, which an opaque select hides.",
+    "find": "        <div class=\"absolute inset-0 flex h-full items-center text-sm pl-2 pointer-events-none\">\n          {{ formatter.custom(toDate(date), { month: 'short', calendar: date.calendar.identifier }) }}\n        </div>\n        <NativeSelect\n          class=\"text-xs h-8 pr-6 pl-2 text-transparent relative\"\n",
+    "replace": "        <NativeSelect\n          size=\"sm\"\n          aria-label=\"Choose the month\"\n          :model-value=\"date.month\"\n"
+  },
+  {
+    "component": "calendar",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "The select shows its own value. shadcn-vue lays a copy of the text under it, which an opaque select hides.",
+    "find": "        <div class=\"absolute inset-0 flex h-full items-center text-sm pl-2 pointer-events-none\">\n          {{ formatter.custom(toDate(date), { year: 'numeric', calendar: date.calendar.identifier }) }}\n        </div>\n        <NativeSelect\n          class=\"text-xs h-8 pr-6 pl-2 text-transparent relative\"\n",
+    "replace": "        <NativeSelect\n          size=\"sm\"\n          aria-label=\"Choose the year\"\n          :model-value=\"date.year\"\n"
+  },
+  {
+    "component": "calendar",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Same month buttons as React and Svelte.",
+    "find": "buttonVariants({ variant: 'outline' })",
+    "replace": "buttonVariants({ variant: 'ghost' })"
+  },
+  {
+    "component": "calendar",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Same month buttons as React and Svelte.",
+    "find": "size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
+    "replace": "size-7 p-0"
+  },
+  {
+    "component": "range-calendar",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Same month buttons as React and Svelte.",
+    "find": "buttonVariants({ variant: 'outline' })",
+    "replace": "buttonVariants({ variant: 'ghost' })"
+  },
+  {
+    "component": "range-calendar",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Same month buttons as React and Svelte.",
+    "find": "size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
+    "replace": "size-7 p-0"
+  },
+  {
+    "component": "message-scroller",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "React and Svelte have a hook for this.",
+    "find": "'flex h-max min-h-full flex-col gap-8'",
+    "replace": "'cn-message-scroller-content flex h-max min-h-full flex-col'"
+  },
+  {
+    "component": "stepper",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
+    "find": "      'bg-muted',\n",
+    "replace": "      'cn-stepper-separator',\n"
+  },
+  {
+    "component": "stepper",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
+    "find": "      'group-data-[disabled]:bg-muted group-data-[disabled]:opacity-50',\n      // Completed\n      'group-data-[state=completed]:bg-accent',\n",
+    "replace": "      'group-data-[disabled]:opacity-50',\n"
+  },
+  {
+    "component": "chart",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "LayerChart outlines bars in black by default. Recharts and Unovis do not, and neither does Kumo.",
+    "find": "\"[&_.lc-axis-tick]:stroke-0\",",
+    "replace": "\"[&_.lc-axis-tick]:stroke-0\",\n\t\t\"[&_.lc-bars_[stroke='black']]:stroke-none\","
+  },
+  {
+    "component": "chart",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Asks for an ID on the server too. Otherwise the IDs after it differ and hydration fails.",
+    "find": "  if (!isClient)\n    return\n\n  // This function will be called once during mount lifecycle\n  const id = useId()\n",
+    "replace": "  // This function will be called once during mount lifecycle\n  const id = useId()\n\n  if (!isClient)\n    return\n"
+  },
+  {
+    "component": "command",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Leaves the focus alone when the page loads, as React and Svelte do. A dialog still focuses its input.",
+    "find": "        auto-focus\n",
+    "replace": ""
+  },
+  {
+    "component": "drawer",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "shadcn-vue places the drawer by an attribute Reka never sets, so it stays below the page. This puts it at the edge that swipeDirection names, in the same style as React.",
+    "find": "'cn-drawer-content group/drawer-content fixed z-50',",
+    "replace": "'cn-drawer-popup group/drawer-content fixed z-50 flex h-auto flex-col outline-none',\n        'data-[swipe-direction=down]:inset-x-0 data-[swipe-direction=down]:bottom-0 data-[swipe-direction=down]:max-h-[calc(100dvh-6rem)]',\n        'data-[swipe-direction=up]:inset-x-0 data-[swipe-direction=up]:top-0 data-[swipe-direction=up]:max-h-[calc(100dvh-6rem)]',\n        'data-[swipe-direction=left]:inset-y-0 data-[swipe-direction=left]:left-0 data-[swipe-direction=left]:w-3/4 data-[swipe-direction=left]:sm:max-w-sm',\n        'data-[swipe-direction=right]:inset-y-0 data-[swipe-direction=right]:right-0 data-[swipe-direction=right]:w-3/4 data-[swipe-direction=right]:sm:max-w-sm',"
+  },
+  {
+    "component": "drawer",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Centered at the top and bottom edge, as React and Svelte do.",
+    "find": "'cn-drawer-header flex flex-col'",
+    "replace": "'cn-drawer-header flex flex-col group-data-[swipe-direction=down]/drawer-content:text-center group-data-[swipe-direction=up]/drawer-content:text-center'"
+  },
+  {
+    "component": "drawer",
+    "frameworks": [
+      "react"
+    ],
+    "why": "The strip that shows when the drawer is pulled too far has the color of the drawer.",
+    "find": "after:bg-(--drawer-bleed-background,var(--color-popover))",
+    "replace": "after:bg-(--drawer-bleed-background,var(--color-card))"
+  },
+  {
+    "component": "context-menu",
+    "frameworks": [
+      "react"
+    ],
+    "why": "Opens at the pointer, as Vue and Svelte do.",
+    "find": "alignOffset = 4",
+    "replace": "alignOffset = 0"
+  },
+  {
+    "component": "hover-card",
+    "frameworks": [
+      "react"
+    ],
+    "why": "Centered on the trigger, as Vue and Svelte do.",
+    "find": "alignOffset = 4",
+    "replace": "alignOffset = 0"
+  },
+  {
+    "component": "scroll-area",
+    "frameworks": [
+      "react"
+    ],
+    "why": "The bar shows on hover and while scrolling, as Vue and Svelte do.",
+    "find": "cn-scroll-area-scrollbar flex touch-none p-px transition-colors select-none",
+    "replace": "cn-scroll-area-scrollbar pointer-events-none flex touch-none p-px opacity-0 transition-opacity select-none data-hovering:pointer-events-auto data-hovering:opacity-100 data-scrolling:pointer-events-auto data-scrolling:opacity-100"
+  },
+  {
+    "component": "combobox",
+    "frameworks": [
+      "react"
+    ],
+    "why": "The list is as wide as the whole field and lines up with it, as in Vue and Svelte. shadcn measures only the text box inside it.",
+    "find": "<InputGroup className={cn(\"cn-combobox-input w-auto\", className)}>",
+    "replace": "<ComboboxPrimitive.InputGroup\n      render={<InputGroup className={cn(\"cn-combobox-input w-auto\", className)} />}\n    >"
+  },
+  {
+    "component": "combobox",
+    "frameworks": [
+      "react"
+    ],
+    "why": "The list is as wide as the whole field and lines up with it, as in Vue and Svelte. shadcn measures only the text box inside it.",
+    "find": "    </InputGroup>\n",
+    "replace": "    </ComboboxPrimitive.InputGroup>\n"
+  },
+  {
+    "component": "combobox",
+    "frameworks": [
+      "react"
+    ],
+    "why": "The list is as wide as the whole field and lines up with it, as in Vue and Svelte. shadcn measures only the text box inside it.",
+    "find": "min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) data-[chips=true]:min-w-(--anchor-width)",
+    "replace": "min-w-(--anchor-width) origin-(--transform-origin)"
+  },
+  {
+    "component": "context-menu",
+    "frameworks": [
+      "react"
+    ],
+    "why": "Opens at the same distance from the pointer as Vue and Svelte.",
+    "find": "sideOffset = 0",
+    "replace": "sideOffset = 2"
+  },
+  {
+    "component": "context-menu",
+    "frameworks": [
+      "react"
+    ],
+    "why": "Submenus touch their parent, as in Vue and Svelte.",
+    "find": "      side=\"right\"\n",
+    "replace": "      side=\"right\"\n      sideOffset={0}\n"
+  },
+  {
+    "component": "navigation-menu",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "Bits measures the panel without its padding, which is 0.25rem per side here. With 1rem extra the panel is not centered in its frame.",
+    "find": "h-[calc(var(--bits-navigation-menu-viewport-height)+1rem)] md:w-[calc(var(--bits-navigation-menu-viewport-width)+1rem)]",
+    "replace": "h-[calc(var(--bits-navigation-menu-viewport-height)+0.5rem)] md:w-[calc(var(--bits-navigation-menu-viewport-width)+0.5rem)]"
+  },
+  {
+    "component": "command",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "React and Vue have a hook for this.",
+    "find": "class=\"px-2 py-1.5 text-xs font-medium text-muted-foreground\"",
+    "replace": "class=\"cn-command-group-heading\""
+  },
+  {
+    "component": "chart",
+    "frameworks": [
+      "react"
+    ],
+    "why": "Recharts 3 renamed the wrapper of axis labels, so shadcn no longer colors them. The label itself has kept its class since version 2.",
+    "find": "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground",
+    "replace": "[&_.recharts-cartesian-axis-tick-value]:fill-muted-foreground"
+  },
+  {
+    "component": "sidebar",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "The server cannot know the width of the screen. Assuming a desktop until the page is mounted avoids a hydration mismatch on phones.",
+    "find": "useMediaQuery(`(max-width: ${SIDEBAR_MOBILE_BREAKPOINT - 1}px)`)",
+    "replace": "useMediaQuery(`(max-width: ${SIDEBAR_MOBILE_BREAKPOINT - 1}px)`, { ssrWidth: 1024 })"
+  },
+  {
+    "component": "checkbox",
+    "frameworks": [
+      "react"
+    ],
+    "why": "A partly checked box shows a dash, as in Svelte. shadcn shows the same check mark as for a fully checked one.",
+    "find": "          remixicon=\"RiCheckLine\"\n        />\n",
+    "replace": "          remixicon=\"RiCheckLine\"\n          className=\"in-data-indeterminate:hidden\"\n        />\n        <IconPlaceholder\n          lucide=\"MinusIcon\"\n          tabler=\"IconMinus\"\n          hugeicons=\"MinusSignIcon\"\n          phosphor=\"MinusIcon\"\n          remixicon=\"RiSubtractLine\"\n          className=\"hidden in-data-indeterminate:block\"\n        />\n"
+  },
+  {
+    "component": "checkbox",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "A partly checked box shows a dash, as in Svelte. shadcn shows the same check mark as for a fully checked one.",
+    "find": "        <IconPlaceholder\n          lucide=\"CheckIcon\"\n",
+    "replace": "        <IconPlaceholder\n          v-if=\"slotProps.state === 'indeterminate'\"\n          lucide=\"MinusIcon\"\n          tabler=\"IconMinus\"\n          hugeicons=\"MinusSignIcon\"\n          phosphor=\"MinusIcon\"\n          remixicon=\"RiSubtractLine\"\n        />\n        <IconPlaceholder\n          v-else\n          lucide=\"CheckIcon\"\n"
+  },
+  {
+    "component": "chart",
+    "frameworks": [
+      "react",
+      "vue"
+    ],
+    "why": "Keeps a long label and its value apart.",
+    "find": "flex flex-1 justify-between leading-none",
+    "replace": "flex flex-1 justify-between gap-4 leading-none"
+  },
+  {
+    "component": "chart",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "Keeps a long label and its value apart.",
+    "find": "flex flex-1 shrink-0 justify-between leading-none",
+    "replace": "flex flex-1 shrink-0 justify-between gap-4 leading-none"
+  },
+  {
+    "component": "chart",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "React and Vue have a hook for this.",
+    "find": "grid min-w-32 items-start gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-xl",
+    "replace": "cn-chart-tooltip grid min-w-32 items-start"
   }
 ]

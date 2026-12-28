@@ -25,6 +25,13 @@
         "dependencies": [],
         "files": 1
       },
+      "attachment": {
+        "dependencies": [
+          "@base-ui/react",
+          "class-variance-authority"
+        ],
+        "files": 1
+      },
       "avatar": {
         "dependencies": [
           "@base-ui/react"
@@ -42,6 +49,13 @@
         "dependencies": [
           "@base-ui/react",
           "@phosphor-icons/react@^2.1.10"
+        ],
+        "files": 1
+      },
+      "bubble": {
+        "dependencies": [
+          "@base-ui/react",
+          "class-variance-authority"
         ],
         "files": 1
       },
@@ -93,13 +107,21 @@
       "code-block": {
         "dependencies": [
           "@phosphor-icons/react@^2.1.10",
-          "class-variance-authority"
+          "class-variance-authority",
+          "shiki"
         ],
-        "files": 1
+        "files": 3
       },
       "collapsible": {
         "dependencies": [
           "@base-ui/react"
+        ],
+        "files": 1
+      },
+      "combobox": {
+        "dependencies": [
+          "@base-ui/react",
+          "@phosphor-icons/react@^2.1.10"
         ],
         "files": 1
       },
@@ -121,6 +143,12 @@
         "dependencies": [
           "@base-ui/react",
           "@phosphor-icons/react@^2.1.10"
+        ],
+        "files": 1
+      },
+      "direction": {
+        "dependencies": [
+          "@base-ui/react"
         ],
         "files": 1
       },
@@ -189,11 +217,29 @@
         "dependencies": [],
         "files": 1
       },
+      "marker": {
+        "dependencies": [
+          "@base-ui/react",
+          "class-variance-authority"
+        ],
+        "files": 1
+      },
       "menubar": {
         "dependencies": [
           "@base-ui/react",
           "@phosphor-icons/react@^2.1.10"
         ],
+        "files": 1
+      },
+      "message-scroller": {
+        "dependencies": [
+          "@phosphor-icons/react@^2.1.10",
+          "@shadcn/react"
+        ],
+        "files": 1
+      },
+      "message": {
+        "dependencies": [],
         "files": 1
       },
       "native-select": {
@@ -225,6 +271,13 @@
       "progress": {
         "dependencies": [
           "@base-ui/react"
+        ],
+        "files": 1
+      },
+      "questionnaire": {
+        "dependencies": [
+          "@phosphor-icons/react@^2.1.10",
+          "@shadcn/react"
         ],
         "files": 1
       },
@@ -319,6 +372,13 @@
         "dependencies": [],
         "files": 1
       },
+      "toast": {
+        "dependencies": [
+          "@base-ui/react",
+          "@phosphor-icons/react@^2.1.10"
+        ],
+        "files": 1
+      },
       "toggle-group": {
         "dependencies": [
           "@base-ui/react",
@@ -336,6 +396,19 @@
       "tooltip": {
         "dependencies": [
           "@base-ui/react"
+        ],
+        "files": 1
+      },
+      "trace": {
+        "dependencies": [
+          "@phosphor-icons/react@^2.1.10"
+        ],
+        "files": 1
+      },
+      "data-table": {
+        "dependencies": [
+          "@phosphor-icons/react@^2.1.10",
+          "@tanstack/react-table"
         ],
         "files": 1
       }
@@ -368,6 +441,13 @@
         ],
         "files": 2
       },
+      "attachment": {
+        "dependencies": [
+          "class-variance-authority",
+          "reka-ui"
+        ],
+        "files": 10
+      },
       "avatar": {
         "dependencies": [
           "@vueuse/core",
@@ -390,6 +470,13 @@
           "reka-ui"
         ],
         "files": 8
+      },
+      "bubble": {
+        "dependencies": [
+          "class-variance-authority",
+          "reka-ui"
+        ],
+        "files": 5
       },
       "button-group": {
         "dependencies": [
@@ -459,6 +546,14 @@
         ],
         "files": 4
       },
+      "combobox": {
+        "dependencies": [
+          "@phosphor-icons/vue@^2.2.1",
+          "@vueuse/core",
+          "reka-ui"
+        ],
+        "files": 12
+      },
       "command": {
         "dependencies": [
           "@phosphor-icons/vue@^2.2.1",
@@ -510,6 +605,13 @@
         ],
         "files": 11
       },
+      "form": {
+        "dependencies": [
+          "reka-ui",
+          "vee-validate"
+        ],
+        "files": 8
+      },
       "hover-card": {
         "dependencies": [
           "@vueuse/core",
@@ -556,6 +658,13 @@
         ],
         "files": 2
       },
+      "marker": {
+        "dependencies": [
+          "class-variance-authority",
+          "reka-ui"
+        ],
+        "files": 4
+      },
       "menubar": {
         "dependencies": [
           "@phosphor-icons/vue@^2.2.1",
@@ -563,6 +672,18 @@
           "reka-ui"
         ],
         "files": 16
+      },
+      "message-scroller": {
+        "dependencies": [
+          "@phosphor-icons/vue@^2.2.1"
+        ],
+        "files": 8
+      },
+      "message": {
+        "dependencies": [
+          "reka-ui"
+        ],
+        "files": 7
       },
       "native-select": {
         "dependencies": [
@@ -581,6 +702,14 @@
         ],
         "files": 9
       },
+      "number-field": {
+        "dependencies": [
+          "@phosphor-icons/vue@^2.2.1",
+          "@vueuse/core",
+          "reka-ui"
+        ],
+        "files": 6
+      },
       "pagination": {
         "dependencies": [
           "@phosphor-icons/vue@^2.2.1",
@@ -588,6 +717,14 @@
           "reka-ui"
         ],
         "files": 10
+      },
+      "pin-input": {
+        "dependencies": [
+          "@phosphor-icons/vue@^2.2.1",
+          "@vueuse/core",
+          "reka-ui"
+        ],
+        "files": 5
       },
       "popover": {
         "dependencies": [
@@ -603,6 +740,13 @@
         ],
         "files": 2
       },
+      "questionnaire": {
+        "dependencies": [
+          "@phosphor-icons/vue@^2.2.1",
+          "reka-ui"
+        ],
+        "files": 17
+      },
       "radio-group": {
         "dependencies": [
           "@phosphor-icons/vue@^2.2.1",
@@ -610,6 +754,14 @@
           "reka-ui"
         ],
         "files": 3
+      },
+      "range-calendar": {
+        "dependencies": [
+          "@phosphor-icons/vue@^2.2.1",
+          "@vueuse/core",
+          "reka-ui"
+        ],
+        "files": 13
       },
       "resizable": {
         "dependencies": [
@@ -682,6 +834,13 @@
         ],
         "files": 2
       },
+      "stepper": {
+        "dependencies": [
+          "@vueuse/core",
+          "reka-ui"
+        ],
+        "files": 8
+      },
       "switch": {
         "dependencies": [
           "@vueuse/core",
@@ -702,6 +861,14 @@
           "reka-ui"
         ],
         "files": 5
+      },
+      "tags-input": {
+        "dependencies": [
+          "@phosphor-icons/vue@^2.2.1",
+          "@vueuse/core",
+          "reka-ui"
+        ],
+        "files": 6
       },
       "textarea": {
         "dependencies": [
@@ -731,6 +898,35 @@
           "reka-ui"
         ],
         "files": 5
+      },
+      "trace": {
+        "dependencies": [
+          "@phosphor-icons/vue@^2.2.1",
+          "@vueuse/core",
+          "reka-ui"
+        ],
+        "files": 9
+      },
+      "data-table": {
+        "dependencies": [
+          "@phosphor-icons/vue@^2.2.1",
+          "@tanstack/vue-table"
+        ],
+        "files": 3
+      },
+      "direction": {
+        "dependencies": [
+          "reka-ui"
+        ],
+        "files": 2
+      },
+      "toast": {
+        "dependencies": [
+          "@phosphor-icons/vue@^2.2.1",
+          "@vueuse/core",
+          "reka-ui"
+        ],
+        "files": 4
       }
     },
     "svelte": {
@@ -759,6 +955,12 @@
         ],
         "files": 2
       },
+      "attachment": {
+        "dependencies": [
+          "tailwind-variants"
+        ],
+        "files": 10
+      },
       "avatar": {
         "dependencies": [
           "bits-ui"
@@ -776,6 +978,12 @@
           "phosphor-svelte@^3.0.1"
         ],
         "files": 8
+      },
+      "bubble": {
+        "dependencies": [
+          "tailwind-variants"
+        ],
+        "files": 5
       },
       "button-group": {
         "dependencies": [
@@ -825,9 +1033,10 @@
       "code-block": {
         "dependencies": [
           "phosphor-svelte@^3.0.1",
+          "shiki",
           "tailwind-variants"
         ],
-        "files": 9
+        "files": 11
       },
       "collapsible": {
         "dependencies": [
@@ -920,12 +1129,29 @@
         ],
         "files": 2
       },
+      "marker": {
+        "dependencies": [
+          "tailwind-variants"
+        ],
+        "files": 4
+      },
       "menubar": {
         "dependencies": [
           "bits-ui",
           "phosphor-svelte@^3.0.1"
         ],
         "files": 18
+      },
+      "message-scroller": {
+        "dependencies": [
+          "@shadcn-svelte/primitives",
+          "phosphor-svelte@^3.0.1"
+        ],
+        "files": 7
+      },
+      "message": {
+        "dependencies": [],
+        "files": 7
       },
       "native-select": {
         "dependencies": [
@@ -960,12 +1186,27 @@
         ],
         "files": 2
       },
+      "questionnaire": {
+        "dependencies": [
+          "@shadcn-svelte/primitives",
+          "phosphor-svelte@^3.0.1"
+        ],
+        "files": 16
+      },
       "radio-group": {
         "dependencies": [
           "bits-ui",
           "phosphor-svelte@^3.0.1"
         ],
         "files": 3
+      },
+      "range-calendar": {
+        "dependencies": [
+          "@internationalized/date",
+          "bits-ui",
+          "phosphor-svelte@^3.0.1"
+        ],
+        "files": 19
       },
       "resizable": {
         "dependencies": [
@@ -1071,6 +1312,40 @@
           "bits-ui"
         ],
         "files": 6
+      },
+      "trace": {
+        "dependencies": [
+          "bits-ui",
+          "phosphor-svelte@^3.0.1"
+        ],
+        "files": 9
+      },
+      "combobox": {
+        "dependencies": [
+          "bits-ui",
+          "phosphor-svelte@^3.0.1"
+        ],
+        "files": 16
+      },
+      "data-table": {
+        "dependencies": [
+          "@tanstack/svelte-table",
+          "phosphor-svelte@^3.0.1"
+        ],
+        "files": 3
+      },
+      "direction": {
+        "dependencies": [
+          "bits-ui"
+        ],
+        "files": 3
+      },
+      "toast": {
+        "dependencies": [
+          "bits-ui",
+          "phosphor-svelte@^3.0.1"
+        ],
+        "files": 5
       }
     }
   }

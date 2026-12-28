@@ -25,7 +25,7 @@ const delegatedProps = reactiveOmit(props, "class", "toastOptions")
     }"
     :toast-options="props.toastOptions ?? {
       classes: {
-        toast: 'rounded-xl! border-border! bg-popover! text-popover-foreground! shadow-lg!',
+        toast: 'rounded-xl! border-border! bg-popover! text-popover-foreground! shadow-lg! data-[type=error]:border-destructive/40! data-[type=error]:text-destructive-text! data-[type=info]:border-info/40! data-[type=info]:text-info-text! data-[type=success]:border-success/40! data-[type=success]:text-success-text! data-[type=warning]:border-warning/40! data-[type=warning]:text-warning-text! **:data-description:text-muted-foreground! **:data-[slot=toast-title]:font-semibold [&:is([data-type=success],[data-type=info],[data-type=warning],[data-type=error])_:is([data-description],[data-icon],[data-slot=toast-description],[data-slot=toast-icon]>svg)]:text-current!',
       },
     }"
     v-bind="delegatedProps"

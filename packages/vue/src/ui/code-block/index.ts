@@ -15,12 +15,12 @@ export type { HighlightedToken } from "./highlighter"
 export { useHighlightedCode } from "./useHighlightedCode"
 
 export const codeBlockVariants = cva(
-  "rounded-lg text-sm data-[size=sm]:text-xs has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/50 group/code-block relative flex w-full min-w-0 flex-col overflow-hidden",
+  "group/code-block relative flex w-full flex-col overflow-hidden bg-card min-w-0 rounded-lg text-sm has-[>[data-slot=code-block-content]:focus-visible]:ring-2 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring data-[size=sm]:text-xs",
   {
     variants: {
       variant: {
-        default: "border border-input text-foreground dark:bg-input/30 has-[>[data-slot=code-block-content]:focus-visible]:border-ring",
-        destructive: "border border-destructive/30 text-destructive dark:border-destructive/40",
+        default: "border-border text-foreground border",
+        destructive: "border-destructive/30 bg-destructive-tint text-destructive-text border",
       },
     },
     defaultVariants: {
@@ -36,9 +36,9 @@ export const codeBlockLineVariants = cva(
     variants: {
       variant: {
         default: "",
-        added: "bg-muted after:content-['+']",
-        removed: "bg-destructive/10 after:text-destructive after:content-['−']",
-        highlighted: "bg-muted",
+        added: "bg-success-tint after:text-success-text after:content-['+']",
+        removed: "bg-destructive-tint after:text-destructive-text after:content-['−']",
+        highlighted: "bg-recessed dark:bg-fill",
       },
     },
     defaultVariants: {

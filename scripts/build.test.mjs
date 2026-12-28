@@ -1,18 +1,26 @@
 import assert from 'node:assert/strict'
-import { access } from 'node:fs/promises'
+import { access, readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { test } from 'node:test'
 import { build } from './build.mjs'
 
 const root = path.resolve(import.meta.dirname, '..')
-const { output, index } = await build()
+const { output, index, frameworkOnly } = await build()
 const files = [...output]
 const items = files.filter(([file]) => file.startsWith('apps/docs/public/r/')).map(([file, text]) => ({ file, ...JSON.parse(text) }))
 
-test('all three frameworks ship the same components', () => {
-  const [react, vue, svelte] = ['react', 'vue', 'svelte'].map((name) => Object.keys(index[name]).sort())
-  assert.deepEqual(vue, react)
-  assert.deepEqual(svelte, react)
+test('all three frameworks ship the same components, except those listed in frameworkOnly', () => {
+  const shared = (name) => Object.keys(index[name]).filter((component) => !frameworkOnly[component]).sort()
+  assert.deepEqual(shared('vue'), shared('react'))
+  assert.deepEqual(shared('svelte'), shared('react'))
+})
+
+test('every shadcn component is in Ocean UI', async () => {
+  for (const framework of ['react', 'vue', 'svelte']) {
+    const upstream = (await readdir(path.join(root, `upstream/${framework}/ui`))).map((name) => name.replace(/\.tsx$/, ''))
+    assert.ok(upstream.length > 50, `${framework}: upstream looks empty`)
+    assert.deepEqual(upstream.filter((component) => !index[framework][component]), [], framework)
+  }
 })
 
 test('no shadcn placeholders are left in the output', () => {
@@ -34,7 +42,32 @@ test('icon packages carry a version, or shadcn-vue swaps them for another librar
   assert.deepEqual(bare, [])
 })
 
-test('every demo exists in all three frameworks', async () => {
-  const slugs = files.filter(([file]) => file.includes('/previews/')).map(([file]) => path.basename(file, '.astro'))
-  await Promise.all(slugs.flatMap((slug) => ['tsx', 'vue', 'svelte'].map((type) => access(path.join(root, `apps/docs/src/demos/${slug}.${type}`)))))
+test('every component has a page in the style guide', async () => {
+  const documented = await readFile(path.join(root, 'apps/docs/src/data/components.ts'), 'utf8')
+  const slugs = new Set([...documented.matchAll(/slug: "([\w-]+)"/g)].map((match) => match[1]))
+  const components = new Set(['react', 'vue', 'svelte'].flatMap((name) => Object.keys(index[name])))
+  assert.deepEqual([...components].filter((component) => !slugs.has(component)), [])
+})
+
+test('every demo exists in each framework that has the component', async () => {
+  const previews = files.filter(([file]) => file.includes('/previews/'))
+  const extensions = { react: 'tsx', vue: 'vue', svelte: 'svelte' }
+  await Promise.all(previews.flatMap(([file, text]) => {
+    const slug = path.basename(file, '.astro')
+    return Object.entries(extensions)
+      .filter(([name]) => frameworkOnly[slug]?.includes(name) ?? true)
+      .map(([, extension]) => {
+        assert.ok(text.includes(`${slug}.${extension}`), `${slug}: preview lacks ${extension}`)
+        return access(path.join(root, `apps/docs/src/demos/${slug}.${extension}`))
+      })
+  }))
+})
+
+test('the code block brings its syntax highlighter', () => {
+  const blocks = items.filter((item) => item.name === 'code-block')
+  assert.equal(blocks.length, 3)
+  for (const block of blocks) {
+    assert.ok(block.dependencies.some((name) => name.startsWith('shiki')), `${block.file} lacks shiki`)
+    assert.ok(block.files.some((file) => /highlight/i.test(file.target ?? file.path)), `${block.file} lacks the highlighter`)
+  }
 })

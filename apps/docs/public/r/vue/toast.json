@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "type": "registry:ui",
+  "title": "Toast",
+  "dependencies": [
+    "@phosphor-icons/vue@^2.2.1",
+    "@vueuse/core",
+    "reka-ui"
+  ],
+  "registryDependencies": [
+    "http://localhost:4321/r/vue/button.json"
+  ],
+  "files": [
+    {
+      "path": "ui/toast/index.ts",
+      "type": "registry:ui",
+      "content": "import { createToastManager } from \"reka-ui\"\n\n/** Shows toasts from anywhere: `toast.add({ title: \"Saved\" })`. Needs one `Toaster` in the app. */\nexport const toast = createToastManager()\n\nexport { default as Toaster } from \"./Toaster.vue\"\nexport { createToastManager, useToastManager } from \"reka-ui\"\n"
+    },
+    {
+      "path": "ui/toast/Toaster.vue",
+      "type": "registry:ui",
+      "content": "<script setup lang=\"ts\">\nimport type { ToastProviderProps } from \"reka-ui\"\nimport type { HTMLAttributes } from \"vue\"\nimport { reactiveOmit } from \"@vueuse/core\"\nimport { cn } from \"@/lib/utils\"\nimport { ToastPortal, ToastProvider, ToastViewport, useForwardProps } from \"reka-ui\"\nimport { toast } from \"./index\"\nimport ToastList from \"./ToastList.vue\"\n\nconst props = withDefaults(defineProps<ToastProviderProps & { class?: HTMLAttributes[\"class\"] }>(), {\n  limit: 3,\n})\n\nconst delegatedProps = reactiveOmit(props, \"class\", \"toastManager\")\nconst forwarded = useForwardProps(delegatedProps)\n</script>\n\n<template>\n  <ToastProvider v-bind=\"forwarded\" :toast-manager=\"toastManager ?? toast\">\n    <slot />\n    <ToastList />\n    <ToastPortal>\n      <ToastViewport\n        data-slot=\"toast-viewport\"\n        :class=\"cn('pointer-events-none fixed inset-x-4 bottom-4 z-50 mx-auto w-auto max-w-sm outline-none sm:right-4 sm:left-auto sm:mx-0 sm:w-full', props.class)\"\n      />\n    </ToastPortal>\n  </ToastProvider>\n</template>\n"
+    },
+    {
+      "path": "ui/toast/ToastIcon.vue",
+      "type": "registry:ui",
+      "content": "<script setup lang=\"ts\">\nimport { PhCheckCircle, PhInfo, PhSpinner, PhWarning, PhXCircle } from \"@phosphor-icons/vue\"\n\ndefineProps<{ type?: string }>()\n</script>\n\n<template>\n  <span\n    v-if=\"type && ['success', 'info', 'warning', 'error', 'loading'].includes(type)\"\n    data-slot=\"toast-icon\"\n    class=\"shrink-0 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4\"\n  >\n    <PhCheckCircle v-if=\"type === 'success'\" aria-hidden=\"true\" />\n    <PhInfo v-else-if=\"type === 'info'\" aria-hidden=\"true\" />\n    <PhWarning v-else-if=\"type === 'warning'\" aria-hidden=\"true\" />\n    <PhXCircle v-else-if=\"type === 'error'\" class=\"text-destructive\" aria-hidden=\"true\" />\n    <PhSpinner v-else class=\"animate-spin\" aria-hidden=\"true\" />\n  </span>\n</template>\n"
+    },
+    {
+      "path": "ui/toast/ToastList.vue",
+      "type": "registry:ui",
+      "content": "<script setup lang=\"ts\">\nimport type { ToastObject } from \"reka-ui\"\nimport { cn } from \"@/lib/utils\"\nimport { ToastAction, ToastClose, ToastDescription, ToastRoot, ToastTitle, useToastManager } from \"reka-ui\"\nimport { PhX } from \"@phosphor-icons/vue\"\nimport { buttonVariants } from \"@/registry/oceanui/ui/button\"\nimport ToastIcon from \"./ToastIcon.vue\"\n\nconst { toasts } = useToastManager()\n\nconst isBehind = (item: ToastObject) => toasts.value.find(toast => toast.open) !== item\n</script>\n\n<template>\n  <ToastRoot\n    v-for=\"item in toasts\"\n    :key=\"item.id\"\n    :toast=\"item\"\n    data-slot=\"toast\"\n    :data-type=\"item.status\"\n    :class=\"cn(\n      'group/toast pointer-events-auto absolute right-0 bottom-0 z-[calc(1000-var(--reka-toast-index))] w-full origin-bottom border bg-popover text-popover-foreground shadow-lg will-change-transform outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 rounded-xl! border-border! bg-popover! text-popover-foreground! shadow-lg! data-[type=error]:border-destructive/40! data-[type=error]:text-destructive-text! data-[type=info]:border-info/40! data-[type=info]:text-info-text! data-[type=success]:border-success/40! data-[type=success]:text-success-text! data-[type=warning]:border-warning/40! data-[type=warning]:text-warning-text! **:data-description:text-muted-foreground! **:data-[slot=toast-title]:font-semibold [&:is([data-type=success],[data-type=info],[data-type=warning],[data-type=error])_:is([data-description],[data-icon],[data-slot=toast-description],[data-slot=toast-icon]>svg)]:text-current!',\n      '[--gap:0.75rem] [--height:var(--reka-toast-frontmost-height,var(--reka-toast-height))] [--offset-y:calc(var(--reka-toast-offset-y)*-1+calc(var(--reka-toast-index)*var(--gap)*-1))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--reka-toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]',\n      'h-(--height) [transform:translateX(var(--reka-toast-swipe-move-x,0))_translateY(calc(0px-(var(--reka-toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] [transition:transform_500ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms,height_150ms] data-[swipe=move]:transition-none',\n      'after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-[\\'\\']',\n      'data-expanded:h-(--reka-toast-height) data-expanded:[transform:translateX(var(--reka-toast-swipe-move-x,0))_translateY(var(--offset-y))]',\n      'data-limited:opacity-0',\n      'data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom-[150%] data-[state=open]:duration-500 data-[state=open]:ease-[cubic-bezier(0.22,1,0.36,1)]',\n      'data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom-[150%] data-[state=closed]:duration-300 data-[swipe=end]:slide-out-to-bottom-0 data-[swipe=end]:slide-out-to-right-[150%]',\n    )\"\n  >\n    <div\n      data-slot=\"toast-content\"\n      :data-behind=\"isBehind(item) ? '' : undefined\"\n      class=\"flex h-full items-center gap-3 overflow-hidden p-4 transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] data-behind:opacity-0 group-data-expanded/toast:opacity-100\"\n    >\n      <ToastIcon :type=\"item.status\" />\n      <div class=\"flex min-w-0 flex-1 flex-col gap-1\">\n        <ToastTitle data-slot=\"toast-title\" class=\"text-sm font-medium\" />\n        <ToastDescription data-slot=\"toast-description\" class=\"text-sm text-muted-foreground\" />\n      </div>\n      <ToastAction\n        data-slot=\"toast-action\"\n        :class=\"cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'shrink-0')\"\n      />\n      <ToastClose\n        data-slot=\"toast-close\"\n        aria-label=\"Close toast\"\n        :class=\"cn(buttonVariants({ variant: 'ghost', size: 'icon-sm' }), 'relative shrink-0 text-muted-foreground after:absolute after:-inset-2 after:content-[\\'\\'] hover:text-foreground')\"\n      >\n        <PhX aria-hidden=\"true\" />\n      </ToastClose>\n    </div>\n  </ToastRoot>\n</template>\n"
+    }
+  ]
+}

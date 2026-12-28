@@ -1,4 +1,4 @@
-// Style guide with live reload: edits in packages/styles are compiled into all three frameworks.
+// Style guide with live reload: edits in packages/styles and components/ are compiled into all three frameworks.
 import { spawn } from 'node:child_process'
 import { watch } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -15,7 +15,8 @@ if ((await compile()) !== 0) process.exit(1)
 // Astro's API instead of its CLI, which moves itself to the background when an AI agent starts it.
 process.chdir(docs)
 const { dev } = await import(pathToFileURL(createRequire(path.join(docs, 'package.json')).resolve('astro')).href)
-await dev({ root: docs })
+// A cache of its own: a build empties the default one, and pages already served would stop working.
+await dev({ root: docs, vite: { cacheDir: 'node_modules/.vite-dev' } })
 
 let timer
 let running = false
@@ -31,8 +32,10 @@ async function rebuild() {
     rebuild()
   }
 }
-watch(path.join(root, 'packages/styles'), (_, file) => {
-  if (file === 'base.css') return // written by the build
-  clearTimeout(timer)
-  timer = setTimeout(rebuild, 80)
-})
+for (const folder of ['packages/styles', 'components']) {
+  watch(path.join(root, folder), { recursive: true }, (_, file) => {
+    if (file === 'base.css') return // written by the build
+    clearTimeout(timer)
+    timer = setTimeout(rebuild, 80)
+  })
+}

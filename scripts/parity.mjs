@@ -11,15 +11,36 @@ const root = path.resolve(import.meta.dirname, '..')
 const out = path.join(root, '.parity')
 const TOLERANCE = 40 // pixels: text antialiasing only
 
-// What to do before the second screenshot, for demos with something to open.
+// What to do before the second screenshot. `on` is what to act on and `shows` is what should appear.
+const TRIGGER = '[data-slot$="trigger"]'
+const CONTENT = '[data-slot$="content"]'
 const triggers = {
-  'alert-dialog': 'click',
-  dialog: 'click',
-  'dropdown-menu': 'click',
-  popover: 'click',
-  select: 'click',
-  sheet: 'click',
-  tooltip: 'hover',
+  'alert-dialog': { action: 'click' },
+  combobox: { action: 'type', on: 'input', text: 'a' },
+  'context-menu': { action: 'rightClick' },
+  'data-table': { action: 'click' },
+  'date-picker': { action: 'click' },
+  dialog: { action: 'click' },
+  drawer: { action: 'click' },
+  'dropdown-menu': { action: 'click' },
+  'hover-card': { action: 'hover' },
+  'input-otp': { action: 'type', on: 'input', text: '1234', shows: '[data-slot="input-otp-slot"]' },
+  menubar: { action: 'click' },
+  'navigation-menu': { action: 'click' },
+  popover: { action: 'click' },
+  select: { action: 'click' },
+  sheet: { action: 'click' },
+  sidebar: { action: 'click', on: '[data-slot="sidebar-trigger"]', shows: '[data-slot="sidebar"][data-state="collapsed"]' },
+  sonner: { action: 'click', on: 'button', shows: '[data-sonner-toast]' },
+  toast: { action: 'click', on: 'button', shows: '[data-slot="toast"]' },
+  tooltip: { action: 'hover' },
+}
+
+// Demos that cannot match to the pixel. They still have to load and open without errors.
+const different = {
+  calendar: 'every framework has its own calendar, with its own month menus and weekday names',
+  chart: 'Recharts, Unovis and LayerChart each lay out their own axes',
+  'date-picker': 'see calendar',
 }
 
 const properties = [
@@ -30,6 +51,8 @@ const properties = [
 const freeze = `
   *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; caret-color: transparent !important; }
   [data-segmented], [data-for]:not([data-preview]) { visibility: hidden !important; }
+  /* Popups are placed on whole pixels, so their triggers have to start on one too. */
+  [data-preview] > div { justify-content: flex-start !important; }
 `
 
 const readSlots = (page, properties) =>
@@ -61,12 +84,15 @@ async function capture(browser, base, slug, fw) {
   }
   await shoot('closed')
   if (triggers[slug]) {
-    const trigger = await page.$(`[data-for="${fw}"][data-preview] [data-slot$="trigger"]`)
+    const { action, on = TRIGGER, shows = CONTENT, text } = triggers[slug]
+    const trigger = await page.$(`[data-for~="${fw}"][data-preview] :is(${on})`)
     if (!trigger) errors.push('no trigger found')
     else {
-      await trigger[triggers[slug]]()
+      if (action === 'rightClick') await trigger.click({ button: 'right' })
+      else if (action === 'type') await trigger.type(text)
+      else await trigger[action]()
       const opened = await page
-        .waitForFunction(() => [...document.querySelectorAll('[data-slot$="content"]')].some((e) => e.getClientRects().length), { timeout: 3000 })
+        .waitForFunction((shows) => [...document.querySelectorAll(shows)].some((e) => e.getClientRects().length), { timeout: 3000 }, shows)
         .catch(() => null)
       if (!opened) errors.push('did not open')
       await new Promise((resolve) => setTimeout(resolve, 250))
@@ -115,7 +141,7 @@ async function run(slug) {
   for (const [index, fw] of [[1, 'vue'], [2, 'svelte']]) {
     for (const [state, { png, slots }] of Object.entries(results[0].shots)) {
       const other = results[index].shots[state]
-      if (!other) continue
+      if (!other || different[slug]) continue
       comparisons++
       const diff = new PNG({ width: png.width, height: png.height })
       const changed = pixelmatch(png.data, other.png.data, diff.data, png.width, png.height, { threshold: 0.1 })
@@ -135,7 +161,7 @@ async function run(slug) {
   }
 }
 
-const workers = Math.max(1, Math.min(4, Math.floor(os.availableParallelism() / 3)))
+const workers = Math.max(1, Math.min(4, Math.floor(os.availableParallelism() / 2)))
 await Promise.all(Array.from({ length: workers }, async () => {
   for (let job = jobs.shift(); job; job = jobs.shift()) await run(job)
 }))
@@ -145,6 +171,6 @@ site.close()
 console.log(
   failures
     ? `\n${failures} of ${slugs.length} demos differ. Screenshots are in .parity/`
-    : `✓ ${slugs.length} demos, ${comparisons} comparisons: Vue and Svelte match React in light and dark`,
+    : `✓ ${slugs.length} demos, ${comparisons} comparisons: Vue and Svelte match React in light and dark (not compared: ${Object.keys(different).join(', ')})`,
 )
 process.exitCode = failures ? 1 : 0

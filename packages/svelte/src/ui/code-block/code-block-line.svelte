@@ -6,9 +6,9 @@
 		variants: {
 			variant: {
 				default: "",
-				added: "bg-muted after:content-['+']",
-				removed: "bg-destructive/10 after:text-destructive after:content-['−']",
-				highlighted: "bg-muted",
+				added: "bg-success-tint after:text-success-text after:content-['+']",
+				removed: "bg-destructive-tint after:text-destructive-text after:content-['−']",
+				highlighted: "bg-recessed dark:bg-fill",
 			},
 		},
 		defaultVariants: {

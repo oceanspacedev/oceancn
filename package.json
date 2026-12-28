@@ -14,6 +14,7 @@
     "typecheck": "pnpm -r --parallel typecheck",
     "test": "node --test scripts/*.test.mjs",
     "test:parity": "node scripts/parity.mjs",
+    "test:behavior": "node scripts/behavior.mjs",
     "check": "node scripts/build.mjs --check && pnpm test && pnpm typecheck"
   },
   "devDependencies": {

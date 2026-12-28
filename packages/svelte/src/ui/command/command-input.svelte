@@ -18,7 +18,7 @@
 			{value}
 			data-slot="command-input"
 			class={cn(
-				"w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
+				"outline-hidden disabled:cursor-not-allowed disabled:opacity-50 placeholder:text-placeholder h-5 w-full bg-transparent py-0 text-sm",
 				className
 			)}
 			{...restProps}

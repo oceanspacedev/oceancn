@@ -33,8 +33,7 @@ const { filterState } = useCommand()
         v-bind="{ ...forwardedProps, ...$attrs }"
         v-model="filterState.search"
         data-slot="command-input"
-        auto-focus
-        :class="cn('w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50', props.class)"
+        :class="cn('outline-hidden disabled:cursor-not-allowed disabled:opacity-50 placeholder:text-placeholder h-5 w-full bg-transparent py-0 text-sm', props.class)"
       />
       <InputGroupAddon>
         <PhMagnifyingGlass class="text-muted-foreground size-4 shrink-0" />
