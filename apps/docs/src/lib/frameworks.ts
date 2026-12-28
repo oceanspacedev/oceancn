@@ -13,7 +13,7 @@ export const repository = "https://github.com/oceanspacedev/oceanui"
 /** A path on this site, also when it is served from a folder. */
 export const link = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}${path}`
 
-/** What runs the `oceanui` package from npm. The rest of the command is the same everywhere: it finds out which framework the project uses. */
+/** What runs the `@oceanspace/ui` package from npm. The rest of the command is the same everywhere: it finds out which framework the project uses. */
 export const managers = [
   { id: "npm", run: "npx" },
   { id: "pnpm", run: "pnpm dlx" },

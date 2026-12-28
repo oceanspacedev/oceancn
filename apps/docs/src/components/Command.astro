@@ -5,4 +5,4 @@ type Props = { add: string[] }
 const { add } = Astro.props
 ---
 
-<CommandCode commands={managers.map(({ id, run }) => ({ id, label: id, code: `${run} oceanui@latest add ${add.join(" ")}` }))} />
+<CommandCode commands={managers.map(({ id, run }) => ({ id, label: id, code: `${run} @oceanspace/ui@latest add ${add.join(" ")}` }))} />

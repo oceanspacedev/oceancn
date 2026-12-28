@@ -14,14 +14,14 @@
 1. Jalankan di folder proyek React, Vue atau Svelte Anda:
 
    ```bash
-   npx oceanui@latest add button
+   npx @oceanspace/ui@latest add button
    ```
 
    | Selain npm | Perintah |
    | --- | --- |
-   | pnpm | `pnpm dlx oceanui@latest add button` |
-   | Yarn | `yarn dlx oceanui@latest add button` (Yarn 1: pakai `npx`) |
-   | Bun | `bunx oceanui@latest add button` |
+   | pnpm | `pnpm dlx @oceanspace/ui@latest add button` |
+   | Yarn | `yarn dlx @oceanspace/ui@latest add button` (Yarn 1: pakai `npx`) |
+   | Bun | `bunx @oceanspace/ui@latest add button` |
 
 2. Pakai. Impornya sama di ketiga framework:
 
@@ -33,7 +33,7 @@
 
 Itu saja. Perintahnya mengenali framework Anda dan menyiapkan yang belum ada: Tailwind CSS, alias `@/`, shadcn dan tema Ocean UI. Tema mengganti warna, radius dan font proyek, dan hanya dipasang sekali. Di proyek Vite baru, CSS contoh bawaannya dipindahkan ke file `.contoh.css` karena menimpa tema.
 
-| Setelah `oceanui@latest` | Fungsi |
+| Setelah `@oceanspace/ui@latest` | Fungsi |
 | --- | --- |
 | `add button card dialog` | Memasang beberapa komponen sekaligus |
 | `add --all` | Memasang semua komponen |
@@ -223,7 +223,7 @@ Build berhenti dan menyebut penyebabnya kalau ada patch yang tidak cocok lagi de
 
 Komponen diambil langsung dari cabang `main` di GitHub, jadi perubahan terbit begitu masuk ke `main`. Jalankan `pnpm build:style` dan ikutkan hasilnya di commit. Situsnya ikut diterbitkan ke GitHub Pages.
 
-Perintah `oceanui` ada di [`cli/`](cli) dan terbit sebagai paket npm. Paket itu hanya mengambil komponen dari `main`, jadi cukup diterbitkan ulang kalau isi `cli/` berubah: naikkan `version` di [`cli/package.json`](cli/package.json), lalu
+Perintah pemasangnya ada di [`cli/`](cli) dan terbit di npm sebagai `@oceanspace/ui`. Paket itu hanya mengambil komponen dari `main`, jadi cukup diterbitkan ulang kalau isi `cli/` berubah: naikkan `version` di [`cli/package.json`](cli/package.json), lalu
 
 ```bash
 cd cli && npm publish

@@ -5,19 +5,19 @@
 Jalankan di folder proyek Anda:
 
 ```bash
-npx oceanui@latest add button
+npx @oceanspace/ui@latest add button
 ```
 
 ```bash
-pnpm dlx oceanui@latest add button
+pnpm dlx @oceanspace/ui@latest add button
 ```
 
 ```bash
-yarn dlx oceanui@latest add button   # Yarn 1: pakai npx
+yarn dlx @oceanspace/ui@latest add button   # Yarn 1: pakai npx
 ```
 
 ```bash
-bunx oceanui@latest add button
+bunx @oceanspace/ui@latest add button
 ```
 
 | Perintah | Fungsi |

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Adds Ocean UI components to a React, Vue or Svelte project, and sets the project up first when needed.
-//   npx oceanui@latest add button
-// Published on npm as "oceanui". It has no dependencies: shadcn's own CLIs do the installing.
+//   npx @oceanspace/ui@latest add button
+// Published on npm as "@oceanspace/ui". It has no dependencies: shadcn's own CLIs do the installing.
 import { spawn } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -14,12 +14,12 @@ const frameworks = {
 }
 const help = `Ocean UI
 
-  npx oceanui add button        Memasang komponen. Proyek yang belum siap disiapkan dulu.
-  npx oceanui list              Menampilkan semua komponen
+  npx @oceanspace/ui add button   Memasang komponen. Proyek yang belum siap disiapkan dulu.
+  npx @oceanspace/ui list         Menampilkan semua komponen
 
-  --all                         Memasang semua komponen
-  --overwrite                   Mengganti komponen yang sudah ada dengan versi terbaru
-  --react, --vue, --svelte      Memilih framework, kalau proyek memakai lebih dari satu`
+  --all                           Memasang semua komponen
+  --overwrite                     Mengganti komponen yang sudah ada dengan versi terbaru
+  --react, --vue, --svelte        Memilih framework, kalau proyek memakai lebih dari satu`
 
 /** An error the person can act on. It is shown without a stack trace. */
 class Problem extends Error {}
