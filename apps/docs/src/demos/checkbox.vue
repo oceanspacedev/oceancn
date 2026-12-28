@@ -10,6 +10,10 @@ import { Label } from "@oceanui/vue/label"
       Kirim ringkasan mingguan
     </Label>
     <Label>
+      <Checkbox default-value="indeterminate" />
+      Kirim ke sebagian anggota
+    </Label>
+    <Label>
       <Checkbox />
       Kirim pemberitahuan masuk
     </Label>

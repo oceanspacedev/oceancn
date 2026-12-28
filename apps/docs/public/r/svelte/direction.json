@@ -1,0 +1,27 @@
+{
+  "$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+  "name": "direction",
+  "type": "registry:ui",
+  "title": "Direction",
+  "dependencies": [
+    "bits-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "target": "direction/direction-provider.svelte",
+      "type": "registry:ui",
+      "content": "<script lang=\"ts\">\n\timport { BitsConfig } from \"bits-ui\";\n\timport type { Snippet } from \"svelte\";\n\timport type { Direction } from \"./direction.js\";\n\n\tlet { direction = \"ltr\", children }: { direction?: Direction; children?: Snippet } = $props();\n</script>\n\n<BitsConfig dir={direction}>\n\t{@render children?.()}\n</BitsConfig>\n"
+    },
+    {
+      "target": "direction/direction.ts",
+      "type": "registry:ui",
+      "content": "import { getBitsConfig } from \"bits-ui\";\n\nexport type Direction = \"ltr\" | \"rtl\";\n\n/** The reading direction set by the nearest `DirectionProvider`. Read it from `.current`. */\nexport function useDirection(): { readonly current: Direction } {\n\tconst { dir } = getBitsConfig();\n\treturn {\n\t\tget current() {\n\t\t\treturn dir.current ?? \"ltr\";\n\t\t},\n\t};\n}\n"
+    },
+    {
+      "target": "direction/index.ts",
+      "type": "registry:ui",
+      "content": "import Provider from \"./direction-provider.svelte\";\n\nexport { useDirection, type Direction } from \"./direction.js\";\nexport {\n\tProvider,\n\t//\n\tProvider as DirectionProvider,\n};\n"
+    }
+  ]
+}

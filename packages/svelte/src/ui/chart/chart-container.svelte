@@ -50,6 +50,7 @@
 		// the stroke. The alternative is to manually disable `tickMarks` on the x/y axis of every
 		// chart.
 		"[&_.lc-axis-tick]:stroke-0",
+		"[&_.lc-bars_[stroke='black']]:stroke-none",
 
 		// We don't want to display the rule on the x/y axis, as there is already going to be
 		// a grid line there and rule ends up overlapping the marks because it is rendered after

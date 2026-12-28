@@ -56,7 +56,7 @@ export async function open(browser, url, { theme = 'light', fw = 'all', width = 
   await page.goto(url, { waitUntil: 'load' })
   // Demos hydrate when they scroll into view.
   await page.evaluate(async (fw) => {
-    const pending = () => [...document.querySelectorAll('astro-island[ssr]')].filter((island) => fw === 'all' || island.closest(`[data-for="${fw}"]`))
+    const pending = () => [...document.querySelectorAll('astro-island[ssr]')].filter((island) => fw === 'all' || island.closest(`[data-for~="${fw}"]`))
     for (let i = 0; i < 50 && pending().length; i++) {
       for (const island of pending()) (island.firstElementChild ?? island).scrollIntoView({ block: 'center' })
       await new Promise((resolve) => setTimeout(resolve, 60))

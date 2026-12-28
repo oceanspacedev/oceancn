@@ -18,8 +18,8 @@
 		bind:ref
 		data-slot="navigation-menu-viewport"
 		class={cn(
-			"bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:zoom-out-90 data-open:zoom-in-90 ring-foreground/10 rounded-lg shadow ring-1 duration-100 origin-top-center relative mt-1.5 w-full overflow-hidden",
-			"h-[calc(var(--bits-navigation-menu-viewport-height)+1rem)] md:w-[calc(var(--bits-navigation-menu-viewport-width)+1rem)]",
+			"origin-top-center relative w-full overflow-hidden mt-2 bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:zoom-out-90 data-open:zoom-in-90 ring-border rounded-lg shadow-lg ring-1 duration-150",
+			"h-[calc(var(--bits-navigation-menu-viewport-height)+0.5rem)] md:w-[calc(var(--bits-navigation-menu-viewport-width)+0.5rem)]",
 			className
 		)}
 		{...restProps}

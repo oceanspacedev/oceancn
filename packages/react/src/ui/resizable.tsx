@@ -40,7 +40,7 @@ function ResizableHandle({
       {...props}
     >
       {withHandle && (
-        <div className="bg-border h-6 w-1 rounded-lg z-10 flex shrink-0" />
+        <div className="z-10 flex shrink-0 bg-card border-border h-6 w-2 rounded-sm border shadow-xs" />
       )}
     </ResizablePrimitive.Separator>
   )

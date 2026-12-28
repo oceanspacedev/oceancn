@@ -5,6 +5,7 @@
 //   pnpm check:style    fail if the generated files are out of date (for CI)
 //
 // Input:   upstream/                    shadcn sources, from `pnpm sync`
+//          components/                  components shadcn lacks in a framework, by hand
 //          packages/styles/*.css        tokens and component styles, by hand
 // Output:  packages/{react,vue,svelte}/src/{ui,hooks,lib}
 //          packages/styles/base.css
@@ -18,12 +19,17 @@ import { applyStyle, parseStyle } from './lib/style.mjs'
 const root = path.resolve(import.meta.dirname, '..')
 const MANIFEST = 'oceanui.generated.json'
 const PROVIDED = new Set(['react', 'react-dom', 'vue', 'svelte'])
+/** Hooks people use together with a component, although the component itself does not import them. */
+const COMPANIONS = { 'code-block': ['use-highlighted-code'] }
 
 const read = (file) => readFile(path.join(root, file), 'utf8')
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`
 
 async function readTree(directory) {
-  const entries = await readdir(path.join(root, directory), { recursive: true, withFileTypes: true })
+  const entries = await readdir(path.join(root, directory), { recursive: true, withFileTypes: true }).catch((error) => {
+    if (error.code === 'ENOENT') return []
+    throw error
+  })
   const files = entries.filter((entry) => entry.isFile() && /\.(tsx?|vue|svelte)$/.test(entry.name))
   const base = path.join(root, directory)
   const pairs = await Promise.all(
@@ -41,15 +47,27 @@ const packageName = (specifier) =>
     .slice(0, specifier.startsWith('@') ? 2 : 1)
     .join('/')
 
+/** shadcn's sources plus our own. A component comes from one of the two, never a mix. */
+async function readSources(framework) {
+  const [upstream, ours] = await Promise.all([readTree(`upstream/${framework}`), readTree(`components/${framework}`)])
+  const { componentOf } = frameworks[framework]
+  const uiOf = (tree) => new Set([...tree.keys()].filter((file) => file.startsWith('ui/')).map(componentOf))
+  const theirs = uiOf(upstream)
+  for (const name of uiOf(ours)) {
+    if (theirs.has(name)) throw new Error(`${framework}: "${name}" is now in upstream/ too. Remove one of the two.`)
+  }
+  return new Map([...upstream, ...ours])
+}
+
 /** Finds the source file behind a local import, whatever extension it omits. */
 function findFile(sources, { kind, name }) {
   const wanted = `${kind}/${name.replace(/\.js$/, '')}`
-  const candidates = [name && `${kind}/${name}`, wanted, `${wanted}.ts`, `${wanted}.tsx`, `${wanted}/index.ts`]
+  const candidates = [name && `${kind}/${name}`, wanted, `${wanted}.ts`, `${wanted}.tsx`, `${wanted}.svelte.ts`, `${wanted}/index.ts`]
   return candidates.find((file) => sources.has(file))
 }
 
 /** Compiles one framework into { file: source } maps plus registry metadata. */
-export function compile(framework, sources, { styles, patches, exclude }) {
+export function compile(framework, sources, { styles, patches }) {
   const adapter = frameworks[framework]
   const applicable = patches.filter((patch) => !patch.frameworks || patch.frameworks.includes(framework))
   const patched = new Set()
@@ -59,7 +77,6 @@ export function compile(framework, sources, { styles, patches, exclude }) {
     let source = original
     if (file.startsWith('ui/')) {
       const component = adapter.componentOf(file)
-      if (exclude.includes(component)) continue
       for (const patch of applicable.filter((patch) => patch.component === component)) {
         if (!source.includes(patch.find)) continue
         source = source.replaceAll(patch.find, patch.replace)
@@ -87,7 +104,9 @@ export function compile(framework, sources, { styles, patches, exclude }) {
     const name = adapter.componentOf(file)
     if (!components.has(name)) components.set(name, { files: [], packages: new Set(), components: new Set() })
     const component = components.get(name)
-    const queue = [file]
+    const companions = (COMPANIONS[name] ?? []).map((hook) => findFile(sources, { kind: 'hooks', name: hook })).filter(Boolean)
+    companions.forEach((companion) => shared.add(companion))
+    const queue = [file, ...companions]
     while (queue.length) {
       const current = queue.pop()
       if (component.files.includes(current)) continue
@@ -147,25 +166,32 @@ function baseCss(upstream) {
     'var(--accordion-panel-height, var(--reka-accordion-content-height, var(--bits-accordion-content-height, auto)))'
   const pattern = /var\(\s*--radix-accordion-content-height,\s*var\(--accordion-panel-height, auto\)\s*\)/g
   if (!pattern.test(upstream)) throw new Error('upstream/react/tailwind.css changed: accordion keyframes not found')
-  return `/* Generated from upstream/react/tailwind.css. Do not edit. */\n${upstream.replace(pattern, height)}`
+  // cmdk writes data-selected="true" and Bits UI writes it without a value. shadcn matches only the first.
+  const selected = '&:where([data-selected="true"])'
+  if (!upstream.includes(selected)) throw new Error('upstream/react/tailwind.css changed: data-selected variant not found')
+  const css = upstream.replace(pattern, height).replace(selected, '&:where([data-selected]:not([data-selected="false"]))')
+  return `/* Generated from upstream/react/tailwind.css. Do not edit. */\n${css}`
 }
 
-function preview(slug) {
-  const pane = (id, label, tag) => `  <div data-for="${id}" data-preview class="grid min-w-0 content-start gap-4 p-6">
+/** One pane per framework. The first one also stands in for frameworks that lack the component. */
+function preview(slug, shown) {
+  const missing = Object.keys(frameworks).filter((id) => !shown.includes(id))
+  const pane = (id, label, tag) => `  <div data-for="${[id, ...(id === shown[0] ? missing : [])].join(' ')}" data-preview class="grid min-w-0 grid-cols-1 content-start gap-4 p-6">
     <p data-for-label class="text-muted-foreground text-[13px] font-medium">${label}</p>
     <div class="flex min-h-32 items-center justify-center"><${tag} client:visible /></div>
   </div>`
+  const demos = [
+    { id: 'react', label: 'React', tag: 'ReactDemo', extension: 'tsx' },
+    { id: 'vue', label: 'Vue', tag: 'VueDemo', extension: 'vue' },
+    { id: 'svelte', label: 'Svelte', tag: 'SvelteDemo', extension: 'svelte' },
+  ].filter(({ id }) => shown.includes(id))
   return `---
 // Generated by scripts/build.mjs. Do not edit.
-import ReactDemo from "../../demos/${slug}.tsx"
-import SvelteDemo from "../../demos/${slug}.svelte"
-import VueDemo from "../../demos/${slug}.vue"
+${demos.map(({ tag, extension }) => `import ${tag} from "../../demos/${slug}.${extension}"`).join('\n')}
 ---
 
 <div>
-${pane('react', 'React', 'ReactDemo')}
-${pane('vue', 'Vue', 'VueDemo')}
-${pane('svelte', 'Svelte', 'SvelteDemo')}
+${demos.map(({ id, label, tag }) => pane(id, label, tag)).join('\n')}
 </div>
 `
 }
@@ -181,6 +207,27 @@ function installSpec(name, versions) {
   return /^\d/.test(version) || name.includes('phosphor') ? `${name}@${version}` : name
 }
 
+/**
+ * Every component ships in all three frameworks, unless oceanui.config.json says where it exists. That way a
+ * component that shadcn adds or drops in one framework stops the build instead of going unnoticed.
+ */
+export function checkParity(index, frameworkOnly) {
+  const names = Object.keys(index)
+  const found = {}
+  for (const component of new Set(names.flatMap((name) => Object.keys(index[name])))) {
+    const present = names.filter((name) => index[name][component])
+    if (present.length < names.length) found[component] = present
+  }
+  for (const component of new Set([...Object.keys(found), ...Object.keys(frameworkOnly)])) {
+    const present = found[component]?.join(', ') ?? 'all three frameworks'
+    const listed = frameworkOnly[component]?.join(', ') ?? 'nothing'
+    if (present !== listed) {
+      throw new Error(`"${component}" exists in ${present}, but frameworkOnly in oceanui.config.json lists ${listed}`)
+    }
+  }
+  return found
+}
+
 export async function build() {
   const config = JSON.parse(await read('oceanui.config.json'))
   const registryUrl = (process.env.OCEANUI_REGISTRY_URL ?? config.registryUrl).replace(/\/$/, '')
@@ -194,22 +241,13 @@ export async function build() {
   const styles = { ours, fallback }
   const names = Object.keys(frameworks)
   const versions = await Promise.all(names.map((name) => read(`packages/${name}/package.json`).then((text) => JSON.parse(text).dependencies)))
-  const trees = await Promise.all(names.map((framework) => readTree(`upstream/${framework}`)))
-
-  // Only ship components that exist in all three frameworks.
-  const available = names.map(
-    (framework, i) =>
-      new Set([...trees[i].keys()].filter((f) => f.startsWith('ui/')).map(frameworks[framework].componentOf)),
-  )
-  const everywhere = [...available[0]].filter((name) => available.every((set) => set.has(name)))
-  const skipped = [...new Set(available.flatMap((set) => [...set]))].filter((name) => !everywhere.includes(name))
-  const exclude = [...config.exclude, ...skipped]
+  const trees = await Promise.all(names.map(readSources))
 
   const output = new Map([['packages/styles/base.css', baseCss(tailwind)]])
   const index = {}
   names.forEach((framework, i) => {
     const adapter = frameworks[framework]
-    const result = compile(framework, trees[i], { styles, patches, exclude })
+    const result = compile(framework, trees[i], { styles, patches })
     for (const file of result.packageFiles) output.set(`packages/${framework}/src/${file}`, result.packageFile(file))
 
     const registry = `apps/docs/public/r/${framework}`
@@ -241,21 +279,28 @@ export async function build() {
       items.map((item) => [item.name, { dependencies: item.dependencies, files: item.files.length }]),
     )
   })
+  const partialComponents = checkParity(index, config.frameworkOnly)
+
   // Astro only hydrates components it can see in a static import, so write one per demo.
-  const demos = (await readdir(path.join(root, 'apps/docs/src/demos'))).filter((file) => file.endsWith('.tsx'))
-  for (const slug of demos.map((file) => file.replace('.tsx', ''))) output.set(`apps/docs/src/generated/previews/${slug}.astro`, preview(slug))
+  const demos = new Set((await readdir(path.join(root, 'apps/docs/src/demos'))).map((file) => file.replace(/\.\w+$/, '')))
+  for (const slug of demos) {
+    output.set(`apps/docs/src/generated/previews/${slug}.astro`, preview(slug, partialComponents[slug] ?? names))
+  }
   output.set('apps/docs/src/generated/registry.json', json({ registryUrl, frameworks: index }))
 
-  const usage = names.map((_, i) => [...trees[i].values()].join('\n'))
+  const usage = names.map((name, i) => {
+    const patched = patches.filter((patch) => !patch.frameworks || patch.frameworks.includes(name))
+    return [...trees[i].values(), ...patched.map((patch) => patch.replace)].join('\n')
+  })
   const uses = (source, hook) => new RegExp(`(?<![\\w-])${hook}(?![\\w-])`).test(source)
   const partial = Object.keys(ours)
     .map((hook) => ({ hook, missing: names.filter((_, i) => !uses(usage[i], hook)) }))
     .filter(({ missing }) => missing.length)
-  return { output, index, skipped, partial }
+  return { output, index, frameworkOnly: partialComponents, partial }
 }
 
 async function main() {
-  const { output, index, skipped, partial } = await build()
+  const { output, index, frameworkOnly, partial } = await build()
   const dead = partial.filter(({ missing }) => missing.length === 3)
   if (dead.length) throw new Error(`components.css styles unknown hooks: ${dead.map((d) => d.hook).join(', ')}`)
 
@@ -285,7 +330,7 @@ async function main() {
   for (const [framework, components] of Object.entries(index)) {
     console.log(`${framework.padEnd(7)} ${Object.keys(components).length} components`)
   }
-  if (skipped.length) console.log(`Not in all three frameworks, skipped: ${skipped.join(', ')}`)
+  for (const [name, only] of Object.entries(frameworkOnly)) console.log(`${name}: only in ${only.join(', ')}`)
   if (partial.length) {
     console.log('Hooks that some frameworks do not use:')
     for (const { hook, missing } of partial) console.log(`  ${hook.padEnd(38)} not in ${missing.join(', ')}`)

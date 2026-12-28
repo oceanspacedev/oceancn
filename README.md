@@ -1,6 +1,6 @@
 # Ocean UI
 
-**Satu style guide untuk React, Vue dan Svelte.** 54 komponen [shadcn](https://ui.shadcn.com) dengan gaya [Kumo](https://github.com/cloudflare/kumo), diatur dari satu tempat.
+**Satu style guide untuk React, Vue dan Svelte.** Semua komponen [shadcn](https://ui.shadcn.com) dengan gaya [Kumo](https://github.com/cloudflare/kumo), diatur dari satu tempat.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/bandingkan-dark.png">
@@ -9,6 +9,7 @@
 
 Tim yang memakai lebih dari satu framework biasanya merawat gaya yang sama berkali-kali. Di sini gaya ditulis sekali, lalu dikompilasi ke komponen shadcn milik tiap framework.
 
+- **Lengkap.** 65 komponen di ketiga framework, termasuk [DataTable](#datatable), ditambah 6 komponen khusus Vue atau Svelte.
 - **Tampilan sama.** Vue dan Svelte dibandingkan dengan React lewat tangkapan layar, di tema terang dan gelap.
 - **Komponen asli tiap framework.** Bukan web component atau pembungkus, jadi cara pakainya sama seperti shadcn biasa.
 - **Kode jadi milik Anda.** Komponen dipasang lewat CLI shadcn dan masuk ke proyek Anda.
@@ -105,17 +106,58 @@ Untuk komponen lain, ganti `button` dengan nama dari daftar di bawah.
 
 | Kelompok | Komponen |
 | --- | --- |
-| Tindakan | `button` `button-group` `dropdown-menu` `toggle-group` `toggle`\* `context-menu`\* `command`\* |
-| Formulir | `field` `input` `input-group` `textarea` `select` `checkbox` `radio-group` `switch` `slider` `label`\* `native-select`\* `input-otp`\* `calendar`\* |
-| Tampilan data | `card` `table` `badge` `avatar` `accordion` `empty` `item`\* `chart`\* `carousel`\* `code-block`\* `collapsible`\* `kbd`\* |
-| Umpan balik | `alert` `progress` `skeleton` `tooltip` `sonner`\* `spinner`\* |
-| Lapisan | `dialog` `alert-dialog` `sheet` `popover` `drawer`\* `hover-card`\* |
-| Navigasi | `tabs` `breadcrumb` `pagination` `sidebar`\* `navigation-menu`\* `menubar`\* |
-| Tata letak | `separator`\* `scroll-area`\* `resizable`\* `aspect-ratio`\* |
+| Tindakan | `button` `button-group` `toggle` `toggle-group` `dropdown-menu` `context-menu` `command` |
+| Formulir | `field` `form` (Vue) `label` `input` `input-group` `input-otp` `pin-input` (Vue) `number-field` (Vue) `textarea` `select` `native-select` `combobox` `tags-input` (Vue) `checkbox` `radio-group` `switch` `slider` `calendar` `range-calendar` (Vue, Svelte) |
+| Tampilan data | `card` `table` `data-table` `chart` `item` `badge` `avatar` `carousel` `code-block` `kbd` `empty` |
+| Umpan balik | `alert` `toast` `sonner` `progress` `spinner` `skeleton` `tooltip` |
+| Lapisan | `dialog` `alert-dialog` `sheet` `drawer` `popover` `hover-card` |
+| Navigasi | `sidebar` `navigation-menu` `menubar` `tabs` `breadcrumb` `pagination` `stepper` (Vue) |
+| Tata letak | `accordion` `collapsible` `separator` `scroll-area` `resizable` `aspect-ratio` `direction` |
+| Percakapan | `message` `bubble` `message-scroller` `attachment` `marker` `trace` `questionnaire` |
 
-\* Bisa dipasang, tetapi belum punya halaman contoh dan belum masuk uji kesamaan tampilan.
+Nama framework dalam kurung berarti komponen itu hanya ada di sana, karena shadcn versi lain tidak punya padanannya. Halaman contohnya menyebutkan penggantinya.
 
-Komponen yang tidak tersedia di ketiga framework, seperti `combobox` dan `stepper`, tidak disertakan.
+Style guide juga memuat dua resep yang disusun dari komponen lain: Date Picker dan Typography.
+
+Beberapa komponen tidak disediakan shadcn di semua framework, jadi ditulis di sini: `data-table` di ketiganya, `toast` dan `direction` di Vue dan Svelte, serta `combobox` di Svelte.
+
+### DataTable
+
+Tabel dengan urutan, pencarian, pilihan baris, halaman dan pengaturan kolom. Semua data dimuat sekaligus di browser. Dibangun di atas [TanStack Table](https://tanstack.com/table).
+
+```tsx
+import { DataTable, createDataTableColumnHelper } from "@/components/ui/data-table"
+
+type Faktur = { id: string; pelanggan: string; total: number }
+
+const kolom = createDataTableColumnHelper<Faktur>()
+const columns = kolom.columns([
+  kolom.accessor("id", { header: "Faktur" }),
+  kolom.accessor("pelanggan", { header: "Pelanggan" }),
+  kolom.accessor("total", { header: "Total", meta: { align: "end" } }),
+])
+
+export function DaftarFaktur({ data }: { data: Faktur[] }) {
+  return <DataTable columns={columns} data={data} getRowId={(faktur) => faktur.id} selectable />
+}
+```
+
+Kolom dan pengaturannya sama di Vue dan Svelte.
+
+| Pengaturan | Bawaan | Fungsi |
+| --- | --- | --- |
+| `getRowId` | nomor urut | ID tetap tiap baris, agar pilihan tidak bergeser saat data berubah |
+| `caption` | | Keterangan tabel untuk pembaca layar |
+| `searchable` | `true` | Kotak pencarian |
+| `selectable` | `false` | Kotak centang di tiap baris |
+| `columnToggle` | `true` | Menu untuk menyembunyikan kolom |
+| `pageSize` | `10` | Baris per halaman, atau `false` untuk menampilkan semuanya |
+| `pageSizeOptions` | `[10, 20, 50]` | Pilihan baris per halaman |
+| `defaultSorting` | `[]` | Urutan awal, misalnya `[{ id: "total", desc: true }]` |
+| `loading` | `false` | Menampilkan kerangka selama data dimuat |
+| `labels` | bahasa Inggris | Semua teks di tabel, untuk diterjemahkan |
+
+Baris terpilih diterima lewat `onSelectionChange` di React dan Svelte, atau `@selection-change` di Vue. Tombol tambahan di samping pencarian dan isi saat data kosong diatur lewat `toolbar` dan `empty`: prop di React, slot di Vue, snippet di Svelte.
 
 ## Mengubah gaya
 
@@ -146,6 +188,7 @@ Ketiga versi shadcn memakai kelas penanda yang sama, misalnya `cn-button`. Build
 
 ```
 packages/styles     Gaya. Satu-satunya paket yang diedit.
+components          Komponen yang tidak disediakan shadcn, ditulis tangan
 packages/react      Hasil build, jangan diedit
 packages/vue        Hasil build, jangan diedit
 packages/svelte     Hasil build, jangan diedit
@@ -163,11 +206,12 @@ scripts             Build, sinkronisasi dan tes
 | `pnpm build` | Mengompilasi gaya dan membangun situs ke `apps/docs/dist` |
 | `pnpm check` | Memeriksa hasil build, tes, kontras warna dan tipe |
 | `pnpm test:parity` | Membandingkan tampilan ketiga framework. Jalankan `pnpm build` dulu. Perlu Google Chrome. |
+| `pnpm test:behavior` | Mencoba komponen interaktif dengan mouse dan papan ketik di ketiga framework. Syaratnya sama. |
 | `pnpm sync --latest` | Mengambil versi shadcn terbaru |
 
 ### Menambah contoh
 
-1. Tulis contoh yang sama di `apps/docs/src/demos/<nama>.tsx`, `.vue` dan `.svelte`.
+1. Tulis contoh yang sama di `apps/docs/src/demos/<nama>.tsx`, `.vue` dan `.svelte`. Untuk komponen khusus, cukup framework yang punya.
 2. Daftarkan di [`apps/docs/src/data/components.ts`](apps/docs/src/data/components.ts).
 3. Jalankan `pnpm build && pnpm test:parity`.
 
@@ -178,7 +222,7 @@ pnpm sync --latest
 pnpm build && pnpm check && pnpm test:parity
 ```
 
-Build berhenti dan menyebut penyebabnya kalau ada patch yang tidak cocok lagi dengan sumber baru.
+Build berhenti dan menyebut penyebabnya kalau ada patch yang tidak cocok lagi dengan sumber baru, atau ada komponen baru yang belum tersedia di semua framework.
 
 ### Menerbitkan registry
 

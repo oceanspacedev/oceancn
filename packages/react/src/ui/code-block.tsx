@@ -8,12 +8,12 @@ import { Button } from "./button"
 import { CheckIcon, CopyIcon } from "@phosphor-icons/react"
 
 const codeBlockVariants = cva(
-  "rounded-lg text-sm data-[size=sm]:text-xs has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/50 group/code-block relative flex w-full min-w-0 flex-col overflow-hidden",
+  "group/code-block relative flex w-full flex-col overflow-hidden bg-card min-w-0 rounded-lg text-sm has-[>[data-slot=code-block-content]:focus-visible]:ring-2 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring data-[size=sm]:text-xs",
   {
     variants: {
       variant: {
-        default: "border border-input text-foreground dark:bg-input/30 has-[>[data-slot=code-block-content]:focus-visible]:border-ring",
-        destructive: "border border-destructive/30 text-destructive dark:border-destructive/40",
+        default: "border-border text-foreground border",
+        destructive: "border-destructive/30 bg-destructive-tint text-destructive-text border",
       },
     },
     defaultVariants: {
@@ -45,7 +45,7 @@ function CodeBlockHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="code-block-header"
       className={cn(
-        "gap-2 px-3 pt-3 text-muted-foreground group-data-[variant=destructive]/code-block:text-destructive group-data-[size=sm]/code-block:px-2.5 group-data-[size=sm]/code-block:pt-2.5 flex min-w-0 shrink-0 items-center *:has-[>[data-slot=code-block-title]]:min-w-0",
+        "flex min-w-0 shrink-0 items-center *:has-[>[data-slot=code-block-title]]:min-w-0 text-muted-foreground group-data-[variant=destructive]/code-block:text-destructive-text gap-2 px-3 pt-3 group-data-[size=sm]/code-block:px-2.5 group-data-[size=sm]/code-block:pt-2.5",
         className
       )}
       {...props}
@@ -58,7 +58,7 @@ function CodeBlockTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="code-block-title"
       className={cn(
-        "font-sans text-sm font-medium text-foreground group-data-[variant=destructive]/code-block:text-destructive *:[svg]:me-1.5 [&_svg:not([class*=size-])]:size-3.5 group-data-[size=sm]/code-block:text-xs min-w-0 truncate [&_svg]:pointer-events-none [&_svg]:inline-block [&_svg]:align-middle",
+        "min-w-0 truncate [&_svg]:pointer-events-none [&_svg]:inline-block [&_svg]:align-middle text-foreground group-data-[variant=destructive]/code-block:text-destructive-text font-sans text-sm font-medium group-data-[size=sm]/code-block:text-xs *:[svg]:float-start *:[svg]:me-1.5 *:[svg]:h-lh *:[svg]:w-3.5",
         className
       )}
       {...props}
@@ -182,9 +182,9 @@ const codeBlockLineVariants = cva(
     variants: {
       variant: {
         default: "",
-        added: "bg-muted after:content-['+']",
-        removed: "bg-destructive/10 after:text-destructive after:content-['−']",
-        highlighted: "bg-muted",
+        added: "bg-success-tint after:text-success-text after:content-['+']",
+        removed: "bg-destructive-tint after:text-destructive-text after:content-['−']",
+        highlighted: "bg-recessed dark:bg-fill",
       },
     },
     defaultVariants: {

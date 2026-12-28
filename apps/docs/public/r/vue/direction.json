@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "direction",
+  "type": "registry:ui",
+  "title": "Direction",
+  "dependencies": [
+    "reka-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "ui/direction/DirectionProvider.vue",
+      "type": "registry:ui",
+      "content": "<script setup lang=\"ts\">\nimport type { Direction } from \"./index\"\nimport { ConfigProvider, injectConfigProviderContext } from \"reka-ui\"\n\nwithDefaults(defineProps<{ direction?: Direction }>(), { direction: \"ltr\" })\n\n// ConfigProvider resets every setting it is not given, so pass on those of a parent.\nconst parent = injectConfigProviderContext(null)\n</script>\n\n<template>\n  <ConfigProvider\n    :dir=\"direction\"\n    :locale=\"parent?.locale?.value\"\n    :scroll-body=\"parent?.scrollBody?.value\"\n    :nonce=\"parent?.nonce?.value\"\n    :teleport-to=\"parent?.teleportTo?.value\"\n    :use-id=\"parent?.useId\"\n  >\n    <slot />\n  </ConfigProvider>\n</template>\n"
+    },
+    {
+      "path": "ui/direction/index.ts",
+      "type": "registry:ui",
+      "content": "export type Direction = \"ltr\" | \"rtl\"\n\nexport { default as DirectionProvider } from \"./DirectionProvider.vue\"\nexport { useDirection } from \"reka-ui\"\n"
+    }
+  ]
+}

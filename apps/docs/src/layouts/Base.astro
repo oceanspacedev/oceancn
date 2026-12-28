@@ -2,6 +2,7 @@
 import "../styles/global.css"
 import Segmented from "../components/Segmented.astro"
 import { groups } from "../data/components"
+import { availability } from "../lib/frameworks"
 
 type Props = { title: string; description?: string }
 const { title, description } = Astro.props
@@ -95,6 +96,13 @@ const link =
                         aria-current={here === `/komponen/${item.slug}` ? "page" : undefined}
                       >
                         {item.name}
+                        {availability(item).missing.length > 0 && (
+                          <span class="text-muted-foreground ml-auto text-xs font-normal">
+                            {availability(item)
+                              .available.map(({ label }) => label)
+                              .join(", ")}
+                          </span>
+                        )}
                       </a>
                     </li>
                   ))}

@@ -14,7 +14,7 @@
 	bind:this={ref}
 	data-slot="code-block-title"
 	class={cn(
-		"font-sans text-sm font-medium text-foreground group-data-[variant=destructive]/code-block:text-destructive *:[svg]:me-1.5 [&_svg:not([class*=size-])]:size-3.5 group-data-[size=sm]/code-block:text-xs min-w-0 truncate [&_svg]:pointer-events-none [&_svg]:inline-block [&_svg]:align-middle",
+		"min-w-0 truncate [&_svg]:pointer-events-none [&_svg]:inline-block [&_svg]:align-middle text-foreground group-data-[variant=destructive]/code-block:text-destructive-text font-sans text-sm font-medium group-data-[size=sm]/code-block:text-xs *:[svg]:float-start *:[svg]:me-1.5 *:[svg]:h-lh *:[svg]:w-3.5",
 		className
 	)}
 	{...restProps}

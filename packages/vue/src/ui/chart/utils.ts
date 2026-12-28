@@ -21,11 +21,11 @@ interface Constructor<P = any> {
 }
 
 export function componentToString<P>(config: ChartConfig, component: Constructor<P>, props?: P) {
-  if (!isClient)
-    return
-
   // This function will be called once during mount lifecycle
   const id = useId()
+
+  if (!isClient)
+    return
 
   // https://unovis.dev/docs/auxiliary/Crosshair#component-props
   return (_data: any, x: number | Date) => {

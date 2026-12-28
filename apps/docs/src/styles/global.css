@@ -6,9 +6,9 @@
 @source "../../../../packages/{react,vue,svelte}/src/**/*.{ts,tsx,vue,svelte}";
 
 /* Which framework's previews and code are visible. Set on <html> before paint. */
-html[data-fw="react"] [data-for]:not([data-for="react"]),
-html[data-fw="vue"] [data-for]:not([data-for="vue"]),
-html[data-fw="svelte"] [data-for]:not([data-for="svelte"]) {
+html[data-fw="react"] [data-for]:not([data-for~="react"]),
+html[data-fw="vue"] [data-for]:not([data-for~="vue"]),
+html[data-fw="svelte"] [data-for]:not([data-for~="svelte"]) {
   display: none;
 }
 

@@ -1,0 +1,18 @@
+import { Button } from "@oceanui/react/button"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@oceanui/react/collapsible"
+
+export default function CollapsibleDemo() {
+  return (
+    <Collapsible defaultOpen className="w-full max-w-sm">
+      <CollapsibleTrigger render={<Button variant="secondary" />}>Lihat rincian biaya</CollapsibleTrigger>
+      <CollapsibleContent>
+        <dl className="mt-3 grid grid-cols-[1fr_auto] gap-y-2 text-sm">
+          <dt className="text-muted-foreground">5 anggota</dt>
+          <dd className="tabular-nums">Rp 450.000</dd>
+          <dt className="text-muted-foreground">Ruang simpan tambahan</dt>
+          <dd className="tabular-nums">Rp 75.000</dd>
+        </dl>
+      </CollapsibleContent>
+    </Collapsible>
+  )
+}

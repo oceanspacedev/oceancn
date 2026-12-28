@@ -22,6 +22,6 @@
 	{...restProps}
 >
 	{#if withHandle}
-		<div class="bg-border h-6 w-1 rounded-lg z-10 flex shrink-0"></div>
+		<div class="z-10 flex shrink-0 bg-card border-border h-6 w-2 rounded-sm border shadow-xs"></div>
 	{/if}
 </ResizablePrimitive.PaneResizer>
