@@ -10,7 +10,7 @@ const code = Object.fromEntries(frameworks.map((framework) => [framework.id, cod
 <!-- Not clipped: some components open their panel in place. -->
 <div class="border-hairline rounded-lg border">
   <Preview slug={id} />
-  <div data-code class="border-hairline overflow-hidden rounded-b-lg border-t">
-    <FrameworkCode {code} />
+  <div data-code class="border-hairline border-t">
+    <FrameworkCode {code} class="rounded-t-none border-0" />
   </div>
 </div>

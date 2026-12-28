@@ -1,8 +1,8 @@
 ---
 import "../styles/global.css"
-import { GithubLogoIcon, ListIcon, MagnifyingGlassIcon, MoonIcon, SunIcon } from "@phosphor-icons/react"
 import { groups } from "../data/components"
 import { link, repository } from "../lib/frameworks"
+import { BarActions, MenuButton, Search } from "../site/navigation"
 
 type Props = { title: string; description: string }
 const { title, description } = Astro.props
@@ -15,8 +15,6 @@ const guides = [
 ]
 const item =
   "text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-ring aria-[current=page]:bg-accent aria-[current=page]:text-foreground flex h-8 items-center rounded-lg px-3 text-[13px] outline-none focus-visible:ring-2 aria-[current=page]:font-medium"
-const iconButton =
-  "text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-ring flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg outline-none focus-visible:ring-2"
 ---
 
 <!doctype html>
@@ -44,23 +42,13 @@ const iconButton =
     >
     <header class="bg-background border-hairline sticky top-0 z-30 flex h-12 items-center border-b">
       <div class="lg:border-hairline flex h-full flex-1 items-center gap-2 px-4 lg:w-64 lg:flex-none lg:border-r lg:px-6">
-        <button type="button" popovertarget="menu" aria-label="Buka menu" class:list={[iconButton, "-ml-2 lg:hidden"]}>
-          <ListIcon className="size-5" />
-        </button>
+        <MenuButton />
         <a href={link("/")} class="focus-visible:ring-ring flex items-center gap-2 rounded-sm font-semibold outline-none focus-visible:ring-2">
           <img src={link("/favicon.svg")} alt="" class="size-5" />
           Ocean UI
         </a>
       </div>
-      <div class="flex items-center gap-1 px-4 lg:ml-auto">
-        <a href={repository} aria-label="Ocean UI di GitHub" class={iconButton}>
-          <GithubLogoIcon className="size-5" />
-        </a>
-        <button type="button" data-theme aria-label="Ganti mode terang atau gelap" class={iconButton}>
-          <SunIcon className="size-5 dark:hidden" />
-          <MoonIcon className="hidden size-5 dark:block" />
-        </button>
-      </div>
+      <BarActions {repository} />
     </header>
     <div class="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
       <nav
@@ -69,20 +57,7 @@ const iconButton =
         aria-label="Halaman"
         class="bg-background text-foreground border-hairline no-scrollbar m-0 h-dvh w-72 overflow-y-auto border-r p-3 backdrop:bg-black/30 lg:sticky lg:top-12 lg:block lg:h-[calc(100dvh-3rem)] lg:w-auto"
       >
-        <label
-          class="bg-control border-border focus-within:border-focus/50 focus-within:ring-focus/50 mb-3 flex h-9 items-center gap-2 rounded-lg border px-3 focus-within:ring-[0.5px]"
-        >
-          <MagnifyingGlassIcon className="text-muted-foreground size-4 shrink-0" />
-          <input
-            type="search"
-            data-search
-            aria-label="Cari komponen"
-            placeholder="Cari komponen"
-            autocomplete="off"
-            class="placeholder:text-placeholder min-w-0 flex-1 bg-transparent text-[13px] outline-none [&::-webkit-search-cancel-button]:hidden"
-          />
-          <kbd class="border-border text-muted-foreground rounded-sm border px-1.5 font-sans text-xs">/</kbd>
-        </label>
+        <Search />
         <section data-group>
           <ul class="grid gap-px">
             {
@@ -146,7 +121,9 @@ const iconButton =
 
       for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
         button.addEventListener("click", async () => {
-          await navigator.clipboard.writeText(button.parentElement!.querySelector("pre, code")!.textContent!)
+          const code = [...button.closest("[data-slot=code-block]")!.querySelectorAll("pre")].find((pre) => pre.checkVisibility())!
+          const lines = [...code.querySelectorAll("[data-slot=code-block-line]")].map((line) => line.textContent!.replace(/\n$/, ""))
+          await navigator.clipboard.writeText(lines.join("\n"))
           button.dataset.copied = ""
           button.setAttribute("aria-label", "Tersalin")
           setTimeout(() => {
@@ -174,12 +151,16 @@ const iconButton =
         const best = found.find((entry) => entry.dataset.find!.startsWith(search.value.toLowerCase().trim())) ?? found[0]
         best?.querySelector("a")!.click()
       })
+      const openSearch = () => {
+        if (!search.checkVisibility()) menu.showPopover()
+        search.select()
+      }
+      document.querySelector("[data-open-search]")?.addEventListener("click", openSearch)
       document.addEventListener("keydown", (event) => {
         const typing = (event.target as HTMLElement).closest("input, textarea, select, [contenteditable]")
         if ((event.key === "/" && !typing) || (event.key === "k" && (event.metaKey || event.ctrlKey))) {
           event.preventDefault()
-          if (!search.checkVisibility()) menu.showPopover()
-          search.select()
+          openSearch()
         }
       })
       menu.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" })

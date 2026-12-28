@@ -6,6 +6,7 @@ import FrameworkCode from "../components/FrameworkCode.astro"
 import PageHeader from "../components/PageHeader.astro"
 import Base from "../layouts/Base.astro"
 import { addCommand, frameworks, link } from "../lib/frameworks"
+import { PerFrameworkTable } from "../site/tables"
 
 const usage = {
   react: `import { Button } from "@/components/ui/button"\n\nexport function Simpan() {\n  return <Button>Simpan</Button>\n}`,
@@ -48,9 +49,7 @@ const code = "bg-recessed rounded-sm px-1 py-0.5 font-mono text-[13px]"
       <section class="grid grid-cols-1 gap-4">
         <h2 id="pakai" class={h2}>2. Pakai</h2>
         <p>Impornya sama di ketiga framework.</p>
-        <div class="border-hairline overflow-hidden rounded-lg border">
-          <FrameworkCode code={usage} />
-        </div>
+        <FrameworkCode code={usage} />
       </section>
 
       <section class="grid grid-cols-1 gap-4">
@@ -59,36 +58,13 @@ const code = "bg-recessed rounded-sm px-1 py-0.5 font-mono text-[13px]"
           Semua komponen memakai variabel di berkas CSS utama proyek Anda. Ubah nilainya di sana, dan semuanya ikut berubah.
           Daftarnya ada di <a href={link("/fondasi")} class="text-link underline underline-offset-4">Fondasi</a>.
         </p>
-        <div class="border-hairline bg-card relative overflow-hidden rounded-lg border">
-          <CodeBox code={theme} lang="css" />
-        </div>
+        <CodeBox code={theme} lang="css" />
       </section>
 
       <section class="grid grid-cols-1 gap-4">
         <h2 id="beda" class={h2}>Beda antar framework</h2>
         <p>Nama komponen, bagian, varian dan ukurannya sama. Yang berbeda hanya hal yang memang milik framework-nya.</p>
-        <div class="border-hairline bg-card overflow-x-auto rounded-lg border">
-          <table class="w-full min-w-2xl">
-            <thead>
-              <tr class="text-muted-foreground text-left text-[13px]">
-                <th class="px-4 py-2.5 font-medium">Keperluan</th>
-                {frameworks.map(({ label }) => <th class="px-4 py-2.5 font-medium">{label}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {
-                differences.map((row) => (
-                  <tr>
-                    <td class="border-hairline border-t px-4 py-2.5">{row.what}</td>
-                    {frameworks.map(({ id }) => (
-                      <td class="border-hairline border-t px-4 py-2.5 font-mono text-[13px]">{row[id]}</td>
-                    ))}
-                  </tr>
-                ))
-              }
-            </tbody>
-          </table>
-        </div>
+        <PerFrameworkTable {frameworks} rows={differences} />
         <p>
           Beberapa komponen masih diisi dengan cara yang berbeda karena pustaka di baliknya berbeda, terutama
           <a href={link("/komponen/calendar")} class="text-link underline underline-offset-4">Calendar</a>,

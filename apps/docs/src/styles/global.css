@@ -27,22 +27,3 @@ html[data-fw="all"] [data-preview] + [data-preview] {
   min-width: 0;
   justify-content: center;
 }
-
-.astro-code {
-  overflow: auto;
-  max-height: 32rem;
-  padding: 1rem;
-  font-size: 13px;
-  line-height: 20px;
-}
-
-.astro-code,
-.astro-code span {
-  color: var(--shiki-light);
-  background-color: transparent;
-}
-
-.dark .astro-code,
-.dark .astro-code span {
-  color: var(--shiki-dark);
-}

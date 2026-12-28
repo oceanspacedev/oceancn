@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro"
+import { link } from "../lib/frameworks"
+import { NotFound } from "../site/not-found"
+---
+
+<Base title="Halaman tidak ditemukan" description="Halaman ini tidak ada di situs Ocean UI.">
+  <div class="flex min-h-[calc(100dvh-3rem)] items-center justify-center px-4 py-10">
+    <NotFound home={link("/")} />
+  </div>
+</Base>

@@ -1,31 +1,9 @@
 ---
 import { frameworks, type Framework } from "../lib/frameworks"
-import CodeBox from "./CodeBox.astro"
-type Props = { code: Record<Framework["id"], string> }
+import { FrameworkCode, highlight } from "../site/code"
+type Props = { code: Record<Framework["id"], string>; class?: string }
 const { code } = Astro.props
+const codes = await Promise.all(frameworks.map(async ({ id, label, lang }) => ({ id, label, lines: await highlight(code[id], lang) })))
 ---
 
-<!-- Only the code differs between frameworks, so this is where people choose one. The choice counts for every page. -->
-<div class="bg-card relative min-w-0">
-  <div role="group" aria-label="Framework" data-frameworks class="flex gap-4 px-4 pt-3.5">
-    {
-      frameworks.map((framework) => (
-        <button
-          type="button"
-          data-value={framework.id}
-          aria-pressed="false"
-          class="text-muted-foreground hover:text-foreground focus-visible:ring-ring aria-pressed:text-foreground cursor-pointer rounded-sm text-[13px] outline-none focus-visible:ring-2"
-        >
-          {framework.label}
-        </button>
-      ))
-    }
-  </div>
-  {
-    frameworks.map((framework) => (
-      <div data-for={framework.id}>
-        <CodeBox code={code[framework.id]} lang={framework.lang} />
-      </div>
-    ))
-  }
-</div>
+<FrameworkCode {codes} className={Astro.props.class} />

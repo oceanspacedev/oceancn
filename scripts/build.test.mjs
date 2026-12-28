@@ -92,3 +92,11 @@ test('the code block brings its syntax highlighter', () => {
     assert.ok(block.files.some((file) => /highlight/i.test(file.target ?? file.path)), `${block.file} lacks the highlighter`)
   }
 })
+
+test('a link styled as a button or badge keeps its border', () => {
+  for (const name of ['button', 'badge']) {
+    const [, base, variants] = output.get(`packages/react/src/ui/${name}.tsx`).match(/cva\(\s*"([^"]+)",\s*\{([\s\S]+?)defaultVariants/)
+    assert.doesNotMatch(base, /(?<![\w:-])border-(?:transparent|\[|border)/, `${name}: the base sets a border color, which can win from the variant`)
+    assert.match(variants, /outline: "[^"]*border-(?:border|fill)/)
+  }
+})

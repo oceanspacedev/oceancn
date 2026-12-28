@@ -4,16 +4,16 @@ import { cva } from "class-variance-authority"
 export { default as Button } from "./Button.vue"
 
 export const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 cursor-pointer rounded-lg border border-transparent text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 [&_svg:not([class*=size-])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 cursor-pointer rounded-lg border text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 [&_svg:not([class*=size-])]:size-4",
   {
     variants: {
       variant: {
         default: "border-[color-mix(in_oklch,var(--primary),black_10%)] bg-primary bg-linear-to-b from-[color-mix(in_oklch,var(--primary),white_15%)] to-primary text-primary-foreground shadow-xs inset-shadow-[0_1px_0_0_color-mix(in_oklch,var(--primary),white_30%)] hover:from-[color-mix(in_oklch,var(--primary),white_30%)]",
         outline: "border-border bg-transparent bg-clip-padding text-foreground hover:border-focus/25 aria-expanded:border-focus/25",
         secondary: "border-border bg-secondary bg-clip-padding text-secondary-foreground shadow-xs hover:bg-accent aria-expanded:bg-accent",
-        ghost: "text-foreground hover:bg-accent aria-expanded:bg-accent",
+        ghost: "border-transparent text-foreground hover:bg-accent aria-expanded:bg-accent",
         destructive: "border-[color-mix(in_oklch,var(--destructive),black_10%)] bg-destructive bg-linear-to-b from-[color-mix(in_oklch,var(--destructive),white_15%)] to-destructive text-destructive-foreground shadow-xs inset-shadow-[0_1px_0_0_color-mix(in_oklch,var(--destructive),white_30%)] hover:from-[color-mix(in_oklch,var(--destructive),white_30%)] focus-visible:ring-destructive",
-        link: "text-link underline decoration-current/35 underline-offset-[0.15em] hover:decoration-current",
+        link: "border-transparent text-link underline decoration-current/35 underline-offset-[0.15em] hover:decoration-current",
       },
       size: {
         "default": "h-9 gap-1.5 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5",
