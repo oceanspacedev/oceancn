@@ -50,7 +50,7 @@ const code = "font-mono text-[13px]"
                 href={sourceOf(framework, entry.slug)}
                 class="text-muted-foreground hover:text-foreground text-[13px] underline-offset-4 hover:underline"
               >
-                Kode sumber {framework.label}
+                Kode sumber
               </a>
             </li>
           ))}
@@ -76,8 +76,8 @@ const code = "font-mono text-[13px]"
         parts.length > 0 && (
           <section class="grid grid-cols-1 gap-4">
             <h2 id="pakai" class={h2}>Pakai</h2>
-            <p>Impornya sama di React, Vue dan Svelte. Ambil bagian yang Anda perlukan saja.</p>
-            <div class="border-hairline bg-card overflow-hidden rounded-lg border">
+            <p>Ambil bagian yang Anda perlukan saja.</p>
+            <div class="border-hairline bg-card relative overflow-hidden rounded-lg border">
               <CodeBox code={importLine(parts, `@/components/ui/${entry.slug}`)} lang="tsx" />
             </div>
           </section>

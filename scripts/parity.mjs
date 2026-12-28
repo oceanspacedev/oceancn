@@ -50,7 +50,6 @@ const properties = [
 
 const freeze = `
   *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; caret-color: transparent !important; }
-  [data-segmented] { visibility: hidden !important; }
   [data-code], [data-for]:not([data-preview]) { display: none !important; }
   /* Popups are placed on whole pixels, so their triggers have to start on one too. */
   [data-preview] > div { justify-content: flex-start !important; }

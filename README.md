@@ -6,7 +6,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/beranda-dark.png">
-  <img src="docs/images/beranda-light.png" alt="Beranda situs Ocean UI: contoh Button, Field, Card, Select, Tabs dan Alert, dengan pilihan React, Vue atau Svelte">
+  <img src="docs/images/beranda-light.png" alt="Beranda situs Ocean UI: contoh Button, Field, Card, Select, Tabs dan Alert">
 </picture>
 
 ## Pakai di proyek Anda
@@ -169,7 +169,7 @@ pnpm install
 pnpm dev
 ```
 
-Buka http://localhost:4321. Pilih framework di bagian atas, atau **Bandingkan** untuk melihat ketiganya sekaligus.
+Buka http://localhost:4321. Pilih React, Vue atau Svelte di atas kodenya.
 
 | Perintah | Fungsi |
 | --- | --- |

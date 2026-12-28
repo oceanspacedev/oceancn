@@ -5,7 +5,8 @@ type Props = { code: string; lang: "tsx" | "vue" | "svelte" | "css" }
 const { code, lang } = Astro.props
 ---
 
-<div class="relative min-w-0">
+<!-- The copy button goes in the corner of the nearest positioned box around this one. -->
+<div class="min-w-0">
   <Code {code} {lang} themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
   <CopyButton class="bg-card absolute top-2.5 right-2.5" />
 </div>

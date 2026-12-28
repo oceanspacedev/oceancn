@@ -1,7 +1,6 @@
 ---
 import "../styles/global.css"
 import { GithubLogoIcon, ListIcon, MagnifyingGlassIcon, MoonIcon, SunIcon } from "@phosphor-icons/react"
-import Segmented from "../components/Segmented.astro"
 import { groups } from "../data/components"
 import { link, repository } from "../lib/frameworks"
 
@@ -43,8 +42,8 @@ const iconButton =
       href="#isi"
       class="bg-card sr-only z-50 rounded-lg px-3 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Langsung ke isi</a
     >
-    <header class="bg-background border-hairline sticky top-0 z-30 flex flex-wrap items-center border-b lg:h-12 lg:flex-nowrap">
-      <div class="flex h-12 flex-1 items-center gap-2 px-4 lg:border-hairline lg:w-64 lg:flex-none lg:border-r lg:px-6">
+    <header class="bg-background border-hairline sticky top-0 z-30 flex h-12 items-center border-b">
+      <div class="lg:border-hairline flex h-full flex-1 items-center gap-2 px-4 lg:w-64 lg:flex-none lg:border-r lg:px-6">
         <button type="button" popovertarget="menu" aria-label="Buka menu" class:list={[iconButton, "-ml-2 lg:hidden"]}>
           <ListIcon className="size-5" />
         </button>
@@ -52,19 +51,6 @@ const iconButton =
           <img src={link("/favicon.svg")} alt="" class="size-5" />
           Ocean UI
         </a>
-      </div>
-      <div class="order-last w-full px-4 pb-3 sm:order-none sm:w-auto sm:p-0 lg:px-6">
-        <Segmented
-          label="Framework"
-          name="fw"
-          class="w-full sm:w-auto"
-          options={[
-            { value: "react", label: "React" },
-            { value: "vue", label: "Vue" },
-            { value: "svelte", label: "Svelte" },
-            { value: "all", label: "Bandingkan" },
-          ]}
-        />
       </div>
       <div class="flex items-center gap-1 px-4 lg:ml-auto">
         <a href={repository} aria-label="Ocean UI di GitHub" class={iconButton}>
@@ -140,13 +126,16 @@ const iconButton =
         } catch {}
       }
 
-      const frameworks = [...document.querySelectorAll<HTMLButtonElement>('[data-segmented="fw"] button')]
+      const frameworks = [...document.querySelectorAll<HTMLButtonElement>('[data-frameworks] button')]
       const showFramework = () => frameworks.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.value === root.dataset.fw)))
       for (const button of frameworks) {
         button.addEventListener("click", () => {
+          const before = button.getBoundingClientRect().top
           root.dataset.fw = button.dataset.value!
           save("oceanui-fw", button.dataset.value!)
           showFramework()
+          // Code higher up gets longer or shorter too. Keep the button under the pointer.
+          scrollBy({ top: button.getBoundingClientRect().top - before, behavior: "instant" })
         })
       }
       showFramework()
@@ -198,7 +187,7 @@ const iconButton =
       const contents = [...document.querySelectorAll<HTMLAnchorElement>("[data-contents] a")]
       const sections = contents.map((a) => document.getElementById(a.hash.slice(1))!)
       const mark = () => {
-        const last = sections.findLastIndex((section) => section.getBoundingClientRect().top < 140)
+        const last = sections.findLastIndex((section) => section.getBoundingClientRect().top < 100) // a link stops at 80
         contents.forEach((a, index) => a.setAttribute("aria-current", String(index === Math.max(last, 0))))
       }
       if (contents.length) {
