@@ -13,9 +13,13 @@ export const repository = "https://github.com/oceanspacedev/oceanui"
 /** A path on this site, also when it is served from a folder. */
 export const link = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}${path}`
 
-/** The same command for every framework: it finds out which one the project uses. */
-export const addCommand = (...names: string[]) =>
-  `curl -fsSL https://raw.githubusercontent.com/oceanspacedev/oceanui/main/cli/oceanui.mjs | node - add ${names.join(" ")}`
+/** What runs the `@oceanspace/ui` package from npm. The rest of the command is the same everywhere: it finds out which framework the project uses. */
+export const managers = [
+  { id: "npm", run: "npx" },
+  { id: "pnpm", run: "pnpm dlx" },
+  { id: "yarn", run: "yarn dlx" },
+  { id: "bun", run: "bunx" },
+] as const
 
 export const installOf = (entry: Entry) => entry.install ?? [entry.slug]
 

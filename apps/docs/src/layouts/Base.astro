@@ -18,7 +18,7 @@ const item =
 ---
 
 <!doctype html>
-<html lang="id" data-fw="react">
+<html lang="id" data-fw="react" data-pm="npm">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,7 +28,7 @@ const item =
     <script is:inline>
       try {
         const root = document.documentElement
-        root.dataset.fw = localStorage.getItem("oceanui-fw") || "react"
+        for (const name of ["fw", "pm"]) root.dataset[name] = localStorage.getItem(`oceanui-${name}`) || root.dataset[name]
         const theme = localStorage.getItem("oceanui-theme")
         const dark = theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches
         root.classList.toggle("dark", dark)
@@ -101,19 +101,21 @@ const item =
         } catch {}
       }
 
-      const frameworks = [...document.querySelectorAll<HTMLButtonElement>('[data-frameworks] button')]
-      const showFramework = () => frameworks.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.value === root.dataset.fw)))
-      for (const button of frameworks) {
+      // The framework ("fw") and the package manager ("pm") are chosen in any code box and count for all of them.
+      const options = [...document.querySelectorAll<HTMLButtonElement>("[data-choice] button")]
+      const nameOf = (button: HTMLElement) => button.closest<HTMLElement>("[data-choice]")!.dataset.choice!
+      const showChoices = () => options.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.value === root.dataset[nameOf(b)])))
+      for (const button of options) {
         button.addEventListener("click", () => {
           const before = button.getBoundingClientRect().top
-          root.dataset.fw = button.dataset.value!
-          save("oceanui-fw", button.dataset.value!)
-          showFramework()
+          root.dataset[nameOf(button)] = button.dataset.value!
+          save(`oceanui-${nameOf(button)}`, button.dataset.value!)
+          showChoices()
           // Code higher up gets longer or shorter too. Keep the button under the pointer.
           scrollBy({ top: button.getBoundingClientRect().top - before, behavior: "instant" })
         })
       }
-      showFramework()
+      showChoices()
 
       document.querySelector("[data-theme]")!.addEventListener("click", () => {
         save("oceanui-theme", root.classList.toggle("dark") ? "dark" : "light")

@@ -12,6 +12,14 @@ html[data-fw="svelte"] [data-for]:not([data-for~="svelte"]) {
   display: none;
 }
 
+/* The same for the package manager in commands. */
+html[data-pm="npm"] [data-pm-for]:not([data-pm-for="npm"]),
+html[data-pm="pnpm"] [data-pm-for]:not([data-pm-for="pnpm"]),
+html[data-pm="yarn"] [data-pm-for]:not([data-pm-for="yarn"]),
+html[data-pm="bun"] [data-pm-for]:not([data-pm-for="bun"]) {
+  display: none;
+}
+
 html:not([data-fw="all"]) [data-for-label] {
   display: none;
 }

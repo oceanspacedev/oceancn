@@ -14,8 +14,14 @@
 1. Jalankan di folder proyek React, Vue atau Svelte Anda:
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/oceanspacedev/oceanui/main/cli/oceanui.mjs | node - add button
+   npx @oceanspace/ui@latest add button
    ```
+
+   | Selain npm | Perintah |
+   | --- | --- |
+   | pnpm | `pnpm dlx @oceanspace/ui@latest add button` |
+   | Yarn | `yarn dlx @oceanspace/ui@latest add button` (Yarn 1: pakai `npx`) |
+   | Bun | `bunx @oceanspace/ui@latest add button` |
 
 2. Pakai. Impornya sama di ketiga framework:
 
@@ -27,7 +33,7 @@
 
 Itu saja. Perintahnya mengenali framework Anda dan menyiapkan yang belum ada: Tailwind CSS, alias `@/`, shadcn dan tema Ocean UI. Tema mengganti warna, radius dan font proyek, dan hanya dipasang sekali. Di proyek Vite baru, CSS contoh bawaannya dipindahkan ke file `.contoh.css` karena menimpa tema.
 
-| Setelah `node -` | Fungsi |
+| Setelah `@oceanspace/ui@latest` | Fungsi |
 | --- | --- |
 | `add button card dialog` | Memasang beberapa komponen sekaligus |
 | `add --all` | Memasang semua komponen |
@@ -36,7 +42,7 @@ Itu saja. Perintahnya mengenali framework Anda dan menyiapkan yang belum ada: Ta
 
 Komponen yang sudah Anda ubah tidak ditimpa, kecuali dengan `--overwrite`.
 
-Perlu [Node](https://nodejs.org) 22.12 atau lebih baru. Penyiapan otomatis Tailwind dan alias berlaku untuk proyek Vite dan SvelteKit. Untuk Next.js, Nuxt dan lainnya, siapkan Tailwind CSS 4 lebih dulu.
+Perlu [Node](https://nodejs.org) 22.12 atau lebih baru, atau [Bun](https://bun.sh). Penyiapan otomatis Tailwind dan alias berlaku untuk proyek Vite dan SvelteKit. Untuk Next.js, Nuxt dan lainnya, siapkan Tailwind CSS 4 lebih dulu.
 
 ### Beda antar framework
 
@@ -216,6 +222,14 @@ Build berhenti dan menyebut penyebabnya kalau ada patch yang tidak cocok lagi de
 ### Merilis perubahan
 
 Komponen diambil langsung dari cabang `main` di GitHub, jadi perubahan terbit begitu masuk ke `main`. Jalankan `pnpm build:style` dan ikutkan hasilnya di commit. Situsnya ikut diterbitkan ke GitHub Pages.
+
+Perintah pemasangnya ada di [`cli/`](cli) dan terbit di npm sebagai `@oceanspace/ui`. Paket itu hanya mengambil komponen dari `main`, jadi cukup diterbitkan ulang kalau isi `cli/` berubah: naikkan `version` di [`cli/package.json`](cli/package.json), lalu
+
+```bash
+cd cli && npm publish
+```
+
+Yarn 4 baru mau memakai versi yang umurnya sudah satu hari.
 
 Untuk mencoba registry sebelum terbit, biarkan server ini berjalan:
 

@@ -11,7 +11,7 @@ import { documented, type Entry } from "../../data/components"
 import api from "../../generated/api.json"
 import examples from "../../generated/examples.json"
 import Base from "../../layouts/Base.astro"
-import { addCommand, frameworks, installOf, sourceOf } from "../../lib/frameworks"
+import { frameworks, installOf, sourceOf } from "../../lib/frameworks"
 import { PerFrameworkTable, PropsTable } from "../../site/tables"
 import { importLine } from "../../../../../scripts/lib/examples.mjs"
 
@@ -65,7 +65,7 @@ const h2 = "scroll-mt-20 text-xl font-semibold tracking-tight"
         install.length > 0 && (
           <section class="grid grid-cols-1 gap-4">
             <h2 id="pasang" class={h2}>Pasang</h2>
-            <Command code={addCommand(...install)} />
+            <Command add={install} />
           </section>
         )
       }
