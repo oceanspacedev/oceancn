@@ -1,0 +1,8 @@
+---
+type Props = { slug: string }
+const { slug } = Astro.props
+const previews = import.meta.glob<{ default: any }>("../generated/previews/*.astro", { eager: true })
+const Demos = previews[`../generated/previews/${slug}.astro`].default
+---
+
+<Demos />

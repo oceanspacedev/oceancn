@@ -1,0 +1,162 @@
+---
+import "../styles/global.css"
+import Segmented from "../components/Segmented.astro"
+import { groups } from "../data/components"
+
+type Props = { title: string; description?: string }
+const { title, description } = Astro.props
+const here = Astro.url.pathname.replace(/\/$/, "") || "/"
+const guides = [
+  { href: "/", name: "Ringkasan" },
+  { href: "/mulai", name: "Mulai" },
+  { href: "/fondasi", name: "Fondasi" },
+]
+const link =
+  "flex h-8 items-center rounded-lg px-3 text-[13px] font-medium outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:bg-accent"
+---
+
+<!doctype html>
+<html lang="id" data-fw="react">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title === "Ocean UI" ? title : `${title} · Ocean UI`}</title>
+    {description && <meta name="description" content={description} />}
+    <script is:inline>
+      try {
+        const root = document.documentElement
+        root.dataset.fw = localStorage.getItem("oceanui-fw") || "react"
+        const theme = localStorage.getItem("oceanui-theme")
+        const dark = theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches
+        root.classList.toggle("dark", dark)
+      } catch {}
+    </script>
+  </head>
+  <body class="font-sans text-sm antialiased">
+    <a
+      href="#isi"
+      class="bg-card sr-only z-50 rounded-lg px-3 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Langsung ke isi</a
+    >
+    <header
+      class="bg-card border-border sticky top-0 z-30 flex flex-wrap items-center gap-x-4 gap-y-2 border-b px-4 py-2.5 lg:px-6"
+    >
+      <a href="/" class="mr-auto text-base font-semibold tracking-tight">Ocean UI</a>
+      <Segmented
+        label="Framework"
+        name="fw"
+        options={[
+          { value: "react", label: "React" },
+          { value: "vue", label: "Vue" },
+          { value: "svelte", label: "Svelte" },
+          { value: "all", label: "Bandingkan" },
+        ]}
+      />
+      <Segmented
+        label="Tema"
+        name="theme"
+        options={[
+          { value: "light", label: "Terang" },
+          { value: "dark", label: "Gelap" },
+        ]}
+      />
+    </header>
+    <div class="mx-auto flex max-w-[90rem] flex-col lg:flex-row">
+      <nav
+        aria-label="Halaman"
+        class="border-border bg-card no-scrollbar top-[57px] shrink-0 border-b lg:sticky lg:h-[calc(100dvh-57px)] lg:w-60 lg:overflow-y-auto lg:border-r lg:border-b-0"
+      >
+        <details class="group lg:hidden">
+          <summary class="cursor-pointer px-4 py-3 font-medium">Daftar halaman</summary>
+          <div class="px-2 pb-3" data-nav-mobile></div>
+        </details>
+        <div class="hidden p-3 lg:block" data-nav>
+          <ul class="grid gap-px">
+            {
+              guides.map((guide) => (
+                <li>
+                  <a href={guide.href} class={link} aria-current={here === guide.href ? "page" : undefined}>
+                    {guide.name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          {
+            groups.map((group) => (
+              <section>
+                <h2 class="text-muted-foreground mt-5 mb-1 px-3 text-[13px] font-medium">{group.title}</h2>
+                <ul class="grid gap-px">
+                  {group.items.map((item) => (
+                    <li>
+                      <a
+                        href={`/komponen/${item.slug}`}
+                        class={link}
+                        aria-current={here === `/komponen/${item.slug}` ? "page" : undefined}
+                      >
+                        {item.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))
+          }
+        </div>
+      </nav>
+      <main id="isi" class="min-w-0 flex-1 px-4 py-8 lg:px-10 lg:py-10">
+        <slot />
+      </main>
+    </div>
+    <script>
+      const root = document.documentElement
+      const save = (key: string, value: string) => {
+        try {
+          localStorage.setItem(key, value)
+        } catch {}
+      }
+      const state: Record<string, { get: () => string; set: (value: string) => void }> = {
+        fw: {
+          get: () => root.dataset.fw!,
+          set: (value) => {
+            root.dataset.fw = value
+            save("oceanui-fw", value)
+          },
+        },
+        theme: {
+          get: () => (root.classList.contains("dark") ? "dark" : "light"),
+          set: (value) => {
+            root.classList.toggle("dark", value === "dark")
+            save("oceanui-theme", value)
+          },
+        },
+      }
+      for (const group of document.querySelectorAll<HTMLElement>("[data-segmented]")) {
+        const { get, set } = state[group.dataset.segmented!]
+        const buttons = [...group.querySelectorAll<HTMLButtonElement>("button")]
+        const render = () => buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.value === get())))
+        for (const button of buttons) {
+          button.addEventListener("click", () => {
+            set(button.dataset.value!)
+            render()
+          })
+        }
+        render()
+      }
+      for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+        button.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(button.dataset.copy!)
+            button.textContent = "Tersalin"
+          } catch {
+            button.textContent = "Gagal menyalin"
+          }
+          setTimeout(() => (button.textContent = "Salin"), 1500)
+        })
+      }
+      document.querySelector("[data-nav-mobile]")?.append(document.querySelector("[data-nav]")!.cloneNode(true))
+      document.querySelector("[data-nav-mobile] [data-nav]")?.classList.remove("hidden", "p-3")
+      document.querySelector("[data-nav] [aria-current]")?.scrollIntoView({ block: "nearest" })
+    </script>
+  </body>
+</html>

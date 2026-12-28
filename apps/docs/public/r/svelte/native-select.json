@@ -1,0 +1,32 @@
+{
+  "$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+  "name": "native-select",
+  "type": "registry:ui",
+  "title": "Native Select",
+  "dependencies": [
+    "phosphor-svelte@^3.0.1"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "target": "native-select/index.ts",
+      "type": "registry:ui",
+      "content": "import OptGroup from \"./native-select-opt-group.svelte\";\nimport Option from \"./native-select-option.svelte\";\nimport Root from \"./native-select.svelte\";\n\nexport {\n\tRoot,\n\tOption,\n\tOptGroup,\n\tRoot as NativeSelect,\n\tOption as NativeSelectOption,\n\tOptGroup as NativeSelectOptGroup,\n};\n"
+    },
+    {
+      "target": "native-select/native-select-opt-group.svelte",
+      "type": "registry:ui",
+      "content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLOptgroupAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<HTMLOptgroupAttributes> = $props();\n</script>\n\n<optgroup\n\tbind:this={ref}\n\tdata-slot=\"native-select-optgroup\"\n\tclass={cn(\"bg-[Canvas] text-[CanvasText]\", className)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</optgroup>\n"
+    },
+    {
+      "target": "native-select/native-select-option.svelte",
+      "type": "registry:ui",
+      "content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLOptionAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<HTMLOptionAttributes> = $props();\n</script>\n\n<option\n\tbind:this={ref}\n\tdata-slot=\"native-select-option\"\n\tclass={cn(\"bg-[Canvas] text-[CanvasText]\", className)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</option>\n"
+    },
+    {
+      "target": "native-select/native-select.svelte",
+      "type": "registry:ui",
+      "content": "<script lang=\"ts\">\n\timport CaretUpDownIcon from \"phosphor-svelte/lib/CaretUpDownIcon\";\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLSelectAttributes } from \"svelte/elements\";\n\n\ttype NativeSelectProps = Omit<WithElementRef<HTMLSelectAttributes, HTMLSelectElement>, \"size\"> & {\n\t\tsize?: \"sm\" | \"default\";\n\t};\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tvalue = $bindable(),\n\t\tclass: className,\n\t\tsize = \"default\",\n\t\tchildren,\n\t\t...restProps\n\t}: NativeSelectProps = $props();\n</script>\n\n<div\n\tclass={cn(\n\t\t\"group/native-select relative w-fit has-[select:disabled]:opacity-50\",\n\t\tclassName\n\t)}\n\tdata-slot=\"native-select-wrapper\"\n\tdata-size={size}\n>\n\t<select\n\t\tbind:value\n\t\tbind:this={ref}\n\t\tdata-slot=\"native-select\"\n\t\tdata-size={size}\n\t\tclass=\"outline-none disabled:pointer-events-none disabled:cursor-not-allowed bg-control border-border h-9 w-full min-w-0 cursor-pointer appearance-none rounded-lg border bg-clip-padding py-1 pr-8 pl-3 text-sm transition-colors select-none focus-visible:border-focus/50 focus-visible:ring-[0.5px] focus-visible:ring-focus/50 aria-invalid:border-destructive aria-invalid:ring-destructive/50 data-[size=sm]:h-6.5 data-[size=sm]:rounded-md data-[size=sm]:pl-2 data-[size=sm]:text-xs\"\n\t\t{...restProps}\n\t>\n\t\t{@render children?.()}\n\t</select>\n\t<CaretUpDownIcon class=\"text-muted-foreground top-1/2 right-2.5 size-4 -translate-y-1/2 pointer-events-none absolute select-none\" aria-hidden data-slot=\"native-select-icon\" />\n</div>\n"
+    }
+  ]
+}

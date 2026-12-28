@@ -1,0 +1,150 @@
+// Renders every demo in React, Vue and Svelte and fails when they do not look the same.
+// Usage: node scripts/parity.mjs [slug…]   (needs a built docs site: pnpm build)
+import { mkdir, readdir, rm, writeFile } from 'node:fs/promises'
+import os from 'node:os'
+import path from 'node:path'
+import pixelmatch from 'pixelmatch'
+import { PNG } from 'pngjs'
+import { launch, open, serve } from './lib/browser.mjs'
+
+const root = path.resolve(import.meta.dirname, '..')
+const out = path.join(root, '.parity')
+const TOLERANCE = 40 // pixels: text antialiasing only
+
+// What to do before the second screenshot, for demos with something to open.
+const triggers = {
+  'alert-dialog': 'click',
+  dialog: 'click',
+  'dropdown-menu': 'click',
+  popover: 'click',
+  select: 'click',
+  sheet: 'click',
+  tooltip: 'hover',
+}
+
+const properties = [
+  'color', 'background-color', 'background-image', 'border-top-width', 'border-top-color', 'border-bottom-width', 'border-top-left-radius',
+  'box-shadow', 'font-size', 'font-weight', 'line-height', 'padding-top', 'padding-left', 'gap', 'opacity', 'outline-width', 'text-decoration-line',
+]
+
+const freeze = `
+  *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; caret-color: transparent !important; }
+  [data-segmented], [data-for]:not([data-preview]) { visibility: hidden !important; }
+`
+
+const readSlots = (page, properties) =>
+  page.evaluate((properties) => {
+    const visible = [...document.querySelectorAll('[data-slot]')].filter((element) => element.getClientRects().length)
+    return visible.map((element) => {
+      const style = getComputedStyle(element)
+      const box = element.getBoundingClientRect()
+      return {
+        slot: element.dataset.slot,
+        style: { width: box.width.toFixed(1), height: box.height.toFixed(1), ...Object.fromEntries(properties.map((name) => [name, style.getPropertyValue(name)])) },
+      }
+    })
+  }, properties)
+
+async function capture(browser, base, slug, fw) {
+  const errors = []
+  const page = await open(browser, `${base}/komponen/${slug}`, { fw, onError: (error) => errors.push(error) })
+  await page.addStyleTag({ content: freeze })
+  await page.mouse.move(0, 0)
+  const shots = {}
+  const shoot = async (state) => {
+    // Reka selects the text of an autofocused input, the others do not. That is behavior, not style.
+    await page.evaluate(() => document.activeElement?.setSelectionRange?.(0, 0))
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate((dark) => document.documentElement.classList.toggle('dark', dark), theme === 'dark')
+      shots[`${state}-${theme}`] = { png: PNG.sync.read(Buffer.from(await page.screenshot())), slots: await readSlots(page, properties) }
+    }
+  }
+  await shoot('closed')
+  if (triggers[slug]) {
+    const trigger = await page.$(`[data-for="${fw}"][data-preview] [data-slot$="trigger"]`)
+    if (!trigger) errors.push('no trigger found')
+    else {
+      await trigger[triggers[slug]]()
+      const opened = await page
+        .waitForFunction(() => [...document.querySelectorAll('[data-slot$="content"]')].some((e) => e.getClientRects().length), { timeout: 3000 })
+        .catch(() => null)
+      if (!opened) errors.push('did not open')
+      await new Promise((resolve) => setTimeout(resolve, 250))
+      await shoot('open')
+    }
+  }
+  await page.browserContext().close()
+  return { shots, errors }
+}
+
+function compareSlots(reference, other) {
+  const notes = new Set()
+  const group = (slots) => Map.groupBy(slots, (entry) => entry.slot)
+  const [a, b] = [group(reference), group(other)]
+  for (const [slot, entries] of a) {
+    const matches = b.get(slot)
+    if (!matches) continue // slot names are not identical upstream; the pixels decide
+    entries.slice(0, matches.length).forEach((entry, index) => {
+      for (const [name, value] of Object.entries(entry.style)) {
+        const found = matches[index].style[name]
+        if (found !== value) notes.add(`${slot} ${name}: ${value} → ${found}`)
+      }
+    })
+  }
+  return [...notes]
+}
+
+const only = process.argv.slice(2)
+const slugs = (await readdir(path.join(root, 'apps/docs/src/demos')))
+  .filter((file) => file.endsWith('.tsx'))
+  .map((file) => file.replace('.tsx', ''))
+  .filter((slug) => !only.length || only.includes(slug))
+const jobs = [...slugs]
+
+await rm(out, { recursive: true, force: true })
+await mkdir(out, { recursive: true })
+const site = await serve(path.join(root, 'apps/docs/dist'))
+const browser = await launch()
+let failures = 0
+let comparisons = 0
+
+async function run(slug) {
+  const results = await Promise.all(['react', 'vue', 'svelte'].map((fw) => capture(browser, site.url, slug, fw)))
+  const lines = []
+  results.forEach((result, index) => result.errors.forEach((error) => lines.push(`  ${['react', 'vue', 'svelte'][index]}: ${error}`)))
+  for (const [index, fw] of [[1, 'vue'], [2, 'svelte']]) {
+    for (const [state, { png, slots }] of Object.entries(results[0].shots)) {
+      const other = results[index].shots[state]
+      if (!other) continue
+      comparisons++
+      const diff = new PNG({ width: png.width, height: png.height })
+      const changed = pixelmatch(png.data, other.png.data, diff.data, png.width, png.height, { threshold: 0.1 })
+      if (changed <= TOLERANCE) continue
+      const name = `${slug}-${state}`
+      await Promise.all([
+        writeFile(path.join(out, `${name}-react.png`), PNG.sync.write(png)),
+        writeFile(path.join(out, `${name}-${fw}.png`), PNG.sync.write(other.png)),
+        writeFile(path.join(out, `${name}-${fw}-diff.png`), PNG.sync.write(diff)),
+      ])
+      lines.push(`  ${fw} (${state}): ${changed} pixels differ from React`, ...compareSlots(slots, other.slots).slice(0, 8).map((note) => `    ${note}`))
+    }
+  }
+  if (lines.length) {
+    failures++
+    console.log(`✗ ${slug}\n${lines.join('\n')}`)
+  }
+}
+
+const workers = Math.max(1, Math.min(4, Math.floor(os.availableParallelism() / 3)))
+await Promise.all(Array.from({ length: workers }, async () => {
+  for (let job = jobs.shift(); job; job = jobs.shift()) await run(job)
+}))
+await browser.close()
+site.close()
+
+console.log(
+  failures
+    ? `\n${failures} of ${slugs.length} demos differ. Screenshots are in .parity/`
+    : `✓ ${slugs.length} demos, ${comparisons} comparisons: Vue and Svelte match React in light and dark`,
+)
+process.exitCode = failures ? 1 : 0

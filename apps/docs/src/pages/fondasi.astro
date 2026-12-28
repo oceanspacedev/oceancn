@@ -1,0 +1,98 @@
+---
+import Base from "../layouts/Base.astro"
+
+const colors = [
+  {
+    title: "Permukaan",
+    note: "Dari halaman ke lapisan di atasnya.",
+    items: ["background", "card", "popover", "control", "elevated", "recessed", "accent", "fill"],
+  },
+  { title: "Teks", note: "Warna isi, dari paling kuat ke paling lemah.", items: ["foreground", "muted-foreground", "placeholder", "link"] },
+  { title: "Aksi", note: "Tombol, pilihan aktif dan fokus.", items: ["primary", "destructive", "contrast", "ring"] },
+  { title: "Garis", note: "Tepi kontrol dan pemisah.", items: ["border", "hairline"] },
+  {
+    title: "Status",
+    note: "-tint untuk latar, -text untuk tulisan di atasnya.",
+    items: ["info", "info-tint", "info-text", "success", "success-tint", "success-text", "warning", "warning-tint", "warning-text", "destructive-tint", "destructive-text"],
+  },
+]
+const type = [
+  { name: "text-xs", size: "12px", use: "Badge, tombol kecil", class: "text-xs" },
+  { name: "text-[13px]", size: "13px", use: "Petunjuk, tooltip, navigasi", class: "text-[13px]" },
+  { name: "text-sm", size: "14px", use: "Isi dan kontrol (standar)", class: "text-sm" },
+  { name: "text-base", size: "16px", use: "Judul kartu dan dialog", class: "text-base font-semibold" },
+  { name: "text-2xl", size: "24px", use: "Judul halaman", class: "text-2xl font-semibold tracking-tight" },
+]
+const radii = [
+  { name: "rounded-sm", px: "4px", use: "Checkbox", class: "rounded-sm" },
+  { name: "rounded-md", px: "6px", use: "Item menu", class: "rounded-md" },
+  { name: "rounded-lg", px: "8px", use: "Tombol, input, kartu", class: "rounded-lg" },
+  { name: "rounded-xl", px: "12px", use: "Dialog", class: "rounded-xl" },
+]
+---
+
+<Base title="Fondasi" description="Warna, tipografi dan radius Ocean UI.">
+  <div class="mx-auto grid grid-cols-1 max-w-5xl gap-12">
+    <header class="max-w-2xl">
+      <h1 class="text-2xl font-semibold tracking-tight">Fondasi</h1>
+      <p class="text-muted-foreground mt-1.5 text-base text-pretty">
+        Semua komponen memakai token ini. Ubah nilainya di <code class="font-mono text-sm">packages/styles/tokens.css</code>, dan
+        ketiga framework ikut berubah.
+      </p>
+    </header>
+
+    <section class="grid grid-cols-1 gap-6">
+      <h2 class="text-lg font-semibold">Warna</h2>
+      {
+        colors.map((group) => (
+          <div class="grid gap-3">
+            <div>
+              <h3 class="font-medium">{group.title}</h3>
+              <p class="text-muted-foreground text-[13px]">{group.note}</p>
+            </div>
+            <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              {group.items.map((name) => (
+                <li class="border-border bg-card overflow-hidden rounded-lg border">
+                  <div class="border-hairline h-14 border-b" style={`background: var(--${name})`} />
+                  <p class="px-3 py-2 font-mono text-xs">{name}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="grid grid-cols-1 gap-4">
+      <h2 class="text-lg font-semibold">Tipografi</h2>
+      <ul class="border-border bg-card divide-hairline divide-y rounded-lg border">
+        {
+          type.map((row) => (
+            <li class="flex flex-wrap items-baseline gap-x-6 gap-y-1 px-4 py-3">
+              <span class={`${row.class} min-w-0 flex-1 basis-56`}>{row.use}</span>
+              <span class="text-muted-foreground font-mono text-xs">{row.name}</span>
+              <span class="text-muted-foreground w-10 text-right text-xs tabular-nums">{row.size}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="grid grid-cols-1 gap-4">
+      <h2 class="text-lg font-semibold">Radius</h2>
+      <ul class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {
+          radii.map((radius) => (
+            <li class="grid gap-2">
+              <div class={`border-focus/30 bg-card h-16 border ${radius.class}`} />
+              <p class="font-mono text-xs">
+                {radius.name} · {radius.px}
+              </p>
+              <p class="text-muted-foreground text-[13px]">{radius.use}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Base>

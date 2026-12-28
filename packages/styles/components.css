@@ -1,0 +1,508 @@
+/* Component styles. EDIT THIS FILE to change how a component looks in React,
+ * Vue and Svelte at once, then run `pnpm build:style`.
+ *
+ * Each .cn-* class is a hook that exists in all three shadcn sources. The build
+ * inlines the @apply list into the component source, so this file is never
+ * shipped to the browser. Rules:
+ *
+ *   - A hook listed here replaces shadcn's own style for that hook completely.
+ *   - A hook not listed here falls back to upstream/react/style-nova.css.
+ *   - Use tokens from tokens.css, never raw colors.
+ *
+ * Kumo draws edges with a 1px ring. Here controls use a border instead, because
+ * shadcn's button groups and input groups collapse borders between neighbours.
+ */
+
+/* MARK: Accordion */
+.cn-accordion-item {
+  @apply border-hairline not-last:border-b;
+}
+.cn-accordion-trigger {
+  @apply rounded-md py-3 text-left text-sm font-medium cursor-pointer hover:no-underline hover:text-foreground/80 focus-visible:ring-2 focus-visible:ring-ring **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground;
+}
+.cn-accordion-content-inner {
+  @apply pt-0 pb-4 text-muted-foreground;
+}
+
+/* MARK: Alert (Kumo: Banner) */
+.cn-alert {
+  @apply grid gap-0.5 rounded-lg border-0 px-4 py-3 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-3 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4;
+}
+.cn-alert-variant-default {
+  @apply bg-info-tint text-info-text;
+}
+.cn-alert-variant-destructive {
+  @apply bg-destructive-tint text-destructive-text;
+}
+.cn-alert-title {
+  @apply leading-snug font-medium group-has-[>svg]/alert:col-start-2;
+}
+.cn-alert-description {
+  @apply text-sm text-current text-pretty [&_p:not(:last-child)]:mb-4;
+}
+
+/* MARK: Dialogs */
+.cn-dialog-overlay,
+.cn-alert-dialog-overlay {
+  @apply data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 bg-recessed/80 duration-150;
+}
+.cn-sheet-overlay,
+.cn-drawer-overlay {
+  @apply bg-recessed/80;
+}
+.cn-dialog-content {
+  @apply bg-card text-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-90 data-open:zoom-in-90 ring-border grid max-w-[calc(100%-2rem)] gap-4 rounded-xl p-6 text-sm shadow-lg ring-1 duration-150 sm:max-w-md;
+}
+.cn-dialog-close {
+  @apply absolute top-4 right-4;
+}
+.cn-dialog-header {
+  @apply gap-1.5;
+}
+.cn-dialog-title {
+  @apply text-base leading-6 font-semibold text-pretty;
+}
+.cn-dialog-description {
+  @apply text-muted-foreground *:[a]:text-link text-sm text-pretty *:[a]:underline *:[a]:underline-offset-3;
+}
+.cn-dialog-footer {
+  @apply mt-2 gap-2;
+}
+.cn-alert-dialog-content {
+  @apply bg-card text-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-90 data-open:zoom-in-90 ring-border gap-4 rounded-xl p-6 shadow-lg ring-1 duration-150 data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-md;
+}
+.cn-alert-dialog-title {
+  @apply text-base font-semibold sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2;
+}
+.cn-alert-dialog-footer {
+  @apply mt-2 gap-2;
+}
+
+/* MARK: Avatar */
+.cn-avatar-fallback {
+  @apply bg-fill text-foreground rounded-full font-medium;
+}
+
+/* MARK: Badge */
+.cn-badge {
+  @apply gap-1 rounded-full border border-transparent px-2 py-0.5 text-xs/4 font-medium transition-colors has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&>svg]:size-3!;
+}
+.cn-badge-variant-default {
+  @apply bg-contrast text-contrast-foreground [a]:hover:bg-contrast/85;
+}
+.cn-badge-variant-secondary {
+  @apply bg-recessed text-foreground dark:bg-fill [a]:hover:bg-fill;
+}
+.cn-badge-variant-outline {
+  @apply border-fill bg-card text-foreground [a]:hover:bg-accent;
+}
+.cn-badge-variant-destructive {
+  @apply bg-destructive-tint text-destructive-text [a]:hover:bg-destructive/20 focus-visible:ring-destructive/30;
+}
+.cn-badge-variant-ghost {
+  @apply hover:bg-accent hover:text-accent-foreground;
+}
+.cn-badge-variant-link {
+  @apply text-link underline-offset-[0.15em] hover:underline;
+}
+
+/* MARK: Breadcrumb */
+.cn-breadcrumb-list {
+  @apply text-muted-foreground gap-1.5 text-sm;
+}
+.cn-breadcrumb-page {
+  @apply text-foreground font-medium;
+}
+.cn-breadcrumb-separator {
+  @apply text-placeholder [&>svg]:size-3.5;
+}
+
+/* MARK: Button */
+.cn-button {
+  @apply cursor-pointer rounded-lg border border-transparent text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 [&_svg:not([class*='size-'])]:size-4;
+}
+.cn-button-variant-default {
+  @apply border-[color-mix(in_oklch,var(--primary),black_10%)] bg-primary bg-linear-to-b from-[color-mix(in_oklch,var(--primary),white_15%)] to-primary text-primary-foreground shadow-xs inset-shadow-[0_1px_0_0_color-mix(in_oklch,var(--primary),white_30%)] hover:from-[color-mix(in_oklch,var(--primary),white_30%)];
+}
+.cn-button-variant-destructive {
+  @apply border-[color-mix(in_oklch,var(--destructive),black_10%)] bg-destructive bg-linear-to-b from-[color-mix(in_oklch,var(--destructive),white_15%)] to-destructive text-destructive-foreground shadow-xs inset-shadow-[0_1px_0_0_color-mix(in_oklch,var(--destructive),white_30%)] hover:from-[color-mix(in_oklch,var(--destructive),white_30%)] focus-visible:ring-destructive;
+}
+.cn-button-variant-secondary {
+  @apply border-border bg-secondary bg-clip-padding text-secondary-foreground shadow-xs hover:bg-accent aria-expanded:bg-accent;
+}
+.cn-button-variant-outline {
+  @apply border-border bg-transparent bg-clip-padding text-foreground hover:border-focus/25 aria-expanded:border-focus/25;
+}
+.cn-button-variant-ghost {
+  @apply text-foreground hover:bg-accent aria-expanded:bg-accent;
+}
+.cn-button-variant-link {
+  @apply text-link underline decoration-current/35 underline-offset-[0.15em] hover:decoration-current;
+}
+.cn-button-size-xs {
+  @apply h-5 gap-1 rounded-sm px-1.5 text-xs has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 [&_svg:not([class*='size-'])]:size-3;
+}
+.cn-button-size-sm {
+  @apply h-6.5 gap-1 rounded-md px-2 text-xs has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5;
+}
+.cn-button-size-default {
+  @apply h-9 gap-1.5 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5;
+}
+.cn-button-size-lg {
+  @apply h-10 gap-2 px-4 has-data-[icon=inline-end]:pr-3.5 has-data-[icon=inline-start]:pl-3.5;
+}
+.cn-button-size-icon-xs {
+  @apply size-5 rounded-sm [&_svg:not([class*='size-'])]:size-3;
+}
+.cn-button-size-icon-sm {
+  @apply size-6.5 rounded-md [&_svg:not([class*='size-'])]:size-3.5;
+}
+.cn-button-size-icon {
+  @apply size-9;
+}
+.cn-button-size-icon-lg {
+  @apply size-10;
+}
+.cn-button-group-text {
+  @apply bg-elevated border-border text-muted-foreground gap-2 rounded-lg border px-3 text-sm font-medium [&_svg:not([class*='size-'])]:size-4;
+}
+
+/* MARK: Calendar */
+.cn-calendar {
+  @apply p-3 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(8)];
+}
+
+/* MARK: Card (Kumo: LayerCard) */
+.cn-card {
+  @apply ring-border bg-card text-card-foreground gap-(--card-spacing) overflow-hidden rounded-lg py-(--card-spacing) text-sm shadow-xs ring-1 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-lg *:[img:last-child]:rounded-b-lg;
+}
+.cn-card-header {
+  @apply gap-1 rounded-t-lg px-(--card-spacing) [.border-b]:pb-(--card-spacing);
+}
+.cn-card-title {
+  @apply text-base leading-snug font-semibold group-data-[size=sm]/card:text-sm;
+}
+.cn-card-footer {
+  @apply bg-elevated border-hairline rounded-b-lg border-t p-(--card-spacing);
+}
+
+/* MARK: Checkbox */
+.cn-checkbox {
+  @apply border-fill bg-card flex size-4 cursor-pointer items-center justify-center rounded-sm border transition-colors hover:border-focus/30 focus-visible:ring-2 focus-visible:ring-ring data-checked:border-contrast data-checked:bg-contrast data-checked:text-contrast-foreground data-indeterminate:border-contrast data-indeterminate:bg-contrast data-indeterminate:text-contrast-foreground aria-invalid:border-destructive group-has-disabled/field:opacity-50 dark:not-aria-invalid:not-aria-checked:border-border;
+}
+.cn-checkbox-indicator {
+  @apply [&>svg]:size-3;
+}
+
+/* MARK: Command (Kumo: CommandPalette) */
+.cn-command {
+  @apply bg-card text-foreground rounded-lg! p-0;
+}
+.cn-command-dialog {
+  @apply rounded-xl! p-0;
+}
+.cn-command-input-wrapper {
+  @apply border-hairline border-b p-0;
+}
+.cn-command-input-group {
+  @apply h-11! rounded-none! border-0! bg-transparent! px-1 shadow-none! ring-0!;
+}
+.cn-command-input-icon {
+  @apply text-muted-foreground size-4 shrink-0;
+}
+.cn-command-list {
+  @apply no-scrollbar max-h-80 scroll-py-2 p-1 outline-none;
+}
+.cn-command-group {
+  @apply text-foreground **:[[cmdk-group-heading]]:text-muted-foreground overflow-hidden p-1 **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-semibold;
+}
+.cn-command-separator {
+  @apply bg-hairline -mx-1 h-px;
+}
+.cn-command-item {
+  @apply data-selected:bg-fill data-selected:text-foreground relative flex cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 text-sm outline-hidden select-none [&_svg:not([class*='size-'])]:size-4;
+}
+
+/* MARK: Menus */
+.cn-dropdown-menu-content,
+.cn-context-menu-content,
+.cn-menubar-content,
+.cn-select-content {
+  @apply data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 ring-border bg-popover text-popover-foreground min-w-36 rounded-lg shadow-lg ring-1 duration-150;
+}
+.cn-dropdown-menu-content,
+.cn-context-menu-content,
+.cn-menubar-content {
+  @apply p-1.5;
+}
+.cn-dropdown-menu-sub-content,
+.cn-context-menu-sub-content,
+.cn-menubar-sub-content {
+  @apply data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 ring-border bg-popover text-popover-foreground min-w-36 rounded-lg border-0 p-1.5 shadow-lg ring-1 duration-150;
+}
+.cn-dropdown-menu-item,
+.cn-context-menu-item,
+.cn-menubar-item {
+  @apply gap-2 rounded-md px-2 py-1.5 text-sm focus:bg-accent focus:text-accent-foreground data-inset:pl-8 data-[variant=destructive]:text-destructive-text data-[variant=destructive]:focus:bg-destructive/5 data-[variant=destructive]:focus:text-destructive-text data-[variant=destructive]:*:[svg]:text-destructive-text dark:data-[variant=destructive]:focus:bg-destructive/15 [&_svg:not([class*='size-'])]:size-4;
+}
+.cn-dropdown-menu-checkbox-item,
+.cn-dropdown-menu-radio-item,
+.cn-context-menu-checkbox-item,
+.cn-context-menu-radio-item {
+  @apply gap-2 rounded-md py-1.5 pr-8 pl-2 text-sm focus:bg-accent focus:text-accent-foreground data-inset:pl-8 [&_svg:not([class*='size-'])]:size-4;
+}
+.cn-menubar-checkbox-item,
+.cn-menubar-radio-item {
+  @apply gap-2 rounded-md py-1.5 pr-2 pl-8 text-sm focus:bg-accent focus:text-accent-foreground data-disabled:opacity-50 data-inset:pl-8 [&_svg:not([class*='size-'])]:size-4;
+}
+.cn-menubar-checkbox-item-indicator,
+.cn-menubar-radio-item-indicator {
+  @apply left-2 size-4 [&_svg:not([class*='size-'])]:size-4;
+}
+.cn-dropdown-menu-sub-trigger,
+.cn-context-menu-sub-trigger,
+.cn-menubar-sub-trigger {
+  @apply gap-2 rounded-md px-2 py-1.5 text-sm focus:bg-accent focus:text-accent-foreground data-inset:pl-8 data-open:bg-accent data-open:text-accent-foreground [&_svg:not([class*='size-'])]:size-4;
+}
+.cn-dropdown-menu-label,
+.cn-context-menu-label,
+.cn-menubar-label {
+  @apply text-foreground px-2 py-1.5 text-sm font-semibold data-inset:pl-8;
+}
+.cn-dropdown-menu-separator,
+.cn-context-menu-separator,
+.cn-menubar-separator {
+  @apply bg-hairline -mx-1 my-1 h-px;
+}
+.cn-dropdown-menu-shortcut,
+.cn-context-menu-shortcut,
+.cn-menubar-shortcut {
+  @apply text-muted-foreground ml-auto text-xs tracking-widest;
+}
+.cn-menubar {
+  @apply bg-recessed border-hairline h-9 gap-0.5 rounded-lg border p-0.5 shadow-xs;
+}
+.cn-menubar-trigger {
+  @apply hover:bg-accent aria-expanded:bg-card h-full rounded-md px-2.5 py-0 text-sm font-medium aria-expanded:shadow-xs;
+}
+
+/* MARK: Empty */
+.cn-empty {
+  @apply border-fill bg-control gap-6 rounded-xl border border-solid px-10 py-16;
+}
+.cn-empty-media-icon {
+  @apply bg-recessed text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-lg [&_svg:not([class*='size-'])]:size-5;
+}
+.cn-empty-title {
+  @apply text-base font-semibold;
+}
+.cn-empty-description {
+  @apply text-sm text-muted-foreground text-balance;
+}
+
+/* MARK: Field */
+.cn-field-label {
+  @apply gap-2 text-sm leading-snug font-medium group-data-[disabled=true]/field:opacity-50 has-data-checked:border-focus/25 has-data-checked:bg-accent has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:not-has-data-checked:hover:bg-elevated has-[>[data-slot=field]]:has-[:focus-visible]:ring-2 has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring *:data-[slot=field]:p-3;
+}
+.cn-field-description {
+  @apply text-muted-foreground text-left text-[13px] leading-snug [[data-variant=legend]+&]:-mt-1.5;
+}
+.cn-field-error {
+  @apply text-destructive-text text-[13px] leading-snug;
+}
+.cn-field {
+  @apply gap-2;
+}
+
+/* MARK: Text inputs */
+.cn-input {
+  @apply bg-control border-border placeholder:text-placeholder h-9 rounded-lg border bg-clip-padding px-3 py-1 text-sm transition-colors file:h-7 file:text-sm file:font-medium focus-visible:border-focus/50 focus-visible:ring-[0.5px] focus-visible:ring-focus/50 disabled:bg-control disabled:text-placeholder aria-invalid:border-destructive aria-invalid:ring-destructive/50 md:text-sm;
+}
+.cn-textarea {
+  @apply bg-control border-border placeholder:text-placeholder rounded-lg border bg-clip-padding px-3 py-2 text-sm transition-colors focus-visible:border-focus/50 focus-visible:ring-[0.5px] focus-visible:ring-focus/50 disabled:bg-control disabled:text-placeholder aria-invalid:border-destructive aria-invalid:ring-destructive/50 md:text-sm;
+}
+.cn-native-select {
+  @apply bg-control border-border h-9 w-full min-w-0 cursor-pointer appearance-none rounded-lg border bg-clip-padding py-1 pr-8 pl-3 text-sm transition-colors select-none focus-visible:border-focus/50 focus-visible:ring-[0.5px] focus-visible:ring-focus/50 aria-invalid:border-destructive aria-invalid:ring-destructive/50 data-[size=sm]:h-6.5 data-[size=sm]:rounded-md data-[size=sm]:pl-2 data-[size=sm]:text-xs;
+}
+.cn-input-group {
+  @apply bg-control border-border h-9 rounded-lg border bg-clip-padding transition-colors in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-disabled:opacity-50 has-[[data-slot=input-group-control]:focus-visible]:border-focus/50 has-[[data-slot=input-group-control]:focus-visible]:ring-[0.5px] has-[[data-slot=input-group-control]:focus-visible]:ring-focus/50 has-[[data-slot][aria-invalid=true]]:border-destructive has-[[data-slot][aria-invalid=true]]:ring-destructive/50 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5;
+}
+
+/* MARK: Item */
+.cn-item-variant-outline {
+  @apply border-border bg-card;
+}
+.cn-item-variant-muted {
+  @apply bg-elevated border-transparent;
+}
+
+/* MARK: Kbd */
+.cn-kbd {
+  @apply bg-control border-border text-muted-foreground h-5 w-fit min-w-5 gap-1 rounded-sm border px-1 font-sans text-xs font-medium [&_svg:not([class*='size-'])]:size-3;
+}
+
+/* MARK: Label */
+.cn-label {
+  @apply gap-2 text-sm leading-5 font-medium group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50;
+}
+
+/* MARK: Popovers */
+.cn-popover-content {
+  @apply bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-90 data-open:zoom-in-90 ring-border flex flex-col gap-3 rounded-lg px-4 py-3 text-sm shadow-md ring-1 duration-150;
+}
+.cn-hover-card-content {
+  @apply bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-90 data-open:zoom-in-90 ring-border w-64 rounded-lg px-4 py-3 text-sm shadow-md ring-1 duration-150;
+}
+.cn-tooltip-content {
+  @apply data-open:animate-in data-open:fade-in-0 data-open:zoom-in-90 data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-90 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-90 bg-popover text-popover-foreground ring-border inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[13px] shadow-md ring-1 duration-150 has-data-[slot=kbd]:pr-1.5;
+}
+.cn-tooltip-arrow {
+  /* Important: Reka sets display: block inline. */
+  @apply hidden!;
+}
+
+/* MARK: Progress (Kumo: Meter) */
+.cn-progress,
+.cn-progress-track {
+  @apply bg-fill h-2 rounded-full;
+}
+.cn-progress-indicator {
+  @apply bg-primary rounded-full duration-300 ease-out;
+}
+
+/* MARK: Radio Group */
+.cn-radio-group-item {
+  @apply border-fill bg-card flex size-4 cursor-pointer rounded-full transition-colors hover:border-focus/30 focus-visible:ring-2 focus-visible:ring-ring data-checked:border-contrast data-checked:bg-contrast data-checked:text-contrast-foreground aria-invalid:border-destructive dark:not-aria-invalid:not-aria-checked:border-border;
+}
+.cn-radio-group-indicator {
+  @apply absolute inset-0 flex items-center justify-center;
+}
+.cn-radio-group-indicator-icon {
+  @apply bg-contrast-foreground absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full;
+}
+
+/* MARK: Select */
+.cn-select-trigger {
+  @apply bg-control border-border data-placeholder:text-placeholder cursor-pointer gap-1.5 rounded-lg border bg-clip-padding py-0 pr-2.5 pl-3 text-sm font-normal shadow-xs transition-colors select-none focus-visible:border-focus/50 focus-visible:ring-[0.5px] focus-visible:ring-focus/50 aria-invalid:border-destructive aria-invalid:ring-destructive/50 data-[size=default]:h-9 data-[size=sm]:h-6.5 data-[size=sm]:rounded-md data-[size=sm]:px-2 data-[size=sm]:text-xs *:data-[slot=select-value]:flex *:data-[slot=select-value]:gap-1.5 [&_svg:not([class*='size-'])]:size-4;
+}
+.cn-select-group {
+  @apply scroll-my-1.5 p-1.5;
+}
+.cn-select-label {
+  @apply text-muted-foreground px-2 py-1.5 text-[13px] font-semibold;
+}
+.cn-select-item {
+  @apply cursor-pointer gap-2 rounded-md py-1.5 pr-8 pl-2 text-sm focus:bg-accent focus:text-accent-foreground [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2;
+}
+.cn-select-separator {
+  @apply bg-hairline my-1 h-px;
+}
+
+/* MARK: Sheet and Drawer */
+.cn-sheet-content {
+  @apply bg-card text-foreground border-border fixed z-50 flex flex-col gap-4 bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm;
+}
+.cn-sheet-close {
+  @apply absolute top-4 right-4;
+}
+.cn-sheet-header {
+  @apply gap-1.5 p-6 pb-0;
+}
+.cn-sheet-footer {
+  @apply gap-2 p-6;
+}
+.cn-sheet-title,
+.cn-drawer-title {
+  @apply text-foreground text-base font-semibold;
+}
+
+/* MARK: Sidebar */
+.cn-sidebar-menu {
+  @apply gap-px;
+}
+.cn-sidebar-group-label {
+  @apply text-muted-foreground ring-sidebar-ring h-8 rounded-md px-3 text-[13px] font-medium transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4;
+}
+.cn-sidebar-menu-button {
+  @apply ring-sidebar-ring cursor-pointer gap-2.5 rounded-lg px-3 py-0 text-left text-[13px] font-medium transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-open:hover:bg-sidebar-accent;
+}
+.cn-sidebar-menu-button-size-default {
+  @apply h-8.5 text-[13px];
+}
+
+/* MARK: Skeleton */
+.cn-skeleton {
+  @apply bg-fill rounded-md;
+}
+
+/* MARK: Slider */
+.cn-slider-track {
+  @apply bg-fill rounded-full data-horizontal:h-2 data-horizontal:w-full data-vertical:h-full data-vertical:w-2;
+}
+.cn-slider-thumb {
+  @apply relative size-4.5 cursor-grab rounded-full border-0 bg-white shadow-[0_0_1px_0.5px_oklch(0%_0_0/0.16),0_1px_2px_oklch(0%_0_0/0.16)] transition-shadow after:absolute after:-inset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden active:cursor-grabbing;
+}
+
+/* MARK: Switch */
+.cn-switch {
+  @apply shrink-0 cursor-pointer rounded-[5px] border-0 ring-1 transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-ring supports-[corner-shape:squircle]:rounded-[10px] supports-[corner-shape:squircle]:[corner-shape:squircle] data-checked:bg-primary data-checked:ring-[color-mix(in_oklch,var(--primary),black_10%)] data-unchecked:bg-fill data-unchecked:ring-focus/15 dark:data-checked:ring-[color-mix(in_oklch,var(--primary),white_15%)] dark:data-unchecked:bg-[color-mix(in_oklch,var(--fill),white_15%)] dark:data-unchecked:ring-[color-mix(in_oklch,var(--fill),white_24%)] aria-invalid:ring-destructive data-[size=default]:h-4.5 data-[size=default]:w-9 data-[size=sm]:h-4 data-[size=sm]:w-8;
+}
+.cn-switch-thumb {
+  @apply rounded-[5px] bg-white shadow-[0_0_1px_0.5px_oklch(0%_0_0/0.12),0_1px_2px_oklch(0%_0_0/0.08)] duration-150 ease-out supports-[corner-shape:squircle]:rounded-[10px] supports-[corner-shape:squircle]:[corner-shape:squircle] data-checked:translate-x-full data-unchecked:translate-x-0 dark:data-checked:bg-[color-mix(in_oklch,var(--primary),white_60%)] dark:data-unchecked:bg-card group-data-[size=default]/switch:size-4.5 group-data-[size=sm]/switch:size-4;
+}
+
+/* MARK: Table */
+.cn-table-header {
+  @apply [&_tr]:border-fill bg-card [&_tr]:border-b [&_tr]:hover:bg-transparent;
+}
+.cn-table-row {
+  @apply border-hairline border-b transition-colors hover:bg-elevated data-[state=selected]:bg-accent;
+}
+.cn-table-head {
+  @apply text-foreground h-11 px-3 text-left align-middle font-semibold whitespace-nowrap [&:has([role=checkbox])]:pr-0;
+}
+.cn-table-cell {
+  @apply p-3 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0;
+}
+.cn-table-footer {
+  @apply bg-elevated border-hairline border-t font-medium [&>tr]:last:border-b-0;
+}
+
+/* MARK: Tabs */
+.cn-tabs {
+  @apply gap-4;
+}
+.cn-tabs-list {
+  @apply rounded-lg p-0 group-data-horizontal/tabs:h-9 data-[variant=line]:rounded-none;
+}
+.cn-tabs-list-variant-default {
+  @apply bg-recessed ring-hairline/70 ring-1;
+}
+.cn-tabs-list-variant-line {
+  @apply border-hairline gap-4 border-b bg-transparent;
+}
+.cn-tabs-trigger {
+  @apply text-muted-foreground dark:text-muted-foreground h-full cursor-pointer gap-1.5 rounded-lg border-0 px-2.5 py-0 text-sm font-medium transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none data-active:text-foreground dark:data-active:text-foreground group-data-[variant=default]/tabs-list:data-active:bg-card group-data-[variant=default]/tabs-list:data-active:ring-border group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=default]/tabs-list:data-active:ring-1 group-data-[variant=line]/tabs-list:rounded-sm group-data-[variant=line]/tabs-list:px-0.5 group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg:not([class*='size-'])]:size-4;
+}
+
+/* MARK: Toast */
+.cn-toast {
+  @apply rounded-xl! border-border! bg-popover! text-popover-foreground! shadow-lg!;
+}
+
+/* MARK: Toggle */
+.cn-toggle {
+  @apply cursor-pointer gap-1 rounded-lg text-sm font-medium transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-fill data-[state=on]:bg-fill [&_svg:not([class*='size-'])]:size-4;
+}
+.cn-toggle-variant-outline {
+  @apply border-border bg-control border bg-clip-padding shadow-xs hover:bg-accent;
+}
+.cn-toggle-size-sm {
+  @apply h-6.5 min-w-6.5 rounded-md px-2 text-xs [&_svg:not([class*='size-'])]:size-3.5;
+}
+.cn-toggle-size-default {
+  @apply h-9 min-w-9 px-2.5;
+}
+.cn-toggle-size-lg {
+  @apply h-10 min-w-10 px-3;
+}

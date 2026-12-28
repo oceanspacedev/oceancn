@@ -1,0 +1,36 @@
+{
+  "name": "@oceanui/vue",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./lib/utils": "./src/lib/utils.ts",
+    "./*": "./src/ui/*/index.ts"
+  },
+  "scripts": {
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@internationalized/date": "^3.12.2",
+    "@phosphor-icons/vue": "^2.2.1",
+    "@unovis/ts": "^1.6.7",
+    "@unovis/vue": "^1.6.7",
+    "@vueuse/core": "^14.4.0",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "embla-carousel-vue": "^8.6.0",
+    "reka-ui": "^2.10.5",
+    "shiki": "^4.4.3",
+    "vue-input-otp": "^0.4.0",
+    "vue-sonner": "^2.0.9"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "embla-carousel": "^8.6.0",
+    "typescript": "^5.9.3",
+    "vue": "^3.5.40",
+    "vue-tsc": "^3.3.9"
+  }
+}

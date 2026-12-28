@@ -1,0 +1,26 @@
+<script setup lang="ts">
+import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount } from "@oceanui/vue/avatar"
+</script>
+
+<template>
+  <div class="flex items-center gap-6">
+    <Avatar size="sm">
+      <AvatarFallback>RA</AvatarFallback>
+    </Avatar>
+    <Avatar>
+      <AvatarFallback>BS</AvatarFallback>
+    </Avatar>
+    <Avatar size="lg">
+      <AvatarFallback>DW</AvatarFallback>
+    </Avatar>
+    <AvatarGroup>
+      <Avatar>
+        <AvatarFallback>RA</AvatarFallback>
+      </Avatar>
+      <Avatar>
+        <AvatarFallback>BS</AvatarFallback>
+      </Avatar>
+      <AvatarGroupCount>+4</AvatarGroupCount>
+    </AvatarGroup>
+  </div>
+</template>

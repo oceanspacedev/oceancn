@@ -1,0 +1,66 @@
+---
+import { Code } from "astro:components"
+import Command from "../components/Command.astro"
+import { documented } from "../data/components"
+import Base from "../layouts/Base.astro"
+import { addCommand, frameworks, registry } from "../lib/frameworks"
+
+const others = Object.keys(registry.frameworks.react).filter((name) => !documented.some((entry) => entry.slug === name))
+const usage = {
+  react: `import { Button } from "@/components/ui/button"\n\nexport function Simpan() {\n  return <Button>Simpan</Button>\n}`,
+  vue: `<script setup lang="ts">\nimport { Button } from "@/components/ui/button"\n</script>\n\n<template>\n  <Button>Simpan</Button>\n</template>`,
+  svelte: `<script lang="ts">\n  import { Button } from "$lib/components/ui/button/index.js"\n</script>\n\n<Button>Simpan</Button>`,
+}
+---
+
+<Base title="Mulai" description="Memasang Ocean UI di proyek React, Vue atau Svelte.">
+  <div class="mx-auto grid grid-cols-1 max-w-3xl gap-8">
+    <header>
+      <h1 class="text-2xl font-semibold tracking-tight">Mulai</h1>
+      <p class="text-muted-foreground mt-1.5 text-base text-pretty">
+        Ocean UI dipasang lewat CLI shadcn yang sudah ada. Kode komponennya masuk ke proyek Anda dan bisa diubah.
+      </p>
+    </header>
+    {
+      frameworks.map((framework) => (
+        <div data-for={framework.id} class="grid grid-cols-1 gap-8">
+          <h2 data-for-label class="border-hairline border-t pt-6 text-lg font-semibold">
+            {framework.label}
+          </h2>
+          <section class="grid grid-cols-1 gap-3">
+            <h3 class="text-base font-semibold">1. Siapkan shadcn</h3>
+            <p class="text-muted-foreground">
+              Jalankan di proyek {framework.label} yang sudah memakai Tailwind CSS 4. Lewati langkah ini kalau proyeknya sudah
+              punya <code class="font-mono text-[13px]">components.json</code>.
+            </p>
+            <Command code={`npx ${framework.cli} ${framework.init}`} />
+          </section>
+          <section class="grid grid-cols-1 gap-3">
+            <h3 class="text-base font-semibold">2. Pasang tema</h3>
+            <p class="text-muted-foreground">Mengganti warna, radius dan font bawaan dengan milik Ocean UI.</p>
+            <Command code={addCommand(framework, "theme")} />
+          </section>
+          <section class="grid grid-cols-1 gap-3">
+            <h3 class="text-base font-semibold">3. Tambahkan komponen</h3>
+            <Command code={addCommand(framework, "button")} />
+            <div class="border-fill bg-card min-w-0 overflow-hidden rounded-lg border">
+              <Code
+                code={usage[framework.id]}
+                lang={framework.lang}
+                themes={{ light: "github-light", dark: "github-dark" }}
+                defaultColor={false}
+              />
+            </div>
+          </section>
+        </div>
+      ))
+    }
+    <section class="border-hairline grid grid-cols-1 gap-3 border-t pt-6">
+      <h2 class="text-base font-semibold">Tersedia, belum ada contohnya</h2>
+      <p class="text-muted-foreground">Komponen ini bisa dipasang dengan cara yang sama.</p>
+      <ul class="flex flex-wrap gap-2">
+        {others.map((name) => <li class="bg-recessed rounded-md px-2 py-0.5 font-mono text-[13px]">{name}</li>)}
+      </ul>
+    </section>
+  </div>
+</Base>

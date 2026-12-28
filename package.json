@@ -1,0 +1,26 @@
+{
+  "name": "oceanui-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.6.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "sync": "node scripts/sync-upstream.mjs",
+    "build:style": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs && pnpm --filter @oceanui/docs build",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "test": "node --test scripts/*.test.mjs",
+    "test:parity": "node scripts/parity.mjs",
+    "check": "node scripts/build.mjs --check && pnpm test && pnpm typecheck"
+  },
+  "devDependencies": {
+    "cn": "0.5.2",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "postcss": "^8.5.35",
+    "puppeteer-core": "^24.43.1"
+  }
+}

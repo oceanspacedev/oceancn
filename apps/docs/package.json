@@ -1,0 +1,39 @@
+{
+  "name": "@oceanui/docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "tsc --noEmit -p tsconfig.react.json && vue-tsc --noEmit -p tsconfig.vue.json && svelte-check --tsconfig tsconfig.svelte.json --threshold error --output human"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.0.1",
+    "@astrojs/svelte": "9.0.1",
+    "@astrojs/vue": "7.0.1",
+    "@fontsource-variable/inter": "^5.0.0",
+    "@oceanui/react": "workspace:*",
+    "@oceanui/styles": "workspace:*",
+    "@oceanui/svelte": "workspace:*",
+    "@oceanui/vue": "workspace:*",
+    "@phosphor-icons/react": "^2.1.10",
+    "@phosphor-icons/vue": "^2.2.1",
+    "@tailwindcss/vite": "^4.3.0",
+    "astro": "7.2.10",
+    "phosphor-svelte": "^3.0.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "svelte": "^5.43.6",
+    "tailwindcss": "^4.3.0",
+    "vue": "^3.5.40"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "svelte-check": "^4.0.0",
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.3.9"
+  }
+}

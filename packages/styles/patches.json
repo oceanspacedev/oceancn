@@ -1,0 +1,107 @@
+[
+  {
+    "component": "tabs",
+    "why": "The active state is styled in components.css. shadcn hardcodes it outside the cn-tabs-trigger hook.",
+    "find": "data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground",
+    "replace": "data-active:text-foreground"
+  },
+  {
+    "component": "tabs",
+    "why": "Kumo underlines the active line tab in the brand color, on the list's own border.",
+    "find": "after:absolute after:bg-foreground after:opacity-0",
+    "replace": "after:absolute after:bg-primary after:opacity-0"
+  },
+  {
+    "component": "tabs",
+    "why": "Same as above: position of the underline.",
+    "find": "group-data-horizontal/tabs:after:bottom-[-5px]",
+    "replace": "group-data-horizontal/tabs:after:-bottom-px"
+  },
+  {
+    "component": "separator",
+    "why": "shadcn has no style hook on the separator. Kumo uses the lighter hairline.",
+    "find": "shrink-0 bg-border",
+    "replace": "shrink-0 bg-hairline"
+  },
+  {
+    "component": "select",
+    "frameworks": [
+      "react"
+    ],
+    "why": "Kumo opens the list below the trigger. It is also the only position all three primitives support.",
+    "find": "alignItemWithTrigger = true",
+    "replace": "alignItemWithTrigger = false"
+  },
+  {
+    "component": "select",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Kumo opens the list below the trigger. It is also the only position all three primitives support.",
+    "find": "position: \"item-aligned\"",
+    "replace": "position: \"popper\""
+  },
+  {
+    "component": "toggle-group",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Same default spacing as React. Without an orientation, Reka omits the attribute that rounds the outer corners.",
+    "find": "spacing: 0,",
+    "replace": "spacing: 2,\n  orientation: \"horizontal\","
+  },
+  {
+    "component": "toggle-group",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "Same default spacing as React.",
+    "find": "spacing = 0,",
+    "replace": "spacing = 2,"
+  },
+  {
+    "component": "tooltip",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Same distance as React. shadcn counts on the arrow for it, and we hide the arrow.",
+    "find": "sideOffset: 0,",
+    "replace": "sideOffset: 4,"
+  },
+  {
+    "component": "tooltip",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "Same distance as React. shadcn counts on the arrow for it, and we hide the arrow.",
+    "find": "sideOffset = 0,",
+    "replace": "sideOffset = 4,"
+  },
+  {
+    "component": "scroll-area",
+    "frameworks": [
+      "react"
+    ],
+    "why": "Unused import. New Vite projects reject it (noUnusedLocals).",
+    "find": "import * as React from \"react\"\n",
+    "replace": ""
+  },
+  {
+    "component": "carousel",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Only used through ref=\"carouselRef\", which vue-tsc does not count. New Vite projects reject unused variables.",
+    "find": "const { carouselRef, orientation } = useCarousel()\n",
+    "replace": "const { carouselRef, orientation } = useCarousel()\nvoid carouselRef // read by ref=\"carouselRef\" below\n"
+  },
+  {
+    "component": "chart",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Unused variable. New Vite projects reject it (noUnusedLocals).",
+    "find": "Object.entries(config.value).map(([key, value]) => {\n  return {\n    key: props.nameKey || key,\n    itemConfig: config.value[key],",
+    "replace": "Object.entries(config.value).map(([key]) => {\n  return {\n    key: props.nameKey || key,\n    itemConfig: config.value[key],"
+  }
+]

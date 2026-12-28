@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "type": "registry:ui",
+  "title": "Switch",
+  "dependencies": [
+    "@vueuse/core",
+    "reka-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "ui/switch/index.ts",
+      "type": "registry:ui",
+      "content": "export { default as Switch } from \"./Switch.vue\"\n"
+    },
+    {
+      "path": "ui/switch/Switch.vue",
+      "type": "registry:ui",
+      "content": "<script setup lang=\"ts\">\nimport type { SwitchRootEmits, SwitchRootProps } from \"reka-ui\"\nimport type { HTMLAttributes } from \"vue\"\nimport { reactiveOmit } from \"@vueuse/core\"\nimport { cn } from \"@/lib/utils\"\nimport {\n  SwitchRoot,\n  SwitchThumb,\n  useForwardPropsEmits,\n} from \"reka-ui\"\n\nconst props = withDefaults(defineProps<SwitchRootProps & {\n  class?: HTMLAttributes[\"class\"]\n  size?: \"sm\" | \"default\"\n}>(), {\n  size: \"default\",\n})\n\nconst emits = defineEmits<SwitchRootEmits>()\n\nconst delegatedProps = reactiveOmit(props, \"class\", \"size\")\n\nconst forwarded = useForwardPropsEmits(delegatedProps, emits)\n</script>\n\n<template>\n  <SwitchRoot\n    v-slot=\"slotProps\"\n    data-slot=\"switch\"\n    :data-size=\"size\"\n    v-bind=\"forwarded\"\n    :class=\"cn(\n      'peer group/switch relative inline-flex items-center outline-none after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50 shrink-0 cursor-pointer rounded-[5px] border-0 ring-1 transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-ring supports-[corner-shape:squircle]:rounded-[10px] supports-[corner-shape:squircle]:[corner-shape:squircle] data-checked:bg-primary data-checked:ring-[color-mix(in_oklch,var(--primary),black_10%)] data-unchecked:bg-fill data-unchecked:ring-focus/15 dark:data-checked:ring-[color-mix(in_oklch,var(--primary),white_15%)] dark:data-unchecked:bg-[color-mix(in_oklch,var(--fill),white_15%)] dark:data-unchecked:ring-[color-mix(in_oklch,var(--fill),white_24%)] aria-invalid:ring-destructive data-[size=default]:h-4.5 data-[size=default]:w-9 data-[size=sm]:h-4 data-[size=sm]:w-8',\n      props.class,\n    )\"\n  >\n    <SwitchThumb\n      data-slot=\"switch-thumb\"\n      class=\"pointer-events-none block ring-0 transition-transform rounded-[5px] bg-white shadow-[0_0_1px_0.5px_oklch(0%_0_0/0.12),0_1px_2px_oklch(0%_0_0/0.08)] duration-150 ease-out supports-[corner-shape:squircle]:rounded-[10px] supports-[corner-shape:squircle]:[corner-shape:squircle] data-checked:translate-x-full data-unchecked:translate-x-0 dark:data-checked:bg-[color-mix(in_oklch,var(--primary),white_60%)] dark:data-unchecked:bg-card group-data-[size=default]/switch:size-4.5 group-data-[size=sm]/switch:size-4\"\n    >\n      <slot name=\"thumb\" v-bind=\"slotProps\" />\n    </SwitchThumb>\n  </SwitchRoot>\n</template>\n"
+    }
+  ]
+}

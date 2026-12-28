@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "type": "registry:ui",
+  "title": "Spinner",
+  "dependencies": [
+    "@phosphor-icons/vue@^2.2.1"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "ui/spinner/index.ts",
+      "type": "registry:ui",
+      "content": "export { default as Spinner } from \"./Spinner.vue\"\n"
+    },
+    {
+      "path": "ui/spinner/Spinner.vue",
+      "type": "registry:ui",
+      "content": "<script setup lang=\"ts\">\nimport type { HTMLAttributes } from \"vue\"\nimport { cn } from \"@/lib/utils\"\nimport { PhSpinnerGap } from \"@phosphor-icons/vue\"\n\nconst props = defineProps<{\n  class?: HTMLAttributes[\"class\"]\n}>()\n</script>\n\n<template>\n  <PhSpinnerGap role=\"status\" aria-label=\"Loading\" :class=\"cn('size-4 animate-spin', props.class)\" />\n</template>\n"
+    }
+  ]
+}

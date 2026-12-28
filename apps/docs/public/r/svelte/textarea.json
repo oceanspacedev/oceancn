@@ -1,0 +1,20 @@
+{
+  "$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+  "name": "textarea",
+  "type": "registry:ui",
+  "title": "Textarea",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "target": "textarea/index.ts",
+      "type": "registry:ui",
+      "content": "import Root from \"./textarea.svelte\";\n\nexport {\n\tRoot,\n\t//\n\tRoot as Textarea,\n};\n"
+    },
+    {
+      "target": "textarea/textarea.svelte",
+      "type": "registry:ui",
+      "content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef, type WithoutChildren } from \"$UTILS$.js\";\n\timport type { HTMLTextareaAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tvalue = $bindable(),\n\t\tclass: className,\n\t\t\"data-slot\": dataSlot = \"textarea\",\n\t\t...restProps\n\t}: WithoutChildren<WithElementRef<HTMLTextareaAttributes>> = $props();\n</script>\n\n<textarea\n\tbind:this={ref}\n\tdata-slot={dataSlot}\n\tclass={cn(\n\t\t\"flex field-sizing-content min-h-16 w-full outline-none disabled:cursor-not-allowed disabled:opacity-50 bg-control border-border placeholder:text-placeholder rounded-lg border bg-clip-padding px-3 py-2 text-sm transition-colors focus-visible:border-focus/50 focus-visible:ring-[0.5px] focus-visible:ring-focus/50 disabled:bg-control disabled:text-placeholder aria-invalid:border-destructive aria-invalid:ring-destructive/50 md:text-sm\",\n\t\tclassName\n\t)}\n\tbind:value\n\t{...restProps}></textarea>\n"
+    }
+  ]
+}

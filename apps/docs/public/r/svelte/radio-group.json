@@ -1,0 +1,28 @@
+{
+  "$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+  "name": "radio-group",
+  "type": "registry:ui",
+  "title": "Radio Group",
+  "dependencies": [
+    "bits-ui",
+    "phosphor-svelte@^3.0.1"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "target": "radio-group/index.ts",
+      "type": "registry:ui",
+      "content": "import Item from \"./radio-group-item.svelte\";\nimport Root from \"./radio-group.svelte\";\n\nexport {\n\tRoot,\n\tItem,\n\t//\n\tRoot as RadioGroup,\n\tItem as RadioGroupItem,\n};\n"
+    },
+    {
+      "target": "radio-group/radio-group-item.svelte",
+      "type": "registry:ui",
+      "content": "<script lang=\"ts\">\n\timport { RadioGroup as RadioGroupPrimitive } from \"bits-ui\";\n\timport CircleIcon from \"phosphor-svelte/lib/CircleIcon\";\n\timport { cn, type WithoutChildrenOrChild } from \"$UTILS$.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\t...restProps\n\t}: WithoutChildrenOrChild<RadioGroupPrimitive.ItemProps> = $props();\n</script>\n\n<RadioGroupPrimitive.Item\n\tbind:ref\n\tdata-slot=\"radio-group-item\"\n\tclass={cn(\n\t\t\"group/radio-group-item peer relative aspect-square shrink-0 border outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50 border-fill bg-card flex size-4 cursor-pointer rounded-full transition-colors hover:border-focus/30 focus-visible:ring-2 focus-visible:ring-ring data-checked:border-contrast data-checked:bg-contrast data-checked:text-contrast-foreground aria-invalid:border-destructive dark:not-aria-invalid:not-aria-checked:border-border\",\n\t\tclassName\n\t)}\n\t{...restProps}\n>\n\t{#snippet children({ checked })}\n\t\t<div data-slot=\"radio-group-indicator\" class=\"absolute inset-0 flex items-center justify-center\">\n\t\t\t{#if checked}\n\t\t\t\t<CircleIcon class=\"bg-contrast-foreground absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full\" />\n\t\t\t{/if}\n\t\t</div>\n\t{/snippet}\n</RadioGroupPrimitive.Item>\n"
+    },
+    {
+      "target": "radio-group/radio-group.svelte",
+      "type": "registry:ui",
+      "content": "<script lang=\"ts\">\n\timport { RadioGroup as RadioGroupPrimitive } from \"bits-ui\";\n\timport { cn } from \"$UTILS$.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tvalue = $bindable(\"\"),\n\t\t...restProps\n\t}: RadioGroupPrimitive.RootProps = $props();\n</script>\n\n<RadioGroupPrimitive.Root\n\tbind:ref\n\tbind:value\n\tdata-slot=\"radio-group\"\n\tclass={cn(\"grid gap-2 w-full\", className)}\n\t{...restProps}\n/>\n"
+    }
+  ]
+}

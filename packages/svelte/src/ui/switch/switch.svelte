@@ -1,0 +1,34 @@
+<script lang="ts">
+	import { Switch as SwitchPrimitive } from "bits-ui";
+	import { cn, type WithoutChildrenOrChild } from "../../lib/utils.js";
+
+	let {
+		ref = $bindable(null),
+		class: className,
+		checked = $bindable(false),
+		size = "default",
+		...restProps
+	}: WithoutChildrenOrChild<SwitchPrimitive.RootProps> & {
+		size?: "sm" | "default";
+	} = $props();
+</script>
+
+<SwitchPrimitive.Root
+	bind:ref
+	bind:checked
+	data-slot="switch"
+	data-size={size}
+	class={cn(
+		"peer group/switch relative inline-flex items-center outline-none after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50 shrink-0 cursor-pointer rounded-[5px] border-0 ring-1 transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-ring supports-[corner-shape:squircle]:rounded-[10px] supports-[corner-shape:squircle]:[corner-shape:squircle] data-checked:bg-primary data-checked:ring-[color-mix(in_oklch,var(--primary),black_10%)] data-unchecked:bg-fill data-unchecked:ring-focus/15 dark:data-checked:ring-[color-mix(in_oklch,var(--primary),white_15%)] dark:data-unchecked:bg-[color-mix(in_oklch,var(--fill),white_15%)] dark:data-unchecked:ring-[color-mix(in_oklch,var(--fill),white_24%)] aria-invalid:ring-destructive data-[size=default]:h-4.5 data-[size=default]:w-9 data-[size=sm]:h-4 data-[size=sm]:w-8",
+		className
+	)}
+	{...restProps}
+>
+	<SwitchPrimitive.Thumb
+		data-slot="switch-thumb"
+		class={cn(
+			"pointer-events-none block ring-0 transition-transform rounded-[5px] bg-white shadow-[0_0_1px_0.5px_oklch(0%_0_0/0.12),0_1px_2px_oklch(0%_0_0/0.08)] duration-150 ease-out supports-[corner-shape:squircle]:rounded-[10px] supports-[corner-shape:squircle]:[corner-shape:squircle] data-checked:translate-x-full data-unchecked:translate-x-0 dark:data-checked:bg-[color-mix(in_oklch,var(--primary),white_60%)] dark:data-unchecked:bg-card group-data-[size=default]/switch:size-4.5 group-data-[size=sm]/switch:size-4",
+			"rtl:data-[state=checked]:translate-x-[calc(-100%)]"
+		)}
+	/>
+</SwitchPrimitive.Root>

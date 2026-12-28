@@ -1,0 +1,21 @@
+import type { VariantProps } from "class-variance-authority"
+import { cva } from "class-variance-authority"
+
+export { default as Alert } from "./Alert.vue"
+export { default as AlertAction } from "./AlertAction.vue"
+export { default as AlertDescription } from "./AlertDescription.vue"
+export { default as AlertTitle } from "./AlertTitle.vue"
+
+export const alertVariants = cva("group/alert relative w-full grid gap-0.5 rounded-lg border-0 px-4 py-3 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-3 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*=size-])]:size-4", {
+  variants: {
+    variant: {
+      default: "bg-info-tint text-info-text",
+      destructive: "bg-destructive-tint text-destructive-text",
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+})
+
+export type AlertVariants = VariantProps<typeof alertVariants>

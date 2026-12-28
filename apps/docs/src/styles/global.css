@@ -1,0 +1,39 @@
+@import "tailwindcss" source(none);
+@import "@fontsource-variable/inter";
+@import "@oceanui/styles";
+
+@source "../**/*.{astro,ts,tsx,vue,svelte}";
+@source "../../../../packages/{react,vue,svelte}/src/**/*.{ts,tsx,vue,svelte}";
+
+/* Which framework's previews and code are visible. Set on <html> before paint. */
+html[data-fw="react"] [data-for]:not([data-for="react"]),
+html[data-fw="vue"] [data-for]:not([data-for="vue"]),
+html[data-fw="svelte"] [data-for]:not([data-for="svelte"]) {
+  display: none;
+}
+
+html:not([data-fw="all"]) [data-for-label] {
+  display: none;
+}
+
+html[data-fw="all"] [data-preview] + [data-preview] {
+  border-top: 1px solid var(--hairline);
+}
+
+.astro-code {
+  overflow-x: auto;
+  padding: 1rem;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.astro-code,
+.astro-code span {
+  color: var(--shiki-light);
+  background-color: transparent;
+}
+
+.dark .astro-code,
+.dark .astro-code span {
+  color: var(--shiki-dark);
+}

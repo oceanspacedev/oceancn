@@ -1,0 +1,55 @@
+---
+import { Code } from "astro:components"
+import Command from "../../components/Command.astro"
+import Preview from "../../components/Preview.astro"
+import { documented, type Entry } from "../../data/components"
+import Base from "../../layouts/Base.astro"
+import { addCommand, demoSource, frameworks } from "../../lib/frameworks"
+
+export const getStaticPaths = () => documented.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }))
+
+const { entry } = Astro.props as { entry: Entry }
+---
+
+<Base title={entry.name} description={entry.description}>
+  <div class="mx-auto grid grid-cols-1 max-w-5xl gap-8">
+    <header>
+      <h1 class="text-2xl font-semibold tracking-tight">{entry.name}</h1>
+      <p class="text-muted-foreground mt-1.5 text-base">{entry.description}</p>
+    </header>
+
+    <section aria-label="Contoh" class="border-border bg-background overflow-hidden rounded-lg border">
+      <Preview slug={entry.slug} />
+    </section>
+
+    <section class="grid grid-cols-1 gap-3">
+      <h2 class="text-base font-semibold">Pasang</h2>
+      {
+        frameworks.map((framework) => (
+          <div data-for={framework.id}>
+            <Command code={addCommand(framework, entry.slug)} />
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="grid grid-cols-1 gap-3">
+      <h2 class="text-base font-semibold">Kode</h2>
+      {
+        frameworks.map((framework) => (
+          <div data-for={framework.id} class="border-fill bg-card min-w-0 overflow-hidden rounded-lg border">
+            <p data-for-label class="border-hairline text-muted-foreground border-b px-4 py-2 text-[13px] font-medium">
+              {framework.label}
+            </p>
+            <Code
+              code={demoSource(framework, entry.slug)}
+              lang={framework.lang}
+              themes={{ light: "github-light", dark: "github-dark" }}
+              defaultColor={false}
+            />
+          </div>
+        ))
+      }
+    </section>
+  </div>
+</Base>

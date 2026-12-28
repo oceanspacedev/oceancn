@@ -1,0 +1,61 @@
+---
+import Preview from "../components/Preview.astro"
+import { documented, groups } from "../data/components"
+import Base from "../layouts/Base.astro"
+import { registry } from "../lib/frameworks"
+
+const total = Object.keys(registry.frameworks.react).length
+const shown = ["button", "field", "card", "table", "tabs", "alert"].map(
+  (slug) => documented.find((entry) => entry.slug === slug)!,
+)
+---
+
+<Base title="Ocean UI" description="Satu style guide untuk React, Vue dan Svelte.">
+  <div class="mx-auto grid grid-cols-1 max-w-5xl gap-10">
+    <header class="max-w-2xl">
+      <h1 class="text-3xl font-semibold tracking-tight text-balance">Satu style guide untuk React, Vue dan Svelte</h1>
+      <p class="text-muted-foreground mt-3 text-base text-pretty">
+        {total} komponen shadcn dengan gaya Kumo. Tampilannya berasal dari satu file, jadi tombol di React, Vue dan Svelte
+        selalu sama. Pilih framework di atas, atau <strong class="text-foreground font-medium">Bandingkan</strong> untuk melihat
+        ketiganya sekaligus.
+      </p>
+    </header>
+
+    {
+      shown.map((entry) => (
+        <section class="grid grid-cols-1 gap-3">
+          <h2 class="text-base font-semibold">
+            <a href={`/komponen/${entry.slug}`} class="hover:text-link underline-offset-4 hover:underline">
+              {entry.name}
+            </a>
+          </h2>
+          <div class="border-border overflow-hidden rounded-lg border">
+            <Preview slug={entry.slug} />
+          </div>
+        </section>
+      ))
+    }
+
+    <section class="grid grid-cols-1 gap-5">
+      <h2 class="text-base font-semibold">Semua contoh</h2>
+      <div class="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          groups.map((group) => (
+            <div>
+              <h3 class="text-muted-foreground text-[13px] font-medium">{group.title}</h3>
+              <ul class="mt-1.5 grid gap-1">
+                {group.items.map((item) => (
+                  <li>
+                    <a href={`/komponen/${item.slug}`} class="hover:text-link underline-offset-4 hover:underline">
+                      {item.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</Base>

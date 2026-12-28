@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "dependencies": [
+    "@vueuse/core",
+    "class-variance-authority",
+    "reka-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "ui/badge/Badge.vue",
+      "type": "registry:ui",
+      "content": "<script setup lang=\"ts\">\nimport type { PrimitiveProps } from \"reka-ui\"\nimport type { HTMLAttributes } from \"vue\"\nimport type { BadgeVariants } from \".\"\nimport { reactiveOmit } from \"@vueuse/core\"\nimport { cn } from \"@/lib/utils\"\nimport { Primitive } from \"reka-ui\"\nimport { badgeVariants } from \".\"\n\nconst props = defineProps<PrimitiveProps & {\n  variant?: BadgeVariants[\"variant\"]\n  class?: HTMLAttributes[\"class\"]\n}>()\n\nconst delegatedProps = reactiveOmit(props, \"class\")\n</script>\n\n<template>\n  <Primitive\n    data-slot=\"badge\"\n    :data-variant=\"variant\"\n    :class=\"cn(badgeVariants({ variant }), props.class)\"\n    v-bind=\"delegatedProps\"\n  >\n    <slot />\n  </Primitive>\n</template>\n"
+    },
+    {
+      "path": "ui/badge/index.ts",
+      "type": "registry:ui",
+      "content": "import type { VariantProps } from \"class-variance-authority\"\nimport { cva } from \"class-variance-authority\"\n\nexport { default as Badge } from \"./Badge.vue\"\n\nexport const badgeVariants = cva(\n  \"group/badge inline-flex w-fit shrink-0 items-center justify-center overflow-hidden whitespace-nowrap focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none gap-1 rounded-full border border-transparent px-2 py-0.5 text-xs/4 font-medium transition-colors has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&>svg]:size-3!\",\n  {\n    variants: {\n      variant: {\n        default: \"bg-contrast text-contrast-foreground [a]:hover:bg-contrast/85\",\n        secondary: \"bg-recessed text-foreground dark:bg-fill [a]:hover:bg-fill\",\n        destructive: \"bg-destructive-tint text-destructive-text [a]:hover:bg-destructive/20 focus-visible:ring-destructive/30\",\n        outline: \"border-fill bg-card text-foreground [a]:hover:bg-accent\",\n        ghost: \"hover:bg-accent hover:text-accent-foreground\",\n        link: \"text-link underline-offset-[0.15em] hover:underline\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n    },\n  },\n)\nexport type BadgeVariants = VariantProps<typeof badgeVariants>\n"
+    }
+  ]
+}

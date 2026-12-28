@@ -1,0 +1,38 @@
+{
+  "name": "@oceanui/svelte",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./lib/utils": "./src/lib/utils.ts",
+    "./*": {
+      "types": "./src/ui/*/index.ts",
+      "svelte": "./src/ui/*/index.ts",
+      "default": "./src/ui/*/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "svelte-check --threshold error --output human"
+  },
+  "dependencies": {
+    "@internationalized/date": "^3.12.0",
+    "bits-ui": "^2.20.0",
+    "cn": "^0.5.2",
+    "embla-carousel-svelte": "^8.6.0",
+    "layerchart": "^2.0.0",
+    "mode-watcher": "^1.1.0",
+    "paneforge": "^1.0.2",
+    "phosphor-svelte": "^3.0.1",
+    "svelte-sonner": "^1.2.0",
+    "tailwind-variants": "^3.3.0",
+    "vaul-svelte": "1.0.0-next.7"
+  },
+  "peerDependencies": {
+    "svelte": "^5.0.0"
+  },
+  "devDependencies": {
+    "svelte": "^5.43.6",
+    "svelte-check": "^4.0.0",
+    "typescript": "^5.9.3"
+  }
+}

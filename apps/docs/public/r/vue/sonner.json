@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sonner",
+  "type": "registry:ui",
+  "title": "Sonner",
+  "dependencies": [
+    "@phosphor-icons/vue@^2.2.1",
+    "@vueuse/core",
+    "vue-sonner"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "ui/sonner/index.ts",
+      "type": "registry:ui",
+      "content": "export { default as Toaster } from \"./Sonner.vue\"\n"
+    },
+    {
+      "path": "ui/sonner/Sonner.vue",
+      "type": "registry:ui",
+      "content": "<script lang=\"ts\" setup>\nimport type { ToasterProps } from \"vue-sonner\"\nimport { reactiveOmit } from \"@vueuse/core\"\nimport { cn } from \"@/lib/utils\"\nimport { Toaster as Sonner } from \"vue-sonner\"\nimport { PhCheckCircle, PhInfo, PhSpinnerGap, PhWarning, PhXCircle, PhX } from \"@phosphor-icons/vue\"\n\nconst props = defineProps<ToasterProps>()\nconst delegatedProps = reactiveOmit(props, \"class\", \"toastOptions\")\n</script>\n\n<template>\n  <Sonner\n    :class=\"cn('toaster group', props.class)\"\n    :style=\"{\n      '--normal-bg': 'var(--popover)',\n      '--normal-text': 'var(--popover-foreground)',\n      '--normal-border': 'var(--border)',\n      '--border-radius': 'var(--radius)',\n      '--gray2': 'hsl(var(--popover) / 0.9)',\n      '--gray3': 'var(--border)',\n      '--gray4': 'var(--border)',\n      '--gray5': 'var(--border)',\n      '--gray12': 'var(--popover-foreground)',\n    }\"\n    :toast-options=\"props.toastOptions ?? {\n      classes: {\n        toast: 'rounded-xl! border-border! bg-popover! text-popover-foreground! shadow-lg!',\n      },\n    }\"\n    v-bind=\"delegatedProps\"\n  >\n    <template #success-icon>\n      <PhCheckCircle class=\"size-4\" />\n    </template>\n    <template #info-icon>\n      <PhInfo class=\"size-4\" />\n    </template>\n    <template #warning-icon>\n      <PhWarning class=\"size-4\" />\n    </template>\n    <template #error-icon>\n      <PhXCircle class=\"size-4\" />\n    </template>\n    <template #loading-icon>\n      <div>\n        <PhSpinnerGap class=\"size-4 animate-spin\" />\n      </div>\n    </template>\n    <template #close-icon>\n      <PhX class=\"size-4\" />\n    </template>\n  </Sonner>\n</template>\n"
+    }
+  ]
+}

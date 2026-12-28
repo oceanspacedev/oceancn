@@ -1,0 +1,7 @@
+/* Import after tailwindcss:
+ *   @import "tailwindcss";
+ *   @import "@oceanui/styles";
+ */
+@import "tw-animate-css";
+@import "./base.css";
+@import "./tokens.css";
