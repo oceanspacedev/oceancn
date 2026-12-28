@@ -1,11 +1,142 @@
 ---
+import { buttonVariants } from "@oceanui/react/button"
+import { documented } from "../data/components"
 import Base from "../layouts/Base.astro"
 import { link } from "../lib/frameworks"
-import { NotFound } from "../site/not-found"
+
+const names = Object.fromEntries(documented.map(({ slug, name }) => [slug, name]))
 ---
 
 <Base title="Halaman tidak ditemukan" description="Halaman ini tidak ada di situs Ocean UI.">
-  <div class="flex min-h-[calc(100dvh-3rem)] items-center justify-center px-4 py-10">
-    <NotFound home={link("/")} />
+  <div class="flex min-h-[calc(100dvh-3rem)] flex-col">
+    <div class="px-4 pt-12 sm:px-8 sm:pt-16 lg:px-12">
+      <h1 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Halaman tidak ditemukan</h1>
+      <p class="mt-3 max-w-2xl text-base text-pretty">
+        <span data-address class="wrap-anywhere">Alamat ini tidak ada di situs Ocean UI.</span>{" "}
+        <span data-guess data-names={JSON.stringify(names)} data-base={link("/komponen/")} hidden>
+          Mungkin maksud Anda <a class="text-link underline underline-offset-4"></a>?
+        </span>
+      </p>
+      <div class="mt-6 flex flex-wrap gap-2.5">
+        <button type="button" data-open-search class={buttonVariants()}>Cari komponen</button>
+        <a href={link("/")} class={buttonVariants({ variant: "secondary" })}>Ke beranda</a>
+      </div>
+    </div>
+    <div class="sea" aria-hidden="true">
+      <div class="wave back"></div>
+      <p class="number">404</p>
+      <div class="wave front"></div>
+    </div>
   </div>
 </Base>
+
+<style>
+  .sea {
+    position: relative;
+    flex: 1;
+    min-height: 20rem;
+    margin-top: 2rem;
+    overflow: hidden;
+  }
+
+  .number {
+    position: absolute;
+    bottom: calc(36% - 40px - 0.3em); /* the water reaches a third of the way up */
+    left: 50%;
+    font-size: min(50vw, 46dvh);
+    font-weight: 700;
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    translate: -50% 0;
+    animation: float 7s ease-in-out infinite alternate;
+  }
+
+  /* One wave is 1200px wide and its ends meet, so moving it by its own width goes on without a seam. */
+  .wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: calc(100% + 1200px);
+    background: var(--primary);
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80'%3E%3Cpath d='M0 70C110 70 190 10 300 10S490 70 600 70 790 10 900 10 1090 70 1200 70V80H0Z'/%3E%3C/svg%3E")
+        0 0 / 1200px 80px repeat-x,
+      linear-gradient(#000 0 0) 0 79px / 100% 100% no-repeat;
+    animation: drift 18s linear infinite;
+  }
+
+  .back {
+    height: 50%;
+    opacity: 0.35;
+    animation-duration: 28s;
+    animation-direction: reverse;
+  }
+
+  .front {
+    height: 36%;
+    background: linear-gradient(var(--primary), color-mix(in oklch, var(--primary), black 45%));
+    opacity: 0.9;
+  }
+
+  @media (min-width: 64rem) {
+    .number {
+      font-size: min(33vw, 46dvh);
+    }
+  }
+
+  @keyframes drift {
+    to {
+      transform: translateX(-1200px);
+    }
+  }
+
+  @keyframes float {
+    from {
+      transform: translateY(6%) rotate(-1.5deg);
+    }
+    to {
+      transform: translateY(1%) rotate(1deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .number,
+    .wave {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  /** How many letters to change to get from one word to the other. */
+  function distance(a: string, b: string) {
+    let row = [...Array(b.length + 1).keys()]
+    for (let i = 1; i <= a.length; i++) {
+      const next = [i]
+      for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + Number(a[i - 1] !== b[j - 1]))
+      row = next
+    }
+    return row[b.length]
+  }
+
+  let path = location.pathname
+  try {
+    path = decodeURI(path)
+  } catch {} // not a valid address, so shown as it is
+  document.querySelector("[data-address]")!.textContent = `Tidak ada apa-apa di ${path}.`
+
+  const guess = document.querySelector<HTMLElement>("[data-guess]")!
+  const names: Record<string, string> = JSON.parse(guess.dataset.names!)
+  const typed = path.replace(/\/$/, "").split("/").pop()!.toLowerCase()
+  // "buton" is a slip of the finger, and "number-field" has the name of a component in it.
+  const close = Object.keys(names)
+    .map((slug) => ({ slug, away: distance(typed, slug) }))
+    .filter(({ slug, away }) => away <= Math.max(1, typed.length / 4) || `-${typed}-`.includes(`-${slug}-`))
+    .sort((a, b) => a.away - b.away)[0]
+  if (close) {
+    const target = guess.querySelector("a")!
+    target.href = guess.dataset.base + close.slug
+    target.textContent = names[close.slug]
+    guess.hidden = false
+  }
+</script>
