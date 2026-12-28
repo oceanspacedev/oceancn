@@ -1,12 +1,12 @@
-import { Avatar, AvatarFallback } from "@oceanui/react/avatar"
-import { Bubble, BubbleContent, BubbleGroup } from "@oceanui/react/bubble"
+import { Avatar, AvatarFallback } from "@oceancn/react/avatar"
+import { Bubble, BubbleContent, BubbleGroup } from "@oceancn/react/bubble"
 import {
   Message,
   MessageAvatar,
   MessageContent,
   MessageFooter,
   MessageHeader,
-} from "@oceanui/react/message"
+} from "@oceancn/react/message"
 
 export default function MessageDemo() {
   return (

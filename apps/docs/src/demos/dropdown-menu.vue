@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PhCopy, PhPencilSimple, PhTrash } from "@phosphor-icons/vue"
-import { Button } from "@oceanui/vue/button"
+import { Button } from "@oceancn/vue/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,7 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
-} from "@oceanui/vue/dropdown-menu"
+} from "@oceancn/vue/dropdown-menu"
 </script>
 
 <template>

@@ -3,10 +3,10 @@ import type { DateValue } from "@internationalized/date"
 import { getLocalTimeZone } from "@internationalized/date"
 import { ref, shallowRef } from "vue"
 import { PhCalendarBlank } from "@phosphor-icons/vue"
-import { Button } from "@oceanui/vue/button"
-import { Calendar } from "@oceanui/vue/calendar"
-import { Label } from "@oceanui/vue/label"
-import { Popover, PopoverContent, PopoverTrigger } from "@oceanui/vue/popover"
+import { Button } from "@oceancn/vue/button"
+import { Calendar } from "@oceancn/vue/calendar"
+import { Label } from "@oceancn/vue/label"
+import { Popover, PopoverContent, PopoverTrigger } from "@oceancn/vue/popover"
 
 const format = new Intl.DateTimeFormat("id-ID", { dateStyle: "long" })
 const open = ref(false)

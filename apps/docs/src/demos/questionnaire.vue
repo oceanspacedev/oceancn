@@ -14,7 +14,7 @@ import {
   QuestionnaireSkip,
   QuestionnaireSubmit,
   QuestionnaireTitle,
-} from "@oceanui/vue/questionnaire"
+} from "@oceancn/vue/questionnaire"
 
 const items = [
   { name: "tujuan", required: true, choices: [{ value: "penjualan" }, { value: "stok" }, { value: "keuangan" }] },

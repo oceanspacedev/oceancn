@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Slider } from "@oceanui/vue/slider"
+import { Slider } from "@oceancn/vue/slider"
 </script>
 
 <template>

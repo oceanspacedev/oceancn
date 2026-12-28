@@ -6,7 +6,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@oceanui/react/breadcrumb"
+} from "@oceancn/react/breadcrumb"
 
 export default function Contoh() {
   return (

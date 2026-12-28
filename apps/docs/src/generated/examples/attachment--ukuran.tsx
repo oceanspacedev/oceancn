@@ -5,7 +5,7 @@ import {
   AttachmentDescription,
   AttachmentMedia,
   AttachmentTitle,
-} from "@oceanui/react/attachment"
+} from "@oceancn/react/attachment"
 
 export default function Contoh() {
   return (

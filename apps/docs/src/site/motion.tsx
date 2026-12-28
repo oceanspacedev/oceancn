@@ -1,12 +1,12 @@
 /** Four things to try on the foundations page, one for each way components move. */
 import type { ReactNode } from "react"
 import { CopyIcon, PencilSimpleIcon, TrashIcon } from "@phosphor-icons/react"
-import { Button } from "@oceanui/react/button"
-import { Checkbox } from "@oceanui/react/checkbox"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@oceanui/react/dropdown-menu"
-import { Label } from "@oceanui/react/label"
-import { Switch } from "@oceanui/react/switch"
-import { Tabs, TabsList, TabsTrigger } from "@oceanui/react/tabs"
+import { Button } from "@oceancn/react/button"
+import { Checkbox } from "@oceancn/react/checkbox"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@oceancn/react/dropdown-menu"
+import { Label } from "@oceancn/react/label"
+import { Switch } from "@oceancn/react/switch"
+import { Tabs, TabsList, TabsTrigger } from "@oceancn/react/tabs"
 
 function Tile({ title, time, note, children }: { title: string; time: string; note: string; children: ReactNode }) {
   return (

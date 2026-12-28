@@ -7,7 +7,7 @@
     PaginationLink,
     PaginationNext,
     PaginationPrevious,
-  } from "@oceanui/svelte/pagination"
+  } from "@oceancn/svelte/pagination"
 </script>
 
 <Pagination count={100} perPage={10} siblingCount={1} page={5}>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Field, FieldContent, FieldDescription, FieldLabel } from "@oceanui/vue/field"
-import { Switch } from "@oceanui/vue/switch"
+import { Field, FieldContent, FieldDescription, FieldLabel } from "@oceancn/vue/field"
+import { Switch } from "@oceancn/vue/switch"
 </script>
 
 <template>

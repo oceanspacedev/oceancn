@@ -1,5 +1,5 @@
-import { Label } from "@oceanui/react/label"
-import { Switch } from "@oceanui/react/switch"
+import { Label } from "@oceancn/react/label"
+import { Switch } from "@oceancn/react/switch"
 
 export default function SwitchDemo() {
   return (

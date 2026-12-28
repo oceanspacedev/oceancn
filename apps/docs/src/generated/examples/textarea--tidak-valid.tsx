@@ -1,4 +1,4 @@
-import { Textarea } from "@oceanui/react/textarea"
+import { Textarea } from "@oceancn/react/textarea"
 
 export default function Contoh() {
   return (

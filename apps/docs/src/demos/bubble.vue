@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from "@oceanui/vue/bubble"
+import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from "@oceancn/vue/bubble"
 </script>
 
 <template>

@@ -1,6 +1,6 @@
 {
-  "name": "oceanui",
-  "registryUrl": "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r",
+  "name": "oceancn",
+  "registryUrl": "https://raw.githubusercontent.com/oceanspacedev/oceancn/main/apps/docs/public/r",
   "exclude": [
     "form",
     "number-field",

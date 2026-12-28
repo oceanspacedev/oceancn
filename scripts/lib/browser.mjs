@@ -50,8 +50,8 @@ export async function open(browser, url, { theme = 'light', fw = 'all', width = 
     page.on('response', (response) => response.status() >= 400 && onError(`${response.status()}: ${response.url()}`))
   }
   await page.evaluateOnNewDocument((theme, fw) => {
-    localStorage.setItem('oceanui-theme', theme)
-    localStorage.setItem('oceanui-fw', fw)
+    localStorage.setItem('oceancn-theme', theme)
+    localStorage.setItem('oceancn-fw', fw)
   }, theme, fw)
   await page.goto(url, { waitUntil: 'load' })
   // Demos hydrate when they scroll into view.

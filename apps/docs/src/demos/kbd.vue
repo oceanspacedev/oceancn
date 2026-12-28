@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Button } from "@oceanui/vue/button"
-import { Kbd, KbdGroup } from "@oceanui/vue/kbd"
+import { Button } from "@oceancn/vue/button"
+import { Kbd, KbdGroup } from "@oceancn/vue/kbd"
 </script>
 
 <template>

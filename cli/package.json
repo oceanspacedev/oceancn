@@ -1,7 +1,7 @@
 {
-  "name": "@oceanspace/ui",
+  "name": "oceancn",
   "version": "0.1.0",
-  "description": "Komponen shadcn bergaya Kumo untuk React, Vue dan Svelte. Memasang komponen Ocean UI ke proyek Anda.",
+  "description": "Komponen shadcn bergaya Kumo untuk React, Vue dan Svelte. Memasang komponen oceancn/ui ke proyek Anda.",
   "keywords": [
     "shadcn",
     "react",
@@ -11,23 +11,20 @@
     "components",
     "ui"
   ],
-  "homepage": "https://github.com/oceanspacedev/oceanui#readme",
-  "bugs": "https://github.com/oceanspacedev/oceanui/issues",
+  "homepage": "https://github.com/oceanspacedev/oceancn#readme",
+  "bugs": "https://github.com/oceanspacedev/oceancn/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/oceanspacedev/oceanui.git",
+    "url": "git+https://github.com/oceanspacedev/oceancn.git",
     "directory": "cli"
   },
   "type": "module",
   "bin": {
-    "oceanui": "oceanui.mjs"
+    "oceancn": "oceancn.mjs"
   },
   "files": [
-    "oceanui.mjs"
+    "oceancn.mjs"
   ],
-  "publishConfig": {
-    "access": "public"
-  },
   "engines": {
     "node": ">=22.12.0"
   }

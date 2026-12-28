@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button } from "@oceanui/vue/button"
+import { Button } from "@oceancn/vue/button"
 import {
   Card,
   CardContent,
@@ -7,7 +7,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@oceanui/vue/card"
+} from "@oceancn/vue/card"
 </script>
 
 <template>

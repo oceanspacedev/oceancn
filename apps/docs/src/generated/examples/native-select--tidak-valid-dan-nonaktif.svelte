@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { NativeSelect, NativeSelectOption } from "@oceanui/svelte/native-select"
+  import { NativeSelect, NativeSelectOption } from "@oceancn/svelte/native-select"
 </script>
 
 <div class="grid w-full max-w-xs gap-3">

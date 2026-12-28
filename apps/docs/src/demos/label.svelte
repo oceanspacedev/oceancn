@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Checkbox } from "@oceanui/svelte/checkbox"
-  import { Input } from "@oceanui/svelte/input"
-  import { Label } from "@oceanui/svelte/label"
+  import { Checkbox } from "@oceancn/svelte/checkbox"
+  import { Input } from "@oceancn/svelte/input"
+  import { Label } from "@oceancn/svelte/label"
 </script>
 
 <div class="grid w-full max-w-xs gap-4">

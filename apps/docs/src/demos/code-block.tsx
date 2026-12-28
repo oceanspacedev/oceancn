@@ -7,8 +7,8 @@ import {
   CodeBlockHeader,
   CodeBlockLine,
   CodeBlockTitle,
-} from "@oceanui/react/code-block"
-import { useHighlightedCode } from "@oceanui/react/hooks/use-highlighted-code"
+} from "@oceancn/react/code-block"
+import { useHighlightedCode } from "@oceancn/react/hooks/use-highlighted-code"
 
 const code = `export async function kirimFaktur(id: string) {
   const faktur = await db.faktur.cari(id)

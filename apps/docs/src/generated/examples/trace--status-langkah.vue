@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PhCheck, PhPencilSimple, PhWarningCircle } from "@phosphor-icons/vue"
-import { Trace, TraceIcon, TraceLine, TraceTitle } from "@oceanui/vue/trace"
+import { Trace, TraceIcon, TraceLine, TraceTitle } from "@oceancn/vue/trace"
 </script>
 
 <template>

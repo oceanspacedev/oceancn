@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { Label } from "@oceanui/svelte/label"
+  import { Label } from "@oceancn/svelte/label"
   import {
     NativeSelect,
     NativeSelectOptGroup,
     NativeSelectOption,
-  } from "@oceanui/svelte/native-select"
+  } from "@oceancn/svelte/native-select"
 </script>
 
 <div class="grid w-full max-w-xs gap-2">

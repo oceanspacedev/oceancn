@@ -1,5 +1,5 @@
-import { Badge } from "@oceanui/react/badge"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@oceanui/react/table"
+import { Badge } from "@oceancn/react/badge"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@oceancn/react/table"
 
 export default function TableDemo() {
   return (

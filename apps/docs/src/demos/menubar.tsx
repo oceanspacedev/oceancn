@@ -14,7 +14,7 @@ import {
   MenubarSubContent,
   MenubarSubTrigger,
   MenubarTrigger,
-} from "@oceanui/react/menubar"
+} from "@oceancn/react/menubar"
 
 export default function MenubarDemo() {
   const [ruler, setRuler] = useState(true)

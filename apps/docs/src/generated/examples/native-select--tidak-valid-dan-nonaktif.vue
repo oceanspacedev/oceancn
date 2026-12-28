@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NativeSelect, NativeSelectOption } from "@oceanui/vue/native-select"
+import { NativeSelect, NativeSelectOption } from "@oceancn/vue/native-select"
 </script>
 
 <template>

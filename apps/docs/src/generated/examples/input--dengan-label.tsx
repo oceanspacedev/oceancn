@@ -1,5 +1,5 @@
-import { Input } from "@oceanui/react/input"
-import { Label } from "@oceanui/react/label"
+import { Input } from "@oceancn/react/input"
+import { Label } from "@oceancn/react/label"
 
 export default function Contoh() {
   return (

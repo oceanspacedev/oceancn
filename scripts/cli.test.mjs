@@ -1,4 +1,4 @@
-// Runs cli/oceanui.mjs in small projects. The package managers are stand-ins that note how they were called, so nothing is downloaded.
+// Runs cli/oceancn.mjs in small projects. The package managers are stand-ins that note how they were called, so nothing is downloaded.
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
@@ -8,9 +8,9 @@ import path from 'node:path'
 import { after, test } from 'node:test'
 
 const root = path.resolve(import.meta.dirname, '..')
-const cli = path.join(root, 'cli/oceanui.mjs')
+const cli = path.join(root, 'cli/oceancn.mjs')
 const index = await readFile(path.join(root, 'apps/docs/public/r/index.json'), 'utf8')
-const temporary = await mkdtemp(path.join(os.tmpdir(), 'oceanui-cli-'))
+const temporary = await mkdtemp(path.join(os.tmpdir(), 'oceancn-cli-'))
 const server = createServer((_, response) => response.end(index))
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
 const registry = `http://127.0.0.1:${server.address().port}`
@@ -57,7 +57,7 @@ async function project(files) {
     new Promise((resolve) => {
       const child = spawn(process.execPath, [cli, ...args], {
         cwd: directory,
-        env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}`, OCEANUI_REGISTRY_URL: registry, npm_config_user_agent: 'npm/11.0.0 node/v22.12.0', ...env },
+        env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}`, OCEANCN_REGISTRY_URL: registry, npm_config_user_agent: 'npm/11.0.0 node/v22.12.0', ...env },
       })
       let output = ''
       child.stdout.on('data', (chunk) => (output += chunk))
@@ -82,7 +82,7 @@ const ready = {
 }
 
 test('uses the registry that the components are built for', async () => {
-  const { registryUrl } = JSON.parse(await readFile(path.join(root, 'oceanui.config.json'), 'utf8'))
+  const { registryUrl } = JSON.parse(await readFile(path.join(root, 'oceancn.config.json'), 'utf8'))
   assert.ok((await readFile(cli, 'utf8')).includes(`'${registryUrl}'`), registryUrl)
 })
 

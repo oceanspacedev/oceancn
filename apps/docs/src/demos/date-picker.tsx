@@ -1,10 +1,10 @@
 import { useState } from "react"
 import { id } from "react-day-picker/locale"
 import { CalendarBlankIcon } from "@phosphor-icons/react"
-import { Button } from "@oceanui/react/button"
-import { Calendar } from "@oceanui/react/calendar"
-import { Label } from "@oceanui/react/label"
-import { Popover, PopoverContent, PopoverTrigger } from "@oceanui/react/popover"
+import { Button } from "@oceancn/react/button"
+import { Calendar } from "@oceancn/react/calendar"
+import { Label } from "@oceancn/react/label"
+import { Popover, PopoverContent, PopoverTrigger } from "@oceancn/react/popover"
 
 const format = new Intl.DateTimeFormat("id-ID", { dateStyle: "long" })
 

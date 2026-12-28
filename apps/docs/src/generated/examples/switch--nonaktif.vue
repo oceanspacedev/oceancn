@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Switch } from "@oceanui/vue/switch"
+import { Switch } from "@oceancn/vue/switch"
 </script>
 
 <template>

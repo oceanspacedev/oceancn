@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { buttonVariants } from "@oceanui/svelte/button"
-  import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@oceanui/svelte/tooltip"
+  import { buttonVariants } from "@oceancn/svelte/button"
+  import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@oceancn/svelte/tooltip"
 </script>
 
 <TooltipProvider>

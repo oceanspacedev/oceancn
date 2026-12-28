@@ -14,7 +14,7 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
-} from "@oceanui/react/context-menu"
+} from "@oceancn/react/context-menu"
 
 export default function ContextMenuDemo() {
   const [hidden, setHidden] = useState(false)

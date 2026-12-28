@@ -2,7 +2,7 @@
   import FileTextIcon from "phosphor-svelte/lib/FileTextIcon"
   import MagnifyingGlassIcon from "phosphor-svelte/lib/MagnifyingGlassIcon"
   import PencilSimpleIcon from "phosphor-svelte/lib/PencilSimpleIcon"
-  import { Badge } from "@oceanui/svelte/badge"
+  import { Badge } from "@oceancn/svelte/badge"
   import {
     Trace,
     TraceCollapsible,
@@ -11,7 +11,7 @@
     TraceIcon,
     TraceLine,
     TraceTitle,
-  } from "@oceanui/svelte/trace"
+  } from "@oceancn/svelte/trace"
 </script>
 
 <Trace class="w-full max-w-sm">

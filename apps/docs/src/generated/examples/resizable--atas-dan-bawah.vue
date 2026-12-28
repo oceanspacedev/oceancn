@@ -3,7 +3,7 @@ import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-} from "@oceanui/vue/resizable"
+} from "@oceancn/vue/resizable"
 </script>
 
 <template>

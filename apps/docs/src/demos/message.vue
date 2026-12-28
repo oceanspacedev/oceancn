@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { Avatar, AvatarFallback } from "@oceanui/vue/avatar"
-import { Bubble, BubbleContent, BubbleGroup } from "@oceanui/vue/bubble"
+import { Avatar, AvatarFallback } from "@oceancn/vue/avatar"
+import { Bubble, BubbleContent, BubbleGroup } from "@oceancn/vue/bubble"
 import {
   Message,
   MessageAvatar,
   MessageContent,
   MessageFooter,
   MessageHeader,
-} from "@oceanui/vue/message"
+} from "@oceancn/vue/message"
 </script>
 
 <template>

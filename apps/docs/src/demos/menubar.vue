@@ -15,7 +15,7 @@ import {
   MenubarSubContent,
   MenubarSubTrigger,
   MenubarTrigger,
-} from "@oceanui/vue/menubar"
+} from "@oceancn/vue/menubar"
 
 const ruler = ref(true)
 const zoom = ref("100")

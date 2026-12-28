@@ -1,5 +1,5 @@
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
-import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@oceanui/react/chart"
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@oceancn/react/chart"
 
 const data = [
   { month: "Jan", masuk: 186, keluar: 80 },

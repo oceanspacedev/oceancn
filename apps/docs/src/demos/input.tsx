@@ -1,4 +1,4 @@
-import { Input } from "@oceanui/react/input"
+import { Input } from "@oceancn/react/input"
 
 export default function InputDemo() {
   return (

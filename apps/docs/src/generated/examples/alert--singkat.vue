@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PhCheckCircle } from "@phosphor-icons/vue"
-import { Alert, AlertTitle } from "@oceanui/vue/alert"
+import { Alert, AlertTitle } from "@oceancn/vue/alert"
 </script>
 
 <template>

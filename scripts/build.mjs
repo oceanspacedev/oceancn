@@ -21,7 +21,7 @@ import { frameworks, importsOf, rewriteImports } from './lib/frameworks.mjs'
 import { applyStyle, parseStyle } from './lib/style.mjs'
 
 const root = path.resolve(import.meta.dirname, '..')
-const MANIFEST = 'oceanui.generated.json'
+const MANIFEST = 'oceancn.generated.json'
 const PROVIDED = new Set(['react', 'react-dom', 'vue', 'svelte'])
 /** Hooks people use together with a component, although the component itself does not import them. */
 const COMPANIONS = { 'code-block': ['use-highlighted-code'] }
@@ -53,7 +53,7 @@ const packageName = (specifier) =>
 
 /**
  * shadcn's sources plus our own. A component comes from one of the two, never a mix: ours is used where
- * oceanui.config.json says it replaces shadcn's.
+ * oceancn.config.json says it replaces shadcn's.
  */
 async function readSources(framework, { exclude, replace }) {
   const [upstream, ours] = await Promise.all([readTree(`upstream/${framework}`), readTree(`components/${framework}`)])
@@ -64,7 +64,7 @@ async function readSources(framework, { exclude, replace }) {
   for (const [file] of upstream) {
     const name = componentIn(file)
     if (name && own.has(name) && !replaced.has(name)) {
-      throw new Error(`${framework}: "${name}" is now in upstream/ too. Remove one of the two, or list it under replace in oceanui.config.json.`)
+      throw new Error(`${framework}: "${name}" is now in upstream/ too. Remove one of the two, or list it under replace in oceancn.config.json.`)
     }
     if (exclude.includes(name) || replaced.has(name)) upstream.delete(file)
   }
@@ -260,15 +260,15 @@ export function checkParity(index) {
     const missing = names.filter((name) => !index[name][component])
     if (missing.length) {
       throw new Error(
-        `"${component}" is missing in ${missing.join(' and ')}. Add it to components/, or list it under exclude in oceanui.config.json.`,
+        `"${component}" is missing in ${missing.join(' and ')}. Add it to components/, or list it under exclude in oceancn.config.json.`,
       )
     }
   }
 }
 
 export async function build() {
-  const config = JSON.parse(await read('oceanui.config.json'))
-  const registryUrl = (process.env.OCEANUI_REGISTRY_URL ?? config.registryUrl).replace(/\/$/, '')
+  const config = JSON.parse(await read('oceancn.config.json'))
+  const registryUrl = (process.env.OCEANCN_REGISTRY_URL ?? config.registryUrl).replace(/\/$/, '')
   const [tokens, motion, ours, fallback, tailwind, patches] = await Promise.all([
     read('packages/styles/tokens.css'),
     read('packages/styles/motion.css'),
@@ -308,7 +308,7 @@ export async function build() {
       $schema: schema,
       name: 'theme',
       type: 'registry:theme',
-      title: 'Ocean UI theme',
+      title: 'oceancn/ui theme',
       dependencies: ['@fontsource-variable/inter'],
       css: { '@import "@fontsource-variable/inter"': {}, ...readRules(motion) },
       cssVars: readTokens(`${tokens}\n${motion}`),
@@ -344,7 +344,7 @@ export async function build() {
 
   const byName = Object.fromEntries(names.map((name, i) => [name, trees[i]]))
   output.set(`${generated}/api.json`, json(Object.fromEntries(components.map((name) => [name, describe(name, byName)]))))
-  output.set('apps/docs/public/r/index.json', json(components)) // for cli/oceanui.mjs
+  output.set('apps/docs/public/r/index.json', json(components)) // for cli/oceancn.mjs
 
   const usage = names.map((name, i) => {
     const patched = patches.filter((patch) => !patch.frameworks || patch.frameworks.includes(name))

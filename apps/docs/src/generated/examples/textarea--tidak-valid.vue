@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Textarea } from "@oceanui/vue/textarea"
+import { Textarea } from "@oceancn/vue/textarea"
 </script>
 
 <template>

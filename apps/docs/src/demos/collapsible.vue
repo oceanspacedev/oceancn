@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Button } from "@oceanui/vue/button"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@oceanui/vue/collapsible"
+import { Button } from "@oceancn/vue/button"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@oceancn/vue/collapsible"
 </script>
 
 <template>

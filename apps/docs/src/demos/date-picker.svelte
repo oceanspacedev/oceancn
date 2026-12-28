@@ -1,10 +1,10 @@
 <script lang="ts">
   import { getLocalTimeZone, type DateValue } from "@internationalized/date"
   import CalendarBlankIcon from "phosphor-svelte/lib/CalendarBlankIcon"
-  import { buttonVariants } from "@oceanui/svelte/button"
-  import { Calendar } from "@oceanui/svelte/calendar"
-  import { Label } from "@oceanui/svelte/label"
-  import { Popover, PopoverContent, PopoverTrigger } from "@oceanui/svelte/popover"
+  import { buttonVariants } from "@oceancn/svelte/button"
+  import { Calendar } from "@oceancn/svelte/calendar"
+  import { Label } from "@oceancn/svelte/label"
+  import { Popover, PopoverContent, PopoverTrigger } from "@oceancn/svelte/popover"
 
   const format = new Intl.DateTimeFormat("id-ID", { dateStyle: "long" })
   let open = $state(false)

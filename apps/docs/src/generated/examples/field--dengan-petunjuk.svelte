@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Field, FieldDescription, FieldLabel } from "@oceanui/svelte/field"
-  import { Input } from "@oceanui/svelte/input"
+  import { Field, FieldDescription, FieldLabel } from "@oceancn/svelte/field"
+  import { Input } from "@oceancn/svelte/input"
 </script>
 
 <Field class="w-full max-w-sm">

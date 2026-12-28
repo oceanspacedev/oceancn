@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { buttonVariants } from "@oceanui/svelte/button"
+  import { buttonVariants } from "@oceancn/svelte/button"
   import {
     Dialog,
     DialogClose,
@@ -9,7 +9,7 @@
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-  } from "@oceanui/svelte/dialog"
+  } from "@oceancn/svelte/dialog"
 </script>
 
 <Dialog>

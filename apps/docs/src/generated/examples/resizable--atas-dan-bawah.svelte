@@ -3,7 +3,7 @@
     ResizableHandle,
     ResizablePanel,
     ResizablePanelGroup,
-  } from "@oceanui/svelte/resizable"
+  } from "@oceancn/svelte/resizable"
 </script>
 
 <ResizablePanelGroup orientation="vertical" class="border-border h-56 w-full max-w-sm rounded-lg border">

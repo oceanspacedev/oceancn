@@ -1,7 +1,7 @@
 <script lang="ts">
   import CaretDownIcon from "phosphor-svelte/lib/CaretDownIcon"
-  import { Button } from "@oceanui/svelte/button"
-  import { ButtonGroup } from "@oceanui/svelte/button-group"
+  import { Button } from "@oceancn/svelte/button"
+  import { ButtonGroup } from "@oceancn/svelte/button-group"
 </script>
 
 <ButtonGroup>

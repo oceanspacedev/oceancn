@@ -3,7 +3,7 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@oceanui/react/accordion"
+} from "@oceancn/react/accordion"
 
 export default function Contoh() {
   return (

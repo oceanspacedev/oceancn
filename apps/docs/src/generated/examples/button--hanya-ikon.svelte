@@ -1,7 +1,7 @@
 <script lang="ts">
   import DotsThreeIcon from "phosphor-svelte/lib/DotsThreeIcon"
   import GearIcon from "phosphor-svelte/lib/GearIcon"
-  import { Button } from "@oceanui/svelte/button"
+  import { Button } from "@oceancn/svelte/button"
 </script>
 
 <div class="flex flex-wrap items-center gap-2">

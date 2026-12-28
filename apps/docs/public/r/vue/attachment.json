@@ -8,7 +8,7 @@
     "reka-ui"
   ],
   "registryDependencies": [
-    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/button.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceancn/main/apps/docs/public/r/vue/button.json"
   ],
   "files": [
     {
@@ -19,7 +19,7 @@
     {
       "path": "ui/attachment/AttachmentAction.vue",
       "type": "registry:ui",
-      "content": "<script setup lang=\"ts\">\nimport type { HTMLAttributes } from \"vue\"\nimport type { ButtonVariants } from \"../button\"\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/registry/oceanui/ui/button\"\n\nconst props = withDefaults(defineProps<{\n  class?: HTMLAttributes[\"class\"]\n  variant?: ButtonVariants[\"variant\"]\n  size?: ButtonVariants[\"size\"]\n}>(), {\n  variant: \"ghost\",\n  size: \"icon-xs\",\n})\n</script>\n\n<template>\n  <Button\n    data-slot=\"attachment-action\"\n    :variant=\"variant\"\n    :size=\"size\"\n    :class=\"cn(props.class)\"\n  >\n    <slot />\n  </Button>\n</template>\n"
+      "content": "<script setup lang=\"ts\">\nimport type { HTMLAttributes } from \"vue\"\nimport type { ButtonVariants } from \"../button\"\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/registry/oceancn/ui/button\"\n\nconst props = withDefaults(defineProps<{\n  class?: HTMLAttributes[\"class\"]\n  variant?: ButtonVariants[\"variant\"]\n  size?: ButtonVariants[\"size\"]\n}>(), {\n  variant: \"ghost\",\n  size: \"icon-xs\",\n})\n</script>\n\n<template>\n  <Button\n    data-slot=\"attachment-action\"\n    :variant=\"variant\"\n    :size=\"size\"\n    :class=\"cn(props.class)\"\n  >\n    <slot />\n  </Button>\n</template>\n"
     },
     {
       "path": "ui/attachment/AttachmentActions.vue",

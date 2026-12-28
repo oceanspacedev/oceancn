@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Badge } from "@oceanui/vue/badge"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@oceanui/vue/table"
+import { Badge } from "@oceancn/vue/badge"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@oceancn/vue/table"
 </script>
 
 <template>

@@ -15,7 +15,7 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
-} from "@oceanui/vue/context-menu"
+} from "@oceancn/vue/context-menu"
 
 const hidden = ref(false)
 const sort = ref("nama")

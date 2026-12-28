@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PhFileText, PhMagnifyingGlass, PhPencilSimple } from "@phosphor-icons/vue"
-import { Badge } from "@oceanui/vue/badge"
+import { Badge } from "@oceancn/vue/badge"
 import {
   Trace,
   TraceCollapsible,
@@ -9,7 +9,7 @@ import {
   TraceIcon,
   TraceLine,
   TraceTitle,
-} from "@oceanui/vue/trace"
+} from "@oceancn/vue/trace"
 </script>
 
 <template>

@@ -1,4 +1,4 @@
-import { Button } from "@oceanui/react/button"
+import { Button } from "@oceancn/react/button"
 import {
   Card,
   CardAction,
@@ -6,7 +6,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@oceanui/react/card"
+} from "@oceancn/react/card"
 
 export default function Contoh() {
   return (

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Avatar, AvatarFallback } from "@oceanui/svelte/avatar"
-  import { buttonVariants } from "@oceanui/svelte/button"
-  import { HoverCard, HoverCardContent, HoverCardTrigger } from "@oceanui/svelte/hover-card"
+  import { Avatar, AvatarFallback } from "@oceancn/svelte/avatar"
+  import { buttonVariants } from "@oceancn/svelte/button"
+  import { HoverCard, HoverCardContent, HoverCardTrigger } from "@oceancn/svelte/hover-card"
 </script>
 
 <HoverCard openDelay={100}>

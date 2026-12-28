@@ -1,5 +1,5 @@
 import { CopyIcon, PencilSimpleIcon, TrashIcon } from "@phosphor-icons/react"
-import { Button } from "@oceanui/react/button"
+import { Button } from "@oceancn/react/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,7 +9,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
-} from "@oceanui/react/dropdown-menu"
+} from "@oceancn/react/dropdown-menu"
 
 export default function DropdownMenuDemo() {
   return (

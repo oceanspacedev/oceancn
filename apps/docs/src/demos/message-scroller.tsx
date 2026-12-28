@@ -1,7 +1,7 @@
 import { useState } from "react"
-import { Bubble, BubbleContent } from "@oceanui/react/bubble"
-import { Button } from "@oceanui/react/button"
-import { Message, MessageContent } from "@oceanui/react/message"
+import { Bubble, BubbleContent } from "@oceancn/react/bubble"
+import { Button } from "@oceancn/react/button"
+import { Message, MessageContent } from "@oceancn/react/message"
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -9,7 +9,7 @@ import {
   MessageScrollerItem,
   MessageScrollerProvider,
   MessageScrollerViewport,
-} from "@oceanui/react/message-scroller"
+} from "@oceancn/react/message-scroller"
 
 const replies = [
   "Stok kopi tersisa 18 kantong, cukup untuk sekitar enam hari.",

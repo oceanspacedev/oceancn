@@ -5,7 +5,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@oceanui/vue/select"
+} from "@oceancn/vue/select"
 </script>
 
 <template>

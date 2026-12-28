@@ -1,5 +1,5 @@
-import { Checkbox } from "@oceanui/react/checkbox"
-import { Label } from "@oceanui/react/label"
+import { Checkbox } from "@oceancn/react/checkbox"
+import { Label } from "@oceancn/react/label"
 
 export default function Contoh() {
   return (

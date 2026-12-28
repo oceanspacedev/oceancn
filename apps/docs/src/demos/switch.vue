@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Label } from "@oceanui/vue/label"
-import { Switch } from "@oceanui/vue/switch"
+import { Label } from "@oceancn/vue/label"
+import { Switch } from "@oceancn/vue/switch"
 </script>
 
 <template>

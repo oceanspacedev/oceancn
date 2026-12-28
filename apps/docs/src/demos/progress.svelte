@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Progress } from "@oceanui/svelte/progress"
+  import { Progress } from "@oceancn/svelte/progress"
 </script>
 
 <div class="w-full max-w-sm">

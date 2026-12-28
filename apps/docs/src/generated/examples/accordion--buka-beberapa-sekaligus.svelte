@@ -4,7 +4,7 @@
     AccordionContent,
     AccordionItem,
     AccordionTrigger,
-  } from "@oceanui/svelte/accordion"
+  } from "@oceancn/svelte/accordion"
 </script>
 
 <Accordion type="multiple" class="w-full max-w-md">

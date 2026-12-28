@@ -7,7 +7,7 @@
     TableHead,
     TableHeader,
     TableRow,
-  } from "@oceanui/svelte/table"
+  } from "@oceancn/svelte/table"
 </script>
 
 <Table>

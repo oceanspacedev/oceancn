@@ -1,5 +1,5 @@
 import { PlusIcon } from "@phosphor-icons/react"
-import { Button } from "@oceanui/react/button"
+import { Button } from "@oceancn/react/button"
 
 export default function ButtonDemo() {
   return (

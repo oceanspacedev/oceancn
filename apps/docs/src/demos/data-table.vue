@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { Badge } from "@oceanui/vue/badge"
-import { Button } from "@oceanui/vue/button"
-import { DataTable, createDataTableColumnHelper } from "@oceanui/vue/data-table"
+import { Badge } from "@oceancn/vue/badge"
+import { Button } from "@oceancn/vue/button"
+import { DataTable, createDataTableColumnHelper } from "@oceancn/vue/data-table"
 import { h } from "vue"
 
 type Invoice = { id: string; customer: string; status: string; due: Date; total: number }

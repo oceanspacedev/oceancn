@@ -1,12 +1,12 @@
 import { useState } from "react"
 import { ChartBarIcon, CreditCardIcon, FolderIcon, UserIcon, UsersIcon } from "@phosphor-icons/react"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@oceanui/react/accordion"
-import { Badge } from "@oceanui/react/badge"
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@oceancn/react/accordion"
+import { Badge } from "@oceancn/react/badge"
 import {
   Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut,
-} from "@oceanui/react/command"
-import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@oceanui/react/pagination"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@oceanui/react/tabs"
+} from "@oceancn/react/command"
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@oceancn/react/pagination"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@oceancn/react/tabs"
 
 export function TabSets() {
   return (

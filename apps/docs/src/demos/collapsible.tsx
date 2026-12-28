@@ -1,5 +1,5 @@
-import { Button } from "@oceanui/react/button"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@oceanui/react/collapsible"
+import { Button } from "@oceancn/react/button"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@oceancn/react/collapsible"
 
 export default function CollapsibleDemo() {
   return (

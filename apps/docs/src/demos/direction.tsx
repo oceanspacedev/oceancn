@@ -1,10 +1,10 @@
 import { useState } from "react"
 import { MagnifyingGlassIcon } from "@phosphor-icons/react"
-import { Button } from "@oceanui/react/button"
-import { DirectionProvider } from "@oceanui/react/direction"
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@oceanui/react/input-group"
-import { Slider } from "@oceanui/react/slider"
-import { Tabs, TabsList, TabsTrigger } from "@oceanui/react/tabs"
+import { Button } from "@oceancn/react/button"
+import { DirectionProvider } from "@oceancn/react/direction"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@oceancn/react/input-group"
+import { Slider } from "@oceancn/react/slider"
+import { Tabs, TabsList, TabsTrigger } from "@oceancn/react/tabs"
 
 export default function DirectionDemo() {
   const [direction, setDirection] = useState<"ltr" | "rtl">("rtl")

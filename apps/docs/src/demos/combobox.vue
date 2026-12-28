@@ -10,8 +10,8 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-} from "@oceanui/vue/combobox"
-import { Label } from "@oceanui/vue/label"
+} from "@oceancn/vue/combobox"
+import { Label } from "@oceancn/vue/label"
 
 const cities = ["Bandung", "Denpasar", "Jakarta", "Makassar", "Medan", "Surabaya", "Yogyakarta"]
 const city = ref<string>()

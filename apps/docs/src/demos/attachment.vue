@@ -8,8 +8,8 @@ import {
   AttachmentDescription,
   AttachmentMedia,
   AttachmentTitle,
-} from "@oceanui/vue/attachment"
-import { Spinner } from "@oceanui/vue/spinner"
+} from "@oceancn/vue/attachment"
+import { Spinner } from "@oceancn/vue/spinner"
 </script>
 
 <template>

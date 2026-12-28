@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button } from "@oceanui/vue/button"
+import { Button } from "@oceancn/vue/button"
 </script>
 
 <template>

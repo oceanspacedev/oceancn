@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Checkbox } from "@oceanui/svelte/checkbox"
-  import { Field, FieldContent, FieldDescription, FieldLabel } from "@oceanui/svelte/field"
+  import { Checkbox } from "@oceancn/svelte/checkbox"
+  import { Field, FieldContent, FieldDescription, FieldLabel } from "@oceancn/svelte/field"
 </script>
 
 <Field orientation="horizontal" class="w-full max-w-sm">

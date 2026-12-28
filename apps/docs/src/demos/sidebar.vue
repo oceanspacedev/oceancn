@@ -14,7 +14,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
-} from "@oceanui/vue/sidebar"
+} from "@oceancn/vue/sidebar"
 
 const pages = [
   { title: "Beranda", icon: PhHouse, active: true },

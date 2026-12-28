@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from "vue"
-import { Bubble, BubbleContent } from "@oceanui/vue/bubble"
-import { Button } from "@oceanui/vue/button"
-import { Message, MessageContent } from "@oceanui/vue/message"
+import { Bubble, BubbleContent } from "@oceancn/vue/bubble"
+import { Button } from "@oceancn/vue/button"
+import { Message, MessageContent } from "@oceancn/vue/message"
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -10,7 +10,7 @@ import {
   MessageScrollerItem,
   MessageScrollerProvider,
   MessageScrollerViewport,
-} from "@oceanui/vue/message-scroller"
+} from "@oceancn/vue/message-scroller"
 
 const replies = [
   "Stok kopi tersisa 18 kantong, cukup untuk sekitar enam hari.",

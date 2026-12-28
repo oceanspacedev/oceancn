@@ -1,6 +1,6 @@
 @import "tailwindcss" source(none);
 @import "@fontsource-variable/inter";
-@import "@oceanui/styles";
+@import "@oceancn/styles";
 
 @source "../**/*.{astro,ts,tsx,vue,svelte}";
 @source "../../../../packages/{react,vue,svelte}/src/**/*.{ts,tsx,vue,svelte}";

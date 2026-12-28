@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@oceanui/react/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@oceancn/react/tabs"
 
 export default function TabsDemo() {
   return (

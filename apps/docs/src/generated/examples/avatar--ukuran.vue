@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Avatar, AvatarFallback } from "@oceanui/vue/avatar"
+import { Avatar, AvatarFallback } from "@oceancn/vue/avatar"
 </script>
 
 <template>

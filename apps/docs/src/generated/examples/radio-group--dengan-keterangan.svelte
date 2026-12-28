@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Field, FieldContent, FieldDescription, FieldLabel } from "@oceanui/svelte/field"
-  import { RadioGroup, RadioGroupItem } from "@oceanui/svelte/radio-group"
+  import { Field, FieldContent, FieldDescription, FieldLabel } from "@oceancn/svelte/field"
+  import { RadioGroup, RadioGroupItem } from "@oceancn/svelte/radio-group"
 </script>
 
 <RadioGroup value="reguler" class="w-full max-w-sm">

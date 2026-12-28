@@ -1,10 +1,10 @@
 <script lang="ts">
   import MagnifyingGlassIcon from "phosphor-svelte/lib/MagnifyingGlassIcon"
-  import { Button } from "@oceanui/svelte/button"
-  import { DirectionProvider } from "@oceanui/svelte/direction"
-  import { InputGroup, InputGroupAddon, InputGroupInput } from "@oceanui/svelte/input-group"
-  import { Slider } from "@oceanui/svelte/slider"
-  import { Tabs, TabsList, TabsTrigger } from "@oceanui/svelte/tabs"
+  import { Button } from "@oceancn/svelte/button"
+  import { DirectionProvider } from "@oceancn/svelte/direction"
+  import { InputGroup, InputGroupAddon, InputGroupInput } from "@oceancn/svelte/input-group"
+  import { Slider } from "@oceancn/svelte/slider"
+  import { Tabs, TabsList, TabsTrigger } from "@oceancn/svelte/tabs"
 
   let direction = $state<"ltr" | "rtl">("rtl")
 </script>

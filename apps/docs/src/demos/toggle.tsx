@@ -1,5 +1,5 @@
 import { PushPinIcon, TextBIcon, TextItalicIcon } from "@phosphor-icons/react"
-import { Toggle } from "@oceanui/react/toggle"
+import { Toggle } from "@oceancn/react/toggle"
 
 export default function ToggleDemo() {
   return (

@@ -1,4 +1,4 @@
-import { Skeleton } from "@oceanui/react/skeleton"
+import { Skeleton } from "@oceancn/react/skeleton"
 
 export default function SkeletonDemo() {
   return (

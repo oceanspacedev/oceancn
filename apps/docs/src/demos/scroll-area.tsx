@@ -1,4 +1,4 @@
-import { ScrollArea } from "@oceanui/react/scroll-area"
+import { ScrollArea } from "@oceancn/react/scroll-area"
 
 const versions = Array.from({ length: 30 }, (_, i) => `v2.${30 - i}.0`)
 

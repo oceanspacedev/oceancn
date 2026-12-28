@@ -8,7 +8,7 @@ import {
   ChartTooltipContent,
   componentToString,
   type ChartConfig,
-} from "@oceanui/vue/chart"
+} from "@oceancn/vue/chart"
 
 const data = [
   { month: "Jan", masuk: 186, keluar: 80 },

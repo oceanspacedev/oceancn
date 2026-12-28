@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Label } from "@oceanui/svelte/label"
-  import { Textarea } from "@oceanui/svelte/textarea"
+  import { Label } from "@oceancn/svelte/label"
+  import { Textarea } from "@oceancn/svelte/textarea"
 </script>
 
 <div class="grid w-full max-w-sm gap-2">

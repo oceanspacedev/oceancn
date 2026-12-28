@@ -1,4 +1,4 @@
-import { Kbd, KbdGroup } from "@oceanui/react/kbd"
+import { Kbd, KbdGroup } from "@oceancn/react/kbd"
 
 export default function Contoh() {
   return (

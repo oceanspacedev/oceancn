@@ -1,5 +1,5 @@
-import { Card, CardContent, CardHeader } from "@oceanui/react/card"
-import { Skeleton } from "@oceanui/react/skeleton"
+import { Card, CardContent, CardHeader } from "@oceancn/react/card"
+import { Skeleton } from "@oceancn/react/skeleton"
 
 export default function Contoh() {
   return (

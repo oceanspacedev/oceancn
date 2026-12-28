@@ -1,7 +1,7 @@
 <script lang="ts">
   import MagnifyingGlassIcon from "phosphor-svelte/lib/MagnifyingGlassIcon"
-  import { Marker, MarkerContent, MarkerIcon } from "@oceanui/svelte/marker"
-  import { Spinner } from "@oceanui/svelte/spinner"
+  import { Marker, MarkerContent, MarkerIcon } from "@oceancn/svelte/marker"
+  import { Spinner } from "@oceancn/svelte/spinner"
 </script>
 
 <div class="grid w-full max-w-sm gap-6">

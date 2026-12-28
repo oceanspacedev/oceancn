@@ -1,5 +1,5 @@
-import { Field, FieldContent, FieldDescription, FieldLabel } from "@oceanui/react/field"
-import { RadioGroup, RadioGroupItem } from "@oceanui/react/radio-group"
+import { Field, FieldContent, FieldDescription, FieldLabel } from "@oceancn/react/field"
+import { RadioGroup, RadioGroupItem } from "@oceancn/react/radio-group"
 
 export default function Contoh() {
   return (

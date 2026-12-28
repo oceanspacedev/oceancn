@@ -1,4 +1,4 @@
-import { Toggle } from "@oceanui/react/toggle"
+import { Toggle } from "@oceancn/react/toggle"
 
 export default function Contoh() {
   return (

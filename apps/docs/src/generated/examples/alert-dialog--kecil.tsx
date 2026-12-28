@@ -8,8 +8,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@oceanui/react/alert-dialog"
-import { Button } from "@oceanui/react/button"
+} from "@oceancn/react/alert-dialog"
+import { Button } from "@oceancn/react/button"
 
 export default function Contoh() {
   return (

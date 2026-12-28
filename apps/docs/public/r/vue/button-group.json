@@ -9,7 +9,7 @@
     "reka-ui"
   ],
   "registryDependencies": [
-    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/separator.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceancn/main/apps/docs/public/r/vue/separator.json"
   ],
   "files": [
     {
@@ -20,7 +20,7 @@
     {
       "path": "ui/button-group/ButtonGroupSeparator.vue",
       "type": "registry:ui",
-      "content": "<script setup lang=\"ts\">\nimport type { SeparatorProps } from \"reka-ui\"\nimport type { HTMLAttributes } from \"vue\"\nimport { reactiveOmit } from \"@vueuse/core\"\nimport { cn } from \"@/lib/utils\"\nimport { Separator } from \"@/registry/oceanui/ui/separator\"\n\nconst props = withDefaults(defineProps<SeparatorProps & { class?: HTMLAttributes[\"class\"] }>(), {\n  orientation: \"vertical\",\n})\nconst delegatedProps = reactiveOmit(props, \"class\")\n</script>\n\n<template>\n  <Separator\n    data-slot=\"button-group-separator\"\n    v-bind=\"delegatedProps\"\n    :orientation=\"props.orientation\"\n    :class=\"cn(\n      'bg-input relative self-stretch data-horizontal:mx-px data-horizontal:w-auto data-vertical:my-px data-vertical:h-auto',\n      props.class,\n    )\"\n  />\n</template>\n"
+      "content": "<script setup lang=\"ts\">\nimport type { SeparatorProps } from \"reka-ui\"\nimport type { HTMLAttributes } from \"vue\"\nimport { reactiveOmit } from \"@vueuse/core\"\nimport { cn } from \"@/lib/utils\"\nimport { Separator } from \"@/registry/oceancn/ui/separator\"\n\nconst props = withDefaults(defineProps<SeparatorProps & { class?: HTMLAttributes[\"class\"] }>(), {\n  orientation: \"vertical\",\n})\nconst delegatedProps = reactiveOmit(props, \"class\")\n</script>\n\n<template>\n  <Separator\n    data-slot=\"button-group-separator\"\n    v-bind=\"delegatedProps\"\n    :orientation=\"props.orientation\"\n    :class=\"cn(\n      'bg-input relative self-stretch data-horizontal:mx-px data-horizontal:w-auto data-vertical:my-px data-vertical:h-auto',\n      props.class,\n    )\"\n  />\n</template>\n"
     },
     {
       "path": "ui/button-group/ButtonGroupText.vue",

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PhFolderOpen } from "@phosphor-icons/vue"
-import { Button } from "@oceanui/vue/button"
+import { Button } from "@oceancn/vue/button"
 import {
   Empty,
   EmptyContent,
@@ -8,7 +8,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@oceanui/vue/empty"
+} from "@oceancn/vue/empty"
 </script>
 
 <template>

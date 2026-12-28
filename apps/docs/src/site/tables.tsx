@@ -1,6 +1,6 @@
-/** The tables on the documentation pages, made of the Ocean UI Table. */
+/** The tables on the documentation pages, made of the oceancn/ui Table. */
 import type { ReactNode } from "react"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@oceanui/react/table"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@oceancn/react/table"
 
 type Framework = { id: "react" | "vue" | "svelte"; label: string }
 type PerFramework = Record<Framework["id"], string>

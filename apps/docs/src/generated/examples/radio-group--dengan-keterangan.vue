@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Field, FieldContent, FieldDescription, FieldLabel } from "@oceanui/vue/field"
-import { RadioGroup, RadioGroupItem } from "@oceanui/vue/radio-group"
+import { Field, FieldContent, FieldDescription, FieldLabel } from "@oceancn/vue/field"
+import { RadioGroup, RadioGroupItem } from "@oceancn/vue/radio-group"
 </script>
 
 <template>

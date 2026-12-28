@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Label } from "@oceanui/svelte/label"
-  import { RadioGroup, RadioGroupItem } from "@oceanui/svelte/radio-group"
+  import { Label } from "@oceancn/svelte/label"
+  import { RadioGroup, RadioGroupItem } from "@oceancn/svelte/radio-group"
 </script>
 
 <RadioGroup value="bulanan">

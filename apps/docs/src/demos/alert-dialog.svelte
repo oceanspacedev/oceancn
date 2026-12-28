@@ -9,8 +9,8 @@
     AlertDialogHeader,
     AlertDialogTitle,
     AlertDialogTrigger,
-  } from "@oceanui/svelte/alert-dialog"
-  import { buttonVariants } from "@oceanui/svelte/button"
+  } from "@oceancn/svelte/alert-dialog"
+  import { buttonVariants } from "@oceancn/svelte/button"
 </script>
 
 <AlertDialog>

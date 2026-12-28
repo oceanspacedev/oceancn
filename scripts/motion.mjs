@@ -10,7 +10,7 @@ const all = ['react', 'vue', 'svelte']
 
 /** Runs in the page. Notes every animation and transition once, except those of colors and shadows, and endless ones. */
 function record() {
-  const seen = new WeakSet()
+  const seen = new WeakSet(document.getAnimations()) // what still runs from loading the page is not part of using it
   window.moves = new Set()
   const quiet = /color|shadow|outline|gradient|fill|stroke|visibility|display/
   const sides = ['top', 'right', 'bottom', 'left']

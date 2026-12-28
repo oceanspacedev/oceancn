@@ -11,8 +11,8 @@ import {
   ComboboxList,
   ComboboxValue,
   useComboboxAnchor,
-} from "@oceanui/react/combobox"
-import { Label } from "@oceanui/react/label"
+} from "@oceancn/react/combobox"
+import { Label } from "@oceancn/react/label"
 
 const cities = ["Bandung", "Denpasar", "Jakarta", "Makassar", "Medan", "Surabaya", "Yogyakarta"]
 

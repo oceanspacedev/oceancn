@@ -1,5 +1,5 @@
 import { CheckCircleIcon } from "@phosphor-icons/react"
-import { Alert, AlertTitle } from "@oceanui/react/alert"
+import { Alert, AlertTitle } from "@oceancn/react/alert"
 
 export default function Contoh() {
   return (

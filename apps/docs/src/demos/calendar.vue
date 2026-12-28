@@ -2,7 +2,7 @@
 import type { DateValue } from "@internationalized/date"
 import { CalendarDate } from "@internationalized/date"
 import { shallowRef } from "vue"
-import { Calendar } from "@oceanui/vue/calendar"
+import { Calendar } from "@oceancn/vue/calendar"
 
 const date = shallowRef<DateValue | undefined>(new CalendarDate(2026, 1, 15))
 </script>

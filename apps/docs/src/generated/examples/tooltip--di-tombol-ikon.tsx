@@ -1,11 +1,11 @@
 import { DownloadSimpleIcon } from "@phosphor-icons/react"
-import { Button } from "@oceanui/react/button"
+import { Button } from "@oceancn/react/button"
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@oceanui/react/tooltip"
+} from "@oceancn/react/tooltip"
 
 export default function Contoh() {
   return (

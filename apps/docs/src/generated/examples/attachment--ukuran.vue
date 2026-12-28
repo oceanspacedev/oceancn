@@ -6,7 +6,7 @@ import {
   AttachmentDescription,
   AttachmentMedia,
   AttachmentTitle,
-} from "@oceanui/vue/attachment"
+} from "@oceancn/vue/attachment"
 </script>
 
 <template>

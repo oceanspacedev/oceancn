@@ -1,6 +1,6 @@
-import { Avatar, AvatarFallback } from "@oceanui/react/avatar"
-import { Button } from "@oceanui/react/button"
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@oceanui/react/hover-card"
+import { Avatar, AvatarFallback } from "@oceancn/react/avatar"
+import { Button } from "@oceancn/react/button"
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@oceancn/react/hover-card"
 
 export default function HoverCardDemo() {
   return (

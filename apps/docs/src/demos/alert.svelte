@@ -1,7 +1,7 @@
 <script lang="ts">
   import InfoIcon from "phosphor-svelte/lib/InfoIcon"
   import WarningCircleIcon from "phosphor-svelte/lib/WarningCircleIcon"
-  import { Alert, AlertDescription, AlertTitle } from "@oceanui/svelte/alert"
+  import { Alert, AlertDescription, AlertTitle } from "@oceancn/svelte/alert"
 </script>
 
 <div class="grid w-full max-w-md gap-3">

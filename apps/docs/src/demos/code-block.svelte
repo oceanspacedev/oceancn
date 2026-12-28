@@ -8,8 +8,8 @@
     CodeBlockHeader,
     CodeBlockLine,
     CodeBlockTitle,
-  } from "@oceanui/svelte/code-block"
-  import { useHighlightedCode } from "@oceanui/svelte/hooks/use-highlighted-code"
+  } from "@oceancn/svelte/code-block"
+  import { useHighlightedCode } from "@oceancn/svelte/hooks/use-highlighted-code"
 
   const code = `export async function kirimFaktur(id: string) {
   const faktur = await db.faktur.cari(id)

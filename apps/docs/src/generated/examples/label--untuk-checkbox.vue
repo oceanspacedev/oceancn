@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Checkbox } from "@oceanui/vue/checkbox"
-import { Label } from "@oceanui/vue/label"
+import { Checkbox } from "@oceancn/vue/checkbox"
+import { Label } from "@oceancn/vue/label"
 </script>
 
 <template>

@@ -1,8 +1,8 @@
 <script lang="ts">
   import DotsThreeIcon from "phosphor-svelte/lib/DotsThreeIcon"
   import ShieldCheckIcon from "phosphor-svelte/lib/ShieldCheckIcon"
-  import { Avatar, AvatarFallback } from "@oceanui/svelte/avatar"
-  import { Button } from "@oceanui/svelte/button"
+  import { Avatar, AvatarFallback } from "@oceancn/svelte/avatar"
+  import { Button } from "@oceancn/svelte/button"
   import {
     Item,
     ItemActions,
@@ -11,7 +11,7 @@
     ItemGroup,
     ItemMedia,
     ItemTitle,
-  } from "@oceanui/svelte/item"
+  } from "@oceancn/svelte/item"
 
   const members = [
     { name: "Rina Ayu", initials: "RA", role: "Pemilik" },

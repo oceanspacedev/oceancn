@@ -1,5 +1,5 @@
-import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@oceanui/react/input-otp"
-import { Label } from "@oceanui/react/label"
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@oceancn/react/input-otp"
+import { Label } from "@oceancn/react/label"
 
 export default function InputOtpDemo() {
   return (

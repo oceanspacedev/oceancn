@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Label } from "@oceanui/svelte/label"
-  import { Switch } from "@oceanui/svelte/switch"
+  import { Label } from "@oceancn/svelte/label"
+  import { Switch } from "@oceancn/svelte/switch"
 </script>
 
 <div class="grid gap-3">

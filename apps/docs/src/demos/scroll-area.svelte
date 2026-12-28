@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ScrollArea } from "@oceanui/svelte/scroll-area"
+  import { ScrollArea } from "@oceancn/svelte/scroll-area"
 
   const versions = Array.from({ length: 30 }, (_, i) => `v2.${30 - i}.0`)
 </script>

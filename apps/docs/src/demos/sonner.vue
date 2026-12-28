@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { toast } from "vue-sonner"
-import { Button } from "@oceanui/vue/button"
-import { Toaster } from "@oceanui/vue/sonner"
+import { Button } from "@oceancn/vue/button"
+import { Toaster } from "@oceancn/vue/sonner"
 
 function send() {
   toast("Faktur dikirim", {

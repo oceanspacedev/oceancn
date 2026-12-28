@@ -1,4 +1,4 @@
-import { Progress } from "@oceanui/react/progress"
+import { Progress } from "@oceancn/react/progress"
 
 export default function Contoh() {
   return (

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Toggle } from "@oceanui/svelte/toggle"
+  import { Toggle } from "@oceancn/svelte/toggle"
 </script>
 
 <div class="flex flex-wrap items-center gap-2">

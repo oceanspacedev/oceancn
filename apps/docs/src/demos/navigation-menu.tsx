@@ -6,7 +6,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
-} from "@oceanui/react/navigation-menu"
+} from "@oceancn/react/navigation-menu"
 
 const products = [
   { title: "Pembayaran", description: "Terima kartu, transfer bank dan QRIS." },

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { buttonVariants } from "@oceanui/svelte/button"
+  import { buttonVariants } from "@oceancn/svelte/button"
   import {
     Sheet,
     SheetContent,
@@ -7,7 +7,7 @@
     SheetHeader,
     SheetTitle,
     SheetTrigger,
-  } from "@oceanui/svelte/sheet"
+  } from "@oceancn/svelte/sheet"
 </script>
 
 <div class="flex flex-wrap gap-2">

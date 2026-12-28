@@ -6,7 +6,7 @@
     AttachmentDescription,
     AttachmentMedia,
     AttachmentTitle,
-  } from "@oceanui/svelte/attachment"
+  } from "@oceancn/svelte/attachment"
 </script>
 
 <div class="grid w-full max-w-sm gap-3">

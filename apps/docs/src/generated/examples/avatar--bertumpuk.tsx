@@ -3,7 +3,7 @@ import {
   AvatarFallback,
   AvatarGroup,
   AvatarGroupCount,
-} from "@oceanui/react/avatar"
+} from "@oceancn/react/avatar"
 
 export default function Contoh() {
   return (

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme",
   "type": "registry:theme",
-  "title": "Ocean UI theme",
+  "title": "oceancn/ui theme",
   "dependencies": [
     "@fontsource-variable/inter"
   ],

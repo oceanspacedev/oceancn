@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Card, CardContent, CardHeader } from "@oceanui/vue/card"
-import { Skeleton } from "@oceanui/vue/skeleton"
+import { Card, CardContent, CardHeader } from "@oceancn/vue/card"
+import { Skeleton } from "@oceancn/vue/skeleton"
 </script>
 
 <template>

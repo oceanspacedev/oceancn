@@ -4,7 +4,7 @@ import {
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@oceanui/react/input-group"
+} from "@oceancn/react/input-group"
 
 export default function Contoh() {
   return (

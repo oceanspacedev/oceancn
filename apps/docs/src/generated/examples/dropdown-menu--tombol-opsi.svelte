@@ -1,13 +1,13 @@
 <script lang="ts">
   import DotsThreeIcon from "phosphor-svelte/lib/DotsThreeIcon"
-  import { buttonVariants } from "@oceanui/svelte/button"
+  import { buttonVariants } from "@oceancn/svelte/button"
   import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-  } from "@oceanui/svelte/dropdown-menu"
+  } from "@oceancn/svelte/dropdown-menu"
 </script>
 
 <DropdownMenu>

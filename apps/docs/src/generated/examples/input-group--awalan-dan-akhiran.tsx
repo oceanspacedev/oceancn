@@ -3,7 +3,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from "@oceanui/react/input-group"
+} from "@oceancn/react/input-group"
 
 export default function Contoh() {
   return (

@@ -119,7 +119,7 @@ export function writeExample(markup, framework, components) {
   })
   if (open.length) throw new Error(`<${open.at(-1).name}> is not closed`)
 
-  const imports = [...parts].sort(([a], [b]) => a.localeCompare(b)).map(([component, names]) => importLine([...names].sort(), `@oceanui/${framework}/${component}`))
+  const imports = [...parts].sort(([a], [b]) => a.localeCompare(b)).map(([component, names]) => importLine([...names].sort(), `@oceancn/${framework}/${component}`))
   return target.file([...(icons.size ? target.iconImport([...icons].sort()) : []), ...imports], body)
 }
 

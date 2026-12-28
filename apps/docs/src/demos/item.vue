@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { PhDotsThree, PhShieldCheck } from "@phosphor-icons/vue"
-import { Avatar, AvatarFallback } from "@oceanui/vue/avatar"
-import { Button } from "@oceanui/vue/button"
+import { Avatar, AvatarFallback } from "@oceancn/vue/avatar"
+import { Button } from "@oceancn/vue/button"
 import {
   Item,
   ItemActions,
@@ -10,7 +10,7 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
-} from "@oceanui/vue/item"
+} from "@oceancn/vue/item"
 
 const members = [
   { name: "Rina Ayu", initials: "RA", role: "Pemilik" },

@@ -60,7 +60,7 @@ const phosphorVue = (name) => `Ph${name.replace(/Icon$/, '')}`
 
 const reactModule = localModule('@/registry/bases/base/', ['cn'])
 const aliasImport = (local) =>
-  local.kind === 'utils' ? '@/lib/utils' : `@/registry/oceanui/${local.kind}/${local.name}`
+  local.kind === 'utils' ? '@/lib/utils' : `@/registry/oceancn/${local.kind}/${local.name}`
 
 export const frameworks = {
   react: {

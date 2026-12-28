@@ -1,5 +1,5 @@
-import { Button } from "@oceanui/react/button"
-import { Spinner } from "@oceanui/react/spinner"
+import { Button } from "@oceancn/react/button"
+import { Spinner } from "@oceancn/react/spinner"
 
 export default function Contoh() {
   return (

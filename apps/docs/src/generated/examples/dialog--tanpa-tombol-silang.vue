@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button } from "@oceanui/vue/button"
+import { Button } from "@oceancn/vue/button"
 import {
   Dialog,
   DialogClose,
@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@oceanui/vue/dialog"
+} from "@oceancn/vue/dialog"
 </script>
 
 <template>

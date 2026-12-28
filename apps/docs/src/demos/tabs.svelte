@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Tabs, TabsContent, TabsList, TabsTrigger } from "@oceanui/svelte/tabs"
+  import { Tabs, TabsContent, TabsList, TabsTrigger } from "@oceancn/svelte/tabs"
 </script>
 
 <div class="grid w-full max-w-md gap-8">

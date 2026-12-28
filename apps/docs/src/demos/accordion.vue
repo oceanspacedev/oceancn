@@ -4,7 +4,7 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@oceanui/vue/accordion"
+} from "@oceancn/vue/accordion"
 </script>
 
 <template>

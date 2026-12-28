@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Label } from "@oceanui/vue/label"
-import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@oceanui/vue/native-select"
+import { Label } from "@oceancn/vue/label"
+import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@oceancn/vue/native-select"
 </script>
 
 <template>

@@ -2,7 +2,7 @@
   import CheckIcon from "phosphor-svelte/lib/CheckIcon"
   import PencilSimpleIcon from "phosphor-svelte/lib/PencilSimpleIcon"
   import WarningCircleIcon from "phosphor-svelte/lib/WarningCircleIcon"
-  import { Trace, TraceIcon, TraceLine, TraceTitle } from "@oceanui/svelte/trace"
+  import { Trace, TraceIcon, TraceLine, TraceTitle } from "@oceancn/svelte/trace"
 </script>
 
 <Trace class="w-full max-w-sm">

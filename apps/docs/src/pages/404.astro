@@ -1,5 +1,5 @@
 ---
-import { buttonVariants } from "@oceanui/react/button"
+import { buttonVariants } from "@oceancn/react/button"
 import { documented } from "../data/components"
 import Base from "../layouts/Base.astro"
 import { link } from "../lib/frameworks"
@@ -7,12 +7,12 @@ import { link } from "../lib/frameworks"
 const names = Object.fromEntries(documented.map(({ slug, name }) => [slug, name]))
 ---
 
-<Base title="Halaman tidak ditemukan" description="Halaman ini tidak ada di situs Ocean UI.">
+<Base title="Halaman tidak ditemukan" description="Halaman ini tidak ada di situs oceancn/ui.">
   <div class="flex min-h-[calc(100dvh-3rem)] flex-col">
     <div class="px-4 pt-12 sm:px-8 sm:pt-16 lg:px-12">
       <h1 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Halaman tidak ditemukan</h1>
       <p class="mt-3 max-w-2xl text-base text-pretty">
-        <span data-address class="wrap-anywhere">Alamat ini tidak ada di situs Ocean UI.</span>{" "}
+        <span data-address class="wrap-anywhere">Alamat ini tidak ada di situs oceancn/ui.</span>{" "}
         <span data-guess data-names={JSON.stringify(names)} data-base={link("/komponen/")} hidden>
           Mungkin maksud Anda <a class="text-link underline underline-offset-4"></a>?
         </span>

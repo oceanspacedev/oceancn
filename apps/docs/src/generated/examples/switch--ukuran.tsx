@@ -1,4 +1,4 @@
-import { Switch } from "@oceanui/react/switch"
+import { Switch } from "@oceancn/react/switch"
 
 export default function Contoh() {
   return (

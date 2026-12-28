@@ -6,7 +6,7 @@ import {
   PaginationItem,
   PaginationNext,
   PaginationPrevious,
-} from "@oceanui/vue/pagination"
+} from "@oceancn/vue/pagination"
 </script>
 
 <template>

@@ -1,6 +1,6 @@
 import { MagnifyingGlassIcon } from "@phosphor-icons/react"
-import { Marker, MarkerContent, MarkerIcon } from "@oceanui/react/marker"
-import { Spinner } from "@oceanui/react/spinner"
+import { Marker, MarkerContent, MarkerIcon } from "@oceancn/react/marker"
+import { Spinner } from "@oceancn/react/spinner"
 
 export default function MarkerDemo() {
   return (

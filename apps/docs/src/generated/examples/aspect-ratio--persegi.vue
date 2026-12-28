@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AspectRatio } from "@oceanui/vue/aspect-ratio"
+import { AspectRatio } from "@oceancn/vue/aspect-ratio"
 </script>
 
 <template>

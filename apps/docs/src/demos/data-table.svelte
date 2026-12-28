@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Badge } from "@oceanui/svelte/badge"
-  import { Button } from "@oceanui/svelte/button"
-  import { DataTable, createDataTableColumnHelper, renderSnippet } from "@oceanui/svelte/data-table"
+  import { Badge } from "@oceancn/svelte/badge"
+  import { Button } from "@oceancn/svelte/button"
+  import { DataTable, createDataTableColumnHelper, renderSnippet } from "@oceancn/svelte/data-table"
 
   type Invoice = { id: string; customer: string; status: string; due: Date; total: number }
 

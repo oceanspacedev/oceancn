@@ -1,4 +1,4 @@
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@oceanui/react/resizable"
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@oceancn/react/resizable"
 
 export default function ResizableDemo() {
   return (

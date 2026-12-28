@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { Avatar, AvatarFallback } from "@oceanui/svelte/avatar"
-  import { Bubble, BubbleContent, BubbleGroup } from "@oceanui/svelte/bubble"
+  import { Avatar, AvatarFallback } from "@oceancn/svelte/avatar"
+  import { Bubble, BubbleContent, BubbleGroup } from "@oceancn/svelte/bubble"
   import {
     Message,
     MessageAvatar,
     MessageContent,
     MessageFooter,
     MessageHeader,
-  } from "@oceanui/svelte/message"
+  } from "@oceancn/svelte/message"
 </script>
 
 <div class="flex w-full max-w-sm flex-col gap-6">

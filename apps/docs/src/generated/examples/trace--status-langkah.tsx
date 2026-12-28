@@ -1,5 +1,5 @@
 import { CheckIcon, PencilSimpleIcon, WarningCircleIcon } from "@phosphor-icons/react"
-import { Trace, TraceIcon, TraceLine, TraceTitle } from "@oceanui/react/trace"
+import { Trace, TraceIcon, TraceLine, TraceTitle } from "@oceancn/react/trace"
 
 export default function Contoh() {
   return (

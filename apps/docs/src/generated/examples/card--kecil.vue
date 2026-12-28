@@ -5,7 +5,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@oceanui/vue/card"
+} from "@oceancn/vue/card"
 </script>
 
 <template>

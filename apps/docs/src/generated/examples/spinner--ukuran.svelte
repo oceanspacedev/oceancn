@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Spinner } from "@oceanui/svelte/spinner"
+  import { Spinner } from "@oceancn/svelte/spinner"
 </script>
 
 <div class="flex items-center gap-4">

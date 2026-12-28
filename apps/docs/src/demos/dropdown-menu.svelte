@@ -2,7 +2,7 @@
   import CopyIcon from "phosphor-svelte/lib/CopyIcon"
   import PencilSimpleIcon from "phosphor-svelte/lib/PencilSimpleIcon"
   import TrashIcon from "phosphor-svelte/lib/TrashIcon"
-  import { buttonVariants } from "@oceanui/svelte/button"
+  import { buttonVariants } from "@oceancn/svelte/button"
   import {
     DropdownMenu,
     DropdownMenuContent,
@@ -12,7 +12,7 @@
     DropdownMenuSeparator,
     DropdownMenuShortcut,
     DropdownMenuTrigger,
-  } from "@oceanui/svelte/dropdown-menu"
+  } from "@oceancn/svelte/dropdown-menu"
 </script>
 
 <DropdownMenu>

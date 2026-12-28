@@ -1,7 +1,7 @@
 <script lang="ts">
   import { toast } from "svelte-sonner"
-  import { Button } from "@oceanui/svelte/button"
-  import { Toaster } from "@oceanui/svelte/sonner"
+  import { Button } from "@oceancn/svelte/button"
+  import { Toaster } from "@oceancn/svelte/sonner"
 
   function send() {
     toast("Faktur dikirim", {

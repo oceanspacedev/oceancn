@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { Avatar, AvatarFallback } from "@oceanui/vue/avatar"
-import { Button } from "@oceanui/vue/button"
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@oceanui/vue/hover-card"
+import { Avatar, AvatarFallback } from "@oceancn/vue/avatar"
+import { Button } from "@oceancn/vue/button"
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@oceancn/vue/hover-card"
 </script>
 
 <template>

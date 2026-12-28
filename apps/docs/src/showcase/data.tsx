@@ -1,13 +1,13 @@
 import { useState } from "react"
 import { ChatCircleIcon, CheckIcon, CreditCardIcon, TruckIcon } from "@phosphor-icons/react"
-import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount } from "@oceanui/react/avatar"
-import { Badge } from "@oceanui/react/badge"
-import { Button } from "@oceanui/react/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@oceanui/react/card"
-import { Checkbox } from "@oceanui/react/checkbox"
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@oceanui/react/item"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@oceanui/react/table"
-import { Tabs, TabsList, TabsTrigger } from "@oceanui/react/tabs"
+import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount } from "@oceancn/react/avatar"
+import { Badge } from "@oceancn/react/badge"
+import { Button } from "@oceancn/react/button"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@oceancn/react/card"
+import { Checkbox } from "@oceancn/react/checkbox"
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@oceancn/react/item"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@oceancn/react/table"
+import { Tabs, TabsList, TabsTrigger } from "@oceancn/react/tabs"
 
 const orders = [
   { id: "INV-012", status: "Lunas", tint: "bg-success-tint text-success-text", total: "450.000" },
