@@ -8,8 +8,8 @@
     "@phosphor-icons/react@^2.1.10"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/react/button.json",
-    "http://localhost:4321/r/react/input-group.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/react/button.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/react/input-group.json"
   ],
   "files": [
     {

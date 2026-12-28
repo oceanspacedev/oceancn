@@ -8,7 +8,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/react/toggle.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/react/toggle.json"
   ],
   "files": [
     {

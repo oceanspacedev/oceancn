@@ -7,7 +7,7 @@
     "@phosphor-icons/vue@^2.2.1"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/vue/button.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/button.json"
   ],
   "files": [
     {

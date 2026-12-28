@@ -12,7 +12,7 @@ Tim yang memakai lebih dari satu framework biasanya merawat gaya yang sama berka
 - **Lengkap.** 65 komponen di ketiga framework, termasuk [DataTable](#datatable), ditambah 6 komponen khusus Vue atau Svelte.
 - **Tampilan sama.** Vue dan Svelte dibandingkan dengan React lewat tangkapan layar, di tema terang dan gelap.
 - **Komponen asli tiap framework.** Bukan web component atau pembungkus, jadi cara pakainya sama seperti shadcn biasa.
-- **Kode jadi milik Anda.** Komponen dipasang lewat CLI shadcn dan masuk ke proyek Anda.
+- **Satu perintah.** Komponen dan semua yang dibutuhkannya dipasang sekaligus, dan kodenya masuk ke proyek Anda.
 - **Teks mudah dibaca.** Warna teks utama diuji terhadap standar kontras WCAG AA.
 
 | | React | Vue | Svelte |
@@ -21,86 +21,34 @@ Tim yang memakai lebih dari satu framework biasanya merawat gaya yang sama berka
 | Perilaku | Base UI | Reka UI | Bits UI |
 | Ikon | Phosphor | Phosphor | Phosphor |
 
-## Mulai
-
-Perlu [Node](https://nodejs.org) 22.12 atau lebih baru dan [pnpm](https://pnpm.io).
-
-```bash
-git clone https://github.com/oceanspacedev/oceanui.git
-cd oceanui
-pnpm install
-pnpm dev
-```
-
-Buka http://localhost:4321. Pilih framework di kanan atas, atau **Bandingkan** untuk melihat ketiganya sekaligus.
-
 ## Pakai di proyek Anda
 
-> [!NOTE]
-> Registry belum tersedia online. Biarkan `pnpm dev` berjalan selama memasang komponen, atau [terbitkan registry sendiri](#menerbitkan-registry).
-
-Proyek Anda perlu Tailwind CSS 4. Lewati `init` kalau sudah ada `components.json`. Tema cukup dipasang sekali, dan akan mengganti warna, radius dan font bawaan shadcn.
-
-<details open>
-<summary><strong>React</strong></summary>
+Jalankan di folder proyek React, Vue atau Svelte Anda:
 
 ```bash
-npx shadcn@latest init -b base
-npx shadcn@latest add http://localhost:4321/r/react/theme.json
-npx shadcn@latest add http://localhost:4321/r/react/button.json
+curl -fsSL https://raw.githubusercontent.com/oceanspacedev/oceanui/main/cli/oceanui.mjs | node - add button
 ```
+
+Lalu pakai:
 
 ```tsx
 import { Button } from "@/components/ui/button"
 
-export function Simpan() {
-  return <Button>Simpan</Button>
-}
-```
-
-</details>
-
-<details>
-<summary><strong>Vue</strong></summary>
-
-```bash
-npx shadcn-vue@latest init
-npx shadcn-vue@latest add http://localhost:4321/r/vue/theme.json
-npx shadcn-vue@latest add http://localhost:4321/r/vue/button.json
-```
-
-```vue
-<script setup lang="ts">
-import { Button } from "@/components/ui/button"
-</script>
-
-<template>
-  <Button>Simpan</Button>
-</template>
-```
-
-</details>
-
-<details>
-<summary><strong>Svelte</strong></summary>
-
-```bash
-npx shadcn-svelte@latest init
-npx shadcn-svelte@latest add http://localhost:4321/r/svelte/theme.json
-npx shadcn-svelte@latest add http://localhost:4321/r/svelte/button.json
-```
-
-```svelte
-<script lang="ts">
-  import { Button } from "$lib/components/ui/button/index.js"
-</script>
-
 <Button>Simpan</Button>
 ```
 
-</details>
+Itu saja. Perintahnya mengenali framework Anda dan menyiapkan yang belum ada: Tailwind CSS, alias `@/`, shadcn dan tema Ocean UI. Tema mengganti warna, radius dan font proyek, dan hanya dipasang sekali. Di proyek Vite baru, CSS contoh bawaannya dipindahkan ke file `.contoh.css` karena menimpa tema.
 
-Untuk komponen lain, ganti `button` dengan nama dari daftar di bawah.
+| Setelah `node -` | Fungsi |
+| --- | --- |
+| `add button card dialog` | Memasang beberapa komponen sekaligus |
+| `add --all` | Memasang semua komponen |
+| `add button --overwrite` | Mengganti komponen dengan versi terbaru |
+| `list` | Menampilkan semua nama komponen |
+
+Komponen yang sudah Anda ubah tidak ditimpa, kecuali dengan `--overwrite`.
+
+Di Svelte, impornya `#lib/components/ui/button/index.js`, atau `$lib/…` untuk SvelteKit 2. Perlu [Node](https://nodejs.org) 22.12 atau lebih baru. Penyiapan otomatis Tailwind dan alias berlaku untuk proyek Vite dan SvelteKit. Untuk Next.js, Nuxt dan lainnya, siapkan Tailwind CSS 4 lebih dulu.
 
 ## Komponen
 
@@ -126,23 +74,19 @@ Beberapa komponen tidak disediakan shadcn di semua framework, jadi ditulis di si
 Tabel dengan urutan, pencarian, pilihan baris, halaman dan pengaturan kolom. Semua data dimuat sekaligus di browser. Dibangun di atas [TanStack Table](https://tanstack.com/table).
 
 ```tsx
-import { DataTable, createDataTableColumnHelper } from "@/components/ui/data-table"
+import { DataTable } from "@/components/ui/data-table"
 
-type Faktur = { id: string; pelanggan: string; total: number }
-
-const kolom = createDataTableColumnHelper<Faktur>()
-const columns = kolom.columns([
-  kolom.accessor("id", { header: "Faktur" }),
-  kolom.accessor("pelanggan", { header: "Pelanggan" }),
-  kolom.accessor("total", { header: "Total", meta: { align: "end" } }),
-])
-
-export function DaftarFaktur({ data }: { data: Faktur[] }) {
-  return <DataTable columns={columns} data={data} getRowId={(faktur) => faktur.id} selectable />
-}
+<DataTable
+  data={faktur}
+  columns={[
+    { accessorKey: "id", header: "Faktur" },
+    { accessorKey: "pelanggan", header: "Pelanggan" },
+    { accessorKey: "total", header: "Total", meta: { align: "end" } },
+  ]}
+/>
 ```
 
-Kolom dan pengaturannya sama di Vue dan Svelte.
+Kolom dan pengaturannya sama di Vue dan Svelte. Semua pengaturan di bawah ini opsional.
 
 | Pengaturan | Bawaan | Fungsi |
 | --- | --- | --- |
@@ -189,6 +133,7 @@ Ketiga versi shadcn memakai kelas penanda yang sama, misalnya `cn-button`. Build
 ```
 packages/styles     Gaya. Satu-satunya paket yang diedit.
 components          Komponen yang tidak disediakan shadcn, ditulis tangan
+cli                 Perintah untuk memasang komponen
 packages/react      Hasil build, jangan diedit
 packages/vue        Hasil build, jangan diedit
 packages/svelte     Hasil build, jangan diedit
@@ -198,6 +143,17 @@ scripts             Build, sinkronisasi dan tes
 ```
 
 ## Pengembangan
+
+Perlu [Node](https://nodejs.org) 22.12 atau lebih baru dan [pnpm](https://pnpm.io).
+
+```bash
+git clone https://github.com/oceanspacedev/oceanui.git
+cd oceanui
+pnpm install
+pnpm dev
+```
+
+Buka http://localhost:4321. Pilih framework di kanan atas, atau **Bandingkan** untuk melihat ketiganya sekaligus.
 
 | Perintah | Fungsi |
 | --- | --- |
@@ -224,13 +180,23 @@ pnpm build && pnpm check && pnpm test:parity
 
 Build berhenti dan menyebut penyebabnya kalau ada patch yang tidak cocok lagi dengan sumber baru, atau ada komponen baru yang belum tersedia di semua framework.
 
-### Menerbitkan registry
+### Merilis perubahan
 
-Situs dan registry berupa file statis, jadi bisa ditaruh di hosting mana pun.
+Komponen diambil langsung dari cabang `main` di GitHub, jadi perubahan terbit begitu masuk ke `main`. Jalankan `pnpm build:style` dan ikutkan hasilnya di commit.
 
-1. Ubah `registryUrl` di [`oceanui.config.json`](oceanui.config.json) menjadi alamat publik Anda, misalnya `https://ui.contoh.com/r`.
-2. Jalankan `pnpm build`.
-3. Unggah isi `apps/docs/dist`.
+Untuk mencoba registry sebelum terbit, biarkan server ini berjalan:
+
+```bash
+OCEANUI_REGISTRY_URL=http://localhost:4321/r pnpm dev
+```
+
+Lalu di proyek percobaan, dengan `../oceanui` sebagai letak repo ini:
+
+```bash
+OCEANUI_REGISTRY_URL=http://localhost:4321/r node ../oceanui/cli/oceanui.mjs add button
+```
+
+Setelah selesai, jalankan `pnpm build:style` untuk mengembalikan alamat aslinya.
 
 ## Kredit
 

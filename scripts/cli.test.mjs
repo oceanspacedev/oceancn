@@ -1,0 +1,205 @@
+// Runs cli/oceanui.mjs in small projects. npm and npx are stand-ins that note how they were called, so nothing is downloaded.
+import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { createServer } from 'node:http'
+import os from 'node:os'
+import path from 'node:path'
+import { after, test } from 'node:test'
+
+const root = path.resolve(import.meta.dirname, '..')
+const cli = await readFile(path.join(root, 'cli/oceanui.mjs'), 'utf8')
+const index = await readFile(path.join(root, 'apps/docs/public/r/index.json'), 'utf8')
+const temporary = await mkdtemp(path.join(os.tmpdir(), 'oceanui-cli-'))
+const server = createServer((_, response) => response.end(index))
+await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
+const registry = `http://127.0.0.1:${server.address().port}`
+after(async () => {
+  server.close()
+  await rm(temporary, { recursive: true })
+})
+
+// Like the real ones: `init` writes components.json, and `add` writes each component and its button. ONLY limits what arrives.
+const standIn = `#!/usr/bin/env node
+const fs = require('node:fs'), path = require('node:path')
+const args = process.argv.slice(2)
+fs.appendFileSync('calls.log', [path.basename(process.argv[1]), ...args].join(' ') + '\\n')
+if (args.includes('init')) {
+  const css = args.includes('--css') ? args[args.indexOf('--css') + 1] : 'src/index.css'
+  fs.writeFileSync('components.json', JSON.stringify({ tailwind: { css }, aliases: { components: '@/components', ui: '@/components/ui' } }))
+  if (process.env.INIT_FAILS) process.exit(1)
+}
+if (args.includes('add') && args.includes('--yes')) {
+  fs.mkdirSync('src/components/ui', { recursive: true })
+  for (const name of args.filter((a) => a.startsWith('http')).map((a) => path.basename(a, '.json')).concat('button')) {
+    if (process.env.ONLY && process.env.ONLY !== name) continue
+    if (name === 'theme') fs.appendFileSync('src/index.css', '--color-recessed: x;')
+    else fs.writeFileSync('src/components/ui/' + name + '.tsx', 'new ' + name)
+  }
+}`
+const bin = path.join(temporary, 'bin')
+await mkdir(bin)
+for (const name of ['npm', 'npx']) {
+  await writeFile(path.join(bin, name), standIn)
+  await chmod(path.join(bin, name), 0o755)
+}
+
+let count = 0
+async function project(files) {
+  const directory = path.join(temporary, `project-${count++}`)
+  for (const [file, text] of Object.entries(files)) {
+    await mkdir(path.dirname(path.join(directory, file)), { recursive: true })
+    await writeFile(path.join(directory, file), typeof text === 'string' ? text : JSON.stringify(text))
+  }
+  await mkdir(directory, { recursive: true })
+  const read = (file) => readFile(path.join(directory, file), 'utf8').catch(() => '')
+  /** Pipes the script into Node, as the README does. */
+  const run = (args, env = {}) =>
+    new Promise((resolve) => {
+      const child = spawn(process.execPath, ['-', ...args], {
+        cwd: directory,
+        env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}`, OCEANUI_REGISTRY_URL: registry, ...env },
+      })
+      let output = ''
+      child.stdout.on('data', (chunk) => (output += chunk))
+      child.stderr.on('data', (chunk) => (output += chunk))
+      child.on('close', (code) => resolve({ code, output }))
+      child.stdin.end(cli)
+    })
+  return { read, run }
+}
+
+const vite = {
+  'package.json': { dependencies: { react: '19' }, devDependencies: { vite: '8' } },
+  'vite.config.ts': "import react from '@vitejs/plugin-react'\nexport default defineConfig({\n  plugins: [react()],\n})\n",
+  'tsconfig.json': '{\n  "files": [],\n  "references": []\n}\n',
+  'tsconfig.app.json': '{\n  "compilerOptions": {\n    /* Bundler mode */\n    "noEmit": true\n  }\n}\n',
+  'src/main.tsx': "import './index.css'\n",
+  'src/index.css': 'body { margin: 0 }\n',
+}
+const ready = {
+  'package.json': { dependencies: { react: '19' } },
+  'components.json': { tailwind: { css: 'src/index.css' }, aliases: { components: '@/components', ui: '@/components/ui' } },
+  'src/index.css': '--color-recessed: x;',
+}
+
+test('uses the registry that the components are built for', async () => {
+  const { registryUrl } = JSON.parse(await readFile(path.join(root, 'oceanui.config.json'), 'utf8'))
+  assert.ok(cli.includes(`'${registryUrl}'`), registryUrl)
+})
+
+test('sets up an empty Vite project, then adds the theme and the component', async () => {
+  const { read, run } = await project(vite)
+  const { code, output } = await run(['add', 'card'])
+  assert.equal(code, 0, output)
+  assert.match(output, /Impor dari "@\/components\/ui\/card"/)
+  const config = await read('vite.config.ts')
+  assert.match(config, /plugins: \[tailwindcss\(\), react\(\)\]/)
+  assert.match(config, /alias: \{ '@': fileURLToPath/)
+  assert.match(await read('src/index.css'), /^@import "tailwindcss";\nbody/)
+  assert.deepEqual(JSON.parse(await read('tsconfig.json')).compilerOptions.paths, { '@/*': ['./src/*'] })
+  assert.match(await read('tsconfig.app.json'), /"paths": \{ "@\/\*": \["\.\/src\/\*"\] \},\n    \/\* Bundler mode/)
+  assert.deepEqual((await read('calls.log')).trim().split('\n'), [
+    'npm install -D tailwindcss @tailwindcss/vite @types/node',
+    'npx -y shadcn@latest init -b base -p nova -y --no-monorepo',
+    `npx -y shadcn@latest add ${registry}/react/theme.json ${registry}/react/card.json --yes --overwrite`,
+  ])
+})
+
+test('moves the styles of the example page aside, because they override the theme', async () => {
+  const example = ':root { --social-bg: red; font: 18px sans-serif }\n'
+  const { read, run } = await project({ ...vite, 'src/index.css': example })
+  const { output } = await run(['add', 'card'])
+  assert.match(await read('src/index.css'), /^@import "tailwindcss";\n--color-recessed/)
+  assert.equal(await read('src/index.contoh.css'), example)
+  assert.match(output, /dipindahkan ke src\/index\.contoh\.css/)
+})
+
+test('adds the alias only where it is missing, as in `create vue`', async () => {
+  const { read, run } = await project({
+    ...vite,
+    'package.json': { dependencies: { vue: '3', tailwindcss: '4' } },
+    'vite.config.ts': "export default defineConfig({\n  plugins: [vue()],\n  resolve: { alias: { '@': '/src' } },\n})\n",
+    'tsconfig.app.json': '{ "compilerOptions": { "paths": { "@/*": ["./src/*"] } } }',
+  })
+  const { code, output } = await run(['add', 'card'])
+  assert.equal(code, 0, output)
+  assert.deepEqual(JSON.parse(await read('tsconfig.json')).compilerOptions.paths, { '@/*': ['./src/*'] })
+  assert.doesNotMatch(await read('vite.config.ts'), /fileURLToPath/)
+  assert.doesNotMatch(await read('calls.log'), /install/)
+})
+
+test('changes nothing in a Vite project it cannot read', async () => {
+  const { read, run } = await project({ ...vite, 'vite.config.ts': 'export default makeConfig()\n' })
+  const { code, output } = await run(['add', 'card'])
+  assert.equal(code, 1)
+  assert.match(output, /plugins tidak ditemukan/)
+  assert.equal(await read('calls.log'), '')
+  assert.equal(await read('src/index.css'), vite['src/index.css'])
+})
+
+test('keeps edited components and still adds the others', async () => {
+  const { read, run } = await project({ ...ready, 'src/components/ui/button.tsx': 'my button' })
+  const { code, output } = await run(['add', 'card'])
+  assert.equal(code, 0, output)
+  assert.equal(await read('src/components/ui/button.tsx'), 'my button')
+  assert.equal(await read('src/components/ui/card.tsx'), 'new card')
+  assert.match(output, /Dibiarkan[^]*src\/components\/ui\/button\.tsx/)
+  assert.doesNotMatch(await read('calls.log'), /theme\.json/)
+})
+
+test('replaces edited components with --overwrite', async () => {
+  const { read, run } = await project({ ...ready, 'src/components/ui/button.tsx': 'my button' })
+  assert.doesNotMatch((await run(['add', 'button', '--overwrite'])).output, /Dibiarkan/)
+  assert.equal(await read('src/components/ui/button.tsx'), 'new button')
+})
+
+test('does not call a file edited when only "use client" differs', async () => {
+  const { run } = await project({ ...ready, 'src/components/ui/button.tsx': '"use client"\n\nnew button' })
+  assert.doesNotMatch((await run(['add', 'card'])).output, /Dibiarkan/)
+})
+
+test('fails when shadcn reports success without installing everything', async () => {
+  const { run } = await project(ready)
+  const { code, output } = await run(['add', 'card', 'badge'], { ONLY: 'card' })
+  assert.equal(code, 1)
+  assert.match(output, /Tidak terpasang: badge/)
+})
+
+test('a failed setup is tried again the next time', async () => {
+  const { read, run } = await project({ ...vite, 'package.json': { dependencies: { react: '19', tailwindcss: '4' } }, 'tsconfig.json': '{ "compilerOptions": { "paths": { "@/*": ["./src/*"] } } }' })
+  assert.equal((await run(['add', 'card'], { INIT_FAILS: '1' })).code, 1)
+  assert.equal(await read('components.json'), '')
+})
+
+for (const [version, imports, lib] of [['3', { '#lib/*': './src/lib/*' }, '#lib'], ['2', undefined, '$lib']]) {
+  test(`uses ${lib} in SvelteKit ${version}`, async () => {
+    const { read, run } = await project({
+      'package.json': { imports, devDependencies: { svelte: '5', '@sveltejs/kit': version, tailwindcss: '4' } },
+      'src/routes/layout.css': "@import 'tailwindcss';\n",
+    })
+    const { output } = await run(['add', 'card'])
+    assert.ok((await read('calls.log')).includes(`--css src/routes/layout.css --no-reinstall --components-alias ${lib}/components --lib-alias ${lib} `), output)
+  })
+}
+
+test('explains what is wrong', async () => {
+  const both = { 'package.json': { dependencies: { react: '19', vue: '3' } } }
+  const cases = [
+    [{}, ['add', 'card'], /Tidak ada package\.json/],
+    [{ 'package.json': {} }, ['add', 'card'], /tidak ditemukan di package\.json/],
+    [both, ['add', 'card'], /React dan Vue\. Tambahkan salah satu: --react atau --vue/],
+    [ready, ['add'], /Sebutkan komponennya/],
+    [ready, ['add', 'stepper'], /"stepper" hanya ada untuk Vue/],
+    [ready, ['add', 'table-data'], /Tidak ada komponen "table-data"\. Mungkin maksud Anda: table/],
+    [ready, ['add', 'card', '--force'], /Pilihan tidak dikenal: --force/],
+  ]
+  await Promise.all(cases.map(async ([files, args, message]) => {
+    const { read, run } = await project(files)
+    const { code, output } = await run(args)
+    assert.equal(code, 1, args.join(' '))
+    assert.match(output, message)
+    assert.equal(await read('calls.log'), '')
+  }))
+  assert.equal((await (await project(both)).run(['list', '--vue'])).output.trim(), JSON.parse(index).vue.join('\n'))
+})

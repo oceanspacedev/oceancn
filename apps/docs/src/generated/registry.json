@@ -1,5 +1,4 @@
 {
-  "registryUrl": "http://localhost:4321/r",
   "frameworks": {
     "react": {
       "accordion": {

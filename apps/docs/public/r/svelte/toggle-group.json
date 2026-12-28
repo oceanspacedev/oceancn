@@ -8,7 +8,7 @@
     "tailwind-variants"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/svelte/toggle.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/toggle.json"
   ],
   "files": [
     {

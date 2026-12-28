@@ -9,8 +9,8 @@
     "reka-ui"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/vue/dialog.json",
-    "http://localhost:4321/r/vue/input-group.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/dialog.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/input-group.json"
   ],
   "files": [
     {

@@ -9,12 +9,12 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/react/button.json",
-    "http://localhost:4321/r/react/input.json",
-    "http://localhost:4321/r/react/separator.json",
-    "http://localhost:4321/r/react/sheet.json",
-    "http://localhost:4321/r/react/skeleton.json",
-    "http://localhost:4321/r/react/tooltip.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/react/button.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/react/input.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/react/separator.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/react/sheet.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/react/skeleton.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/react/tooltip.json"
   ],
   "files": [
     {

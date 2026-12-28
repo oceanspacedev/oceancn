@@ -8,8 +8,8 @@
     "cmdk"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/react/dialog.json",
-    "http://localhost:4321/r/react/input-group.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/react/dialog.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/react/input-group.json"
   ],
   "files": [
     {

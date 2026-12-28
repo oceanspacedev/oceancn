@@ -8,13 +8,13 @@
     "phosphor-svelte@^3.0.1"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/svelte/button.json",
-    "http://localhost:4321/r/svelte/checkbox.json",
-    "http://localhost:4321/r/svelte/dropdown-menu.json",
-    "http://localhost:4321/r/svelte/input-group.json",
-    "http://localhost:4321/r/svelte/select.json",
-    "http://localhost:4321/r/svelte/skeleton.json",
-    "http://localhost:4321/r/svelte/table.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/button.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/checkbox.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/dropdown-menu.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/input-group.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/select.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/skeleton.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/table.json"
   ],
   "files": [
     {

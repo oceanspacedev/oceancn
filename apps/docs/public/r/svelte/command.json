@@ -8,8 +8,8 @@
     "phosphor-svelte@^3.0.1"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/svelte/dialog.json",
-    "http://localhost:4321/r/svelte/input-group.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/dialog.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/input-group.json"
   ],
   "files": [
     {

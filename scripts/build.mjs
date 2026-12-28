@@ -286,7 +286,8 @@ export async function build() {
   for (const slug of demos) {
     output.set(`apps/docs/src/generated/previews/${slug}.astro`, preview(slug, partialComponents[slug] ?? names))
   }
-  output.set('apps/docs/src/generated/registry.json', json({ registryUrl, frameworks: index }))
+  output.set('apps/docs/src/generated/registry.json', json({ frameworks: index }))
+  output.set('apps/docs/public/r/index.json', json(Object.fromEntries(names.map((name) => [name, Object.keys(index[name]).sort()])))) // for cli/oceanui.mjs
 
   const usage = names.map((name, i) => {
     const patched = patches.filter((patch) => !patch.frameworks || patch.frameworks.includes(name))

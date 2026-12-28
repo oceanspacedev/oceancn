@@ -9,7 +9,7 @@
     "shiki"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/react/button.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/react/button.json"
   ],
   "files": [
     {

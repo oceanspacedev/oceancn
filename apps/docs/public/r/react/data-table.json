@@ -8,13 +8,13 @@
     "@tanstack/react-table"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/react/button.json",
-    "http://localhost:4321/r/react/checkbox.json",
-    "http://localhost:4321/r/react/dropdown-menu.json",
-    "http://localhost:4321/r/react/input-group.json",
-    "http://localhost:4321/r/react/select.json",
-    "http://localhost:4321/r/react/skeleton.json",
-    "http://localhost:4321/r/react/table.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/react/button.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/react/checkbox.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/react/dropdown-menu.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/react/input-group.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/react/select.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/react/skeleton.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/react/table.json"
   ],
   "files": [
     {

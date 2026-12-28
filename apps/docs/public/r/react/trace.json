@@ -7,7 +7,7 @@
     "@phosphor-icons/react@^2.1.10"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/react/collapsible.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/react/collapsible.json"
   ],
   "files": [
     {

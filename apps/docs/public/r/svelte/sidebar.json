@@ -9,12 +9,12 @@
     "tailwind-variants"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/svelte/button.json",
-    "http://localhost:4321/r/svelte/input.json",
-    "http://localhost:4321/r/svelte/separator.json",
-    "http://localhost:4321/r/svelte/sheet.json",
-    "http://localhost:4321/r/svelte/skeleton.json",
-    "http://localhost:4321/r/svelte/tooltip.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/button.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/input.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/separator.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/sheet.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/skeleton.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/tooltip.json"
   ],
   "files": [
     {

@@ -36,11 +36,7 @@ const list = new Intl.ListFormat("id", { type: "conjunction" })
       install.length > 0 && (
         <section class="grid grid-cols-1 gap-3">
           <h2 class="text-base font-semibold">Pasang</h2>
-          {available.map((framework) => (
-            <div data-for={shownFor(framework)}>
-              <Command code={addCommand(framework, ...install)} />
-            </div>
-          ))}
+          <Command code={addCommand(...install)} />
         </section>
       )
     }

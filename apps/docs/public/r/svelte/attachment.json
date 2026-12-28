@@ -7,7 +7,7 @@
     "tailwind-variants"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/svelte/button.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/button.json"
   ],
   "files": [
     {

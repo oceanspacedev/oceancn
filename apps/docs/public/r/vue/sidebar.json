@@ -10,12 +10,12 @@
     "reka-ui"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/vue/button.json",
-    "http://localhost:4321/r/vue/input.json",
-    "http://localhost:4321/r/vue/separator.json",
-    "http://localhost:4321/r/vue/sheet.json",
-    "http://localhost:4321/r/vue/skeleton.json",
-    "http://localhost:4321/r/vue/tooltip.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/button.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/input.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/separator.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/sheet.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/skeleton.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/tooltip.json"
   ],
   "files": [
     {

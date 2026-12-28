@@ -1,6 +1,6 @@
 {
   "name": "oceanui",
-  "registryUrl": "http://localhost:4321/r",
+  "registryUrl": "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r",
   "frameworkOnly": {
     "form": [
       "vue"

@@ -8,13 +8,13 @@
     "@tanstack/vue-table"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/vue/button.json",
-    "http://localhost:4321/r/vue/checkbox.json",
-    "http://localhost:4321/r/vue/dropdown-menu.json",
-    "http://localhost:4321/r/vue/input-group.json",
-    "http://localhost:4321/r/vue/select.json",
-    "http://localhost:4321/r/vue/skeleton.json",
-    "http://localhost:4321/r/vue/table.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/button.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/checkbox.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/dropdown-menu.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/input-group.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/select.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/skeleton.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/table.json"
   ],
   "files": [
     {

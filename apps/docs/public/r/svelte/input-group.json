@@ -7,9 +7,9 @@
     "tailwind-variants"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/svelte/button.json",
-    "http://localhost:4321/r/svelte/input.json",
-    "http://localhost:4321/r/svelte/textarea.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/button.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/input.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/textarea.json"
   ],
   "files": [
     {
