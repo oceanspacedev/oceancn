@@ -175,9 +175,9 @@ onBeforeUnmount(() => {
     >
       <span
         data-slot="questionnaire-choice-indicator-dot"
-        class="hidden rounded-full group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block bg-contrast-foreground size-2"
+        class="hidden rounded-full group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block bg-contrast-foreground size-2 transition-[scale] duration-200 ease-(--ease-smooth) starting:scale-0"
       />
-      <PhCheck data-slot="questionnaire-choice-indicator-check" class="hidden group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block size-3" />
+      <PhCheck data-slot="questionnaire-choice-indicator-check" class="hidden group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block size-3 [clip-path:inset(0)] transition-[clip-path] duration-250 ease-(--ease-smooth) starting:[clip-path:inset(0_100%_0_0)]" />
     </span>
     <span
       data-slot="questionnaire-choice-label"

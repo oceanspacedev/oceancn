@@ -67,7 +67,7 @@ onUnmounted(() => {
     :id="id"
     ref="itemRef"
     data-slot="command-item"
-    :class="cn('group/command-item data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 data-highlighted:bg-fill data-selected:bg-fill data-highlighted:text-foreground data-selected:text-foreground relative flex cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 text-sm outline-hidden select-none [&_svg:not([class*=size-])]:size-4', props.class)"
+    :class="cn('group/command-item data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 data-highlighted:bg-fill data-selected:bg-fill data-highlighted:text-foreground data-selected:text-foreground relative flex cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 text-sm outline-hidden select-none [&_svg:not([class*=size-])]:size-4 supports-[anchor-scope:all]:data-highlighted:glide-to supports-[anchor-scope:all]:data-selected:glide-to', props.class)"
     @select="() => {
       filterState.search = ''
     }"

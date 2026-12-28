@@ -111,12 +111,15 @@ Semua gaya ada di `packages/styles`:
 | File | Isi |
 | --- | --- |
 | [`tokens.css`](packages/styles/tokens.css) | Warna, radius dan font |
+| [`motion.css`](packages/styles/motion.css) | Kurva gerak, sorotan yang meluncur, dan aturan untuk orang yang mengurangi gerakan |
 | [`components.css`](packages/styles/components.css) | Gaya tiap komponen, ditulis dengan `@apply` |
 | [`patches.json`](packages/styles/patches.json) | Perbaikan kode shadcn yang tidak bisa dijangkau lewat gaya |
 
 Selama `pnpm dev` berjalan, perubahan langsung terlihat di ketiga framework.
 
 **Mengganti warna merek:** ubah `--primary`, `--ring`, `--link`, `--sidebar-primary`, `--sidebar-ring` dan `--chart-1` di `tokens.css`, masing-masing di `:root` (terang) dan `.dark` (gelap). Lalu jalankan `pnpm test` untuk memeriksa kontrasnya.
+
+**Mengubah rasa geraknya:** ubah `--ease-smooth` di `motion.css`. Durasinya ada di tiap komponen, di `components.css`.
 
 ## Cara kerja
 
@@ -179,6 +182,7 @@ Buka http://localhost:4321. Pilih React, Vue atau Svelte di atas kodenya.
 | `pnpm check` | Memeriksa hasil build, tes, kontras warna dan tipe |
 | `pnpm test:parity` | Membandingkan tampilan ketiga framework. Jalankan `pnpm build` dulu. Perlu Google Chrome. |
 | `pnpm test:behavior` | Mencoba komponen interaktif dengan mouse dan papan ketik di ketiga framework. Syaratnya sama. |
+| `pnpm test:motion` | Merekam apa yang bergerak, lalu memastikan gerakannya sama di ketiga framework. Syaratnya sama. |
 | `pnpm sync --latest` | Mengambil versi shadcn terbaru |
 
 ### Menambah contoh
@@ -229,4 +233,4 @@ Setelah selesai, jalankan `pnpm build:style` untuk mengembalikan alamat aslinya.
 
 ## Kredit
 
-Dibangun dari [shadcn/ui](https://github.com/shadcn-ui/ui), [shadcn-vue](https://github.com/unovue/shadcn-vue), [shadcn-svelte](https://github.com/huntabyte/shadcn-svelte) dan [Cloudflare Kumo](https://github.com/cloudflare/kumo). Ocean UI tidak berafiliasi dengan proyek-proyek tersebut. Lisensinya ada di [NOTICE.md](NOTICE.md).
+Dibangun dari [shadcn/ui](https://github.com/shadcn-ui/ui), [shadcn-vue](https://github.com/unovue/shadcn-vue), [shadcn-svelte](https://github.com/huntabyte/shadcn-svelte) dan [Cloudflare Kumo](https://github.com/cloudflare/kumo), dengan gerakan yang dipelajari dari [affectUI](https://github.com/flohoeller/affectui). Ocean UI tidak berafiliasi dengan proyek-proyek tersebut. Lisensinya ada di [NOTICE.md](NOTICE.md).

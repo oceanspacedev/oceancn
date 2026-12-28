@@ -42,7 +42,7 @@
 	{variant}
 	{size}
 	aria-label={copied ? "Copied" : "Copy"}
-	class={cn(className)}
+	class={cn("data-copied:[&>svg]:animate-in data-copied:[&>svg]:fade-in-0 data-copied:[&>svg]:zoom-in-50 data-copied:[&>svg]:blur-in-2 data-copied:[&>svg]:duration-200 data-copied:[&>svg]:ease-(--ease-smooth)", className)}
 	onclick={(e) => {
 		onclick?.(e);
 		copy();

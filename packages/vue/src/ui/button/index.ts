@@ -4,7 +4,7 @@ import { cva } from "class-variance-authority"
 export { default as Button } from "./Button.vue"
 
 export const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 cursor-pointer rounded-lg border text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 [&_svg:not([class*=size-])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 cursor-pointer rounded-lg border text-sm font-medium transition duration-150 ease-(--ease-smooth) not-in-data-[slot=button-group]:active:not-aria-[haspopup]:scale-97 focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 [&_svg:not([class*=size-])]:size-4",
   {
     variants: {
       variant: {
@@ -20,10 +20,10 @@ export const buttonVariants = cva(
         "xs": "h-5 gap-1 rounded-sm px-1.5 text-xs has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 [&_svg:not([class*=size-])]:size-3",
         "sm": "h-6.5 gap-1 rounded-md px-2 text-xs has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*=size-])]:size-3.5",
         "lg": "h-10 gap-2 px-4 has-data-[icon=inline-end]:pr-3.5 has-data-[icon=inline-start]:pl-3.5",
-        "icon": "size-9",
-        "icon-xs": "size-5 rounded-sm [&_svg:not([class*=size-])]:size-3",
-        "icon-sm": "size-6.5 rounded-md [&_svg:not([class*=size-])]:size-3.5",
-        "icon-lg": "size-10",
+        "icon": "size-9 not-in-data-[slot=button-group]:active:not-aria-[haspopup]:scale-94",
+        "icon-xs": "size-5 rounded-sm [&_svg:not([class*=size-])]:size-3 not-in-data-[slot=button-group]:active:not-aria-[haspopup]:scale-94",
+        "icon-sm": "size-6.5 rounded-md [&_svg:not([class*=size-])]:size-3.5 not-in-data-[slot=button-group]:active:not-aria-[haspopup]:scale-94",
+        "icon-lg": "size-10 not-in-data-[slot=button-group]:active:not-aria-[haspopup]:scale-94",
       },
     },
     defaultVariants: {

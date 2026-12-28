@@ -15,6 +15,7 @@
     "test": "node --test scripts/*.test.mjs",
     "test:parity": "node scripts/parity.mjs",
     "test:behavior": "node scripts/behavior.mjs",
+    "test:motion": "node scripts/motion.mjs",
     "check": "node scripts/build.mjs --check && pnpm test && pnpm typecheck"
   },
   "devDependencies": {

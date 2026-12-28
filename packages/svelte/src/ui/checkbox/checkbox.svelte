@@ -27,7 +27,7 @@
 	{#snippet children({ checked, indeterminate })}
 		<div
 			data-slot="checkbox-indicator"
-			class="grid place-content-center text-current transition-none [&>svg]:size-3"
+			class="grid place-content-center text-current transition-none [&>svg]:size-3 [&>svg]:[clip-path:inset(0)] [&>svg]:transition-[clip-path] [&>svg]:duration-250 [&>svg]:ease-(--ease-smooth) [&>svg]:starting:[clip-path:inset(0_100%_0_0)]"
 		>
 			{#if indeterminate}
 				<MinusIcon />

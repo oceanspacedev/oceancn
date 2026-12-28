@@ -626,5 +626,161 @@
     "why": "SelectValue shows the text of the chosen item, as in Vue. Without a label Bits UI takes the value; with an empty one it takes the text.",
     "find": "\t{value}\n\t{label}\n",
     "replace": "\t{value}\n\tlabel={label ?? \"\"}\n"
+  },
+  {
+    "component": "accordion",
+    "why": "The chevron turns instead of being swapped for another one, so opening is one movement. The turning itself is in components.css.",
+    "find": "pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden",
+    "replace": "pointer-events-none shrink-0"
+  },
+  {
+    "component": "accordion",
+    "frameworks": [
+      "react"
+    ],
+    "why": "The chevron turns instead of being swapped for another one, so opening is one movement. The turning itself is in components.css.",
+    "find": "\n        <IconPlaceholder\n          lucide=\"ChevronUpIcon\"\n          tabler=\"IconChevronUp\"\n          data-slot=\"accordion-trigger-icon\"\n          hugeicons=\"ArrowUp01Icon\"\n          phosphor=\"CaretUpIcon\"\n          remixicon=\"RiArrowUpSLine\"\n          className=\"cn-accordion-trigger-icon pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline\"\n        />",
+    "replace": ""
+  },
+  {
+    "component": "accordion",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "The chevron turns instead of being swapped for another one, so opening is one movement. The turning itself is in components.css.",
+    "find": "\n        <IconPlaceholder\n          lucide=\"ChevronUpIcon\"\n          tabler=\"IconChevronUp\"\n          data-slot=\"accordion-trigger-icon\"\n          hugeicons=\"ArrowUp01Icon\"\n          phosphor=\"CaretUpIcon\"\n          remixicon=\"RiArrowUpSLine\"\n          class=\"cn-accordion-trigger-icon pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline\"\n        />",
+    "replace": ""
+  },
+  {
+    "component": "accordion",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "The chevron turns instead of being swapped for another one, so opening is one movement. The turning itself is in components.css.",
+    "find": "\n\t\t<IconPlaceholder\n\t\t\tlucide=\"ChevronUpIcon\"\n\t\t\ttabler=\"IconChevronUp\"\n\t\t\tdata-slot=\"accordion-trigger-icon\"\n\t\t\thugeicons=\"ArrowUp01Icon\"\n\t\t\tphosphor=\"CaretUpIcon\"\n\t\t\tremixicon=\"RiArrowUpSLine\"\n\t\t\tclass=\"cn-accordion-trigger-icon pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline\"\n\t\t/>",
+    "replace": ""
+  },
+  {
+    "component": "collapsible",
+    "frameworks": [
+      "react"
+    ],
+    "why": "The content grows and shrinks. shadcn leaves it without any style, so it jumps.",
+    "find": "import { Collapsible as CollapsiblePrimitive } from \"@base-ui/react/collapsible\"\n",
+    "replace": "import { Collapsible as CollapsiblePrimitive } from \"@base-ui/react/collapsible\"\nimport { cn } from \"cn\"\n"
+  },
+  {
+    "component": "collapsible",
+    "frameworks": [
+      "react"
+    ],
+    "why": "The content grows and shrinks. shadcn leaves it without any style, so it jumps.",
+    "find": "function CollapsibleContent({ ...props }: CollapsiblePrimitive.Panel.Props) {\n  return (\n    <CollapsiblePrimitive.Panel data-slot=\"collapsible-content\" {...props} />\n  )\n}",
+    "replace": "function CollapsibleContent({\n  className,\n  ...props\n}: CollapsiblePrimitive.Panel.Props) {\n  return (\n    <CollapsiblePrimitive.Panel\n      data-slot=\"collapsible-content\"\n      className={cn(\"cn-collapsible-content\", className)}\n      {...props}\n    />\n  )\n}"
+  },
+  {
+    "component": "collapsible",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "The content grows and shrinks. shadcn leaves it without any style, so it jumps.",
+    "find": "import { CollapsibleContent } from \"reka-ui\"\n\nconst props = defineProps<CollapsibleContentProps>()\n",
+    "replace": "import type { HTMLAttributes } from \"vue\"\nimport { reactiveOmit } from \"@vueuse/core\"\nimport { cn } from \"cn\"\nimport { CollapsibleContent } from \"reka-ui\"\n\nconst props = defineProps<CollapsibleContentProps & { class?: HTMLAttributes[\"class\"] }>()\n\nconst delegatedProps = reactiveOmit(props, \"class\")\n"
+  },
+  {
+    "component": "collapsible",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "The content grows and shrinks. shadcn leaves it without any style, so it jumps.",
+    "find": "    data-slot=\"collapsible-content\"\n    v-bind=\"props\"\n",
+    "replace": "    data-slot=\"collapsible-content\"\n    v-bind=\"delegatedProps\"\n    :class=\"cn('cn-collapsible-content', props.class)\"\n"
+  },
+  {
+    "component": "collapsible",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "The content grows and shrinks. shadcn leaves it without any style, so it jumps.",
+    "find": "\tlet { ref = $bindable(null), ...restProps }: CollapsiblePrimitive.ContentProps = $props();\n</script>\n\n<CollapsiblePrimitive.Content bind:ref data-slot=\"collapsible-content\" {...restProps} />",
+    "replace": "\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\t...restProps\n\t}: CollapsiblePrimitive.ContentProps = $props();\n</script>\n\n<CollapsiblePrimitive.Content\n\tbind:ref\n\tdata-slot=\"collapsible-content\"\n\tclass={cn(\"cn-collapsible-content\", className)}\n\t{...restProps}\n/>"
+  },
+  {
+    "component": "collapsible",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "The content grows and shrinks. shadcn leaves it without any style, so it jumps.",
+    "find": "\timport { Collapsible as CollapsiblePrimitive } from \"bits-ui\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,",
+    "replace": "\timport { Collapsible as CollapsiblePrimitive } from \"bits-ui\";\n\timport { cn } from \"$lib/utils.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,"
+  },
+  {
+    "component": "trace",
+    "frameworks": [
+      "react"
+    ],
+    "why": "Collapsible already grows and shrinks, the same way in every framework.",
+    "find": "h-(--collapsible-panel-height) min-w-0 overflow-hidden transition-[height] data-ending-style:h-0 data-starting-style:h-0",
+    "replace": "min-w-0"
+  },
+  {
+    "component": "trace",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Collapsible already grows and shrinks, the same way in every framework.",
+    "find": "min-w-0 overflow-hidden data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down",
+    "replace": "min-w-0"
+  },
+  {
+    "component": "trace",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "Collapsible already grows and shrinks, the same way in every framework.",
+    "find": "min-w-0 overflow-hidden [--bits-accordion-content-height:var(--bits-collapsible-content-height)] data-open:animate-accordion-down data-closed:animate-accordion-up",
+    "replace": "min-w-0"
+  },
+  {
+    "component": "input-otp",
+    "frameworks": [
+      "react"
+    ],
+    "why": "A new character pops in. That needs an element of its own, made again for every character.",
+    "find": "      {char}\n",
+    "replace": "      {char && (\n        <span key={char} className=\"cn-input-otp-char\">\n          {char}\n        </span>\n      )}\n"
+  },
+  {
+    "component": "input-otp",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "A new character pops in. That needs an element of its own, made again for every character.",
+    "find": "    {{ slot?.char }}\n",
+    "replace": "    <span v-if=\"slot?.char\" :key=\"slot.char\" class=\"cn-input-otp-char\">{{ slot.char }}</span>\n"
+  },
+  {
+    "component": "input-otp",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "A new character pops in. That needs an element of its own, made again for every character.",
+    "find": "\t\t\t{cell.char}\n",
+    "replace": "\t\t\t{#if cell.char}\n\t\t\t\t{#key cell.char}\n\t\t\t\t\t<span class=\"cn-input-otp-char\">{cell.char}</span>\n\t\t\t\t{/key}\n\t\t\t{/if}\n"
+  },
+  {
+    "component": "sidebar",
+    "why": "It opens along with the page, with the curve everything else uses.",
+    "find": "transition-[left,right,width] duration-200 ease-linear",
+    "replace": "transition-[left,right,width] duration-300 ease-(--ease-smooth)"
+  },
+  {
+    "component": "switch",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "Right-to-left is styled in components.css, for every framework.",
+    "find": "\n\t\t\t\"rtl:data-[state=checked]:translate-x-[calc(-100%)]\"",
+    "replace": ""
   }
 ]

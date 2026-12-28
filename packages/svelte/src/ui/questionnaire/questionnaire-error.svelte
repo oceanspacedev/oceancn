@@ -12,6 +12,6 @@
 <QuestionnairePrimitive.Error
 	bind:ref
 	data-slot="questionnaire-error"
-	class={cn("text-destructive-text mt-2 text-[13px]", className)}
+	class={cn("text-destructive-text mt-2 text-[13px] animate-in fade-in-0 slide-in-from-top-1 duration-250 ease-(--ease-smooth)", className)}
 	{...restProps}
 />

@@ -4,6 +4,7 @@
   "type": "registry:ui",
   "title": "Collapsible",
   "dependencies": [
+    "@vueuse/core",
     "reka-ui"
   ],
   "registryDependencies": [],
@@ -16,7 +17,7 @@
     {
       "path": "ui/collapsible/CollapsibleContent.vue",
       "type": "registry:ui",
-      "content": "<script setup lang=\"ts\">\nimport type { CollapsibleContentProps } from \"reka-ui\"\nimport { CollapsibleContent } from \"reka-ui\"\n\nconst props = defineProps<CollapsibleContentProps>()\n</script>\n\n<template>\n  <CollapsibleContent\n    data-slot=\"collapsible-content\"\n    v-bind=\"props\"\n  >\n    <slot />\n  </CollapsibleContent>\n</template>\n"
+      "content": "<script setup lang=\"ts\">\nimport type { CollapsibleContentProps } from \"reka-ui\"\nimport type { HTMLAttributes } from \"vue\"\nimport { reactiveOmit } from \"@vueuse/core\"\nimport { cn } from \"@/lib/utils\"\nimport { CollapsibleContent } from \"reka-ui\"\n\nconst props = defineProps<CollapsibleContentProps & { class?: HTMLAttributes[\"class\"] }>()\n\nconst delegatedProps = reactiveOmit(props, \"class\")\n</script>\n\n<template>\n  <CollapsibleContent\n    data-slot=\"collapsible-content\"\n    v-bind=\"delegatedProps\"\n    :class=\"cn('flow-root data-open:animate-expand data-closed:animate-collapse', props.class)\"\n  >\n    <slot />\n  </CollapsibleContent>\n</template>\n"
     },
     {
       "path": "ui/collapsible/CollapsibleTrigger.vue",

@@ -28,7 +28,7 @@
 		bind:ref
 		data-slot="dialog-content"
 		class={cn(
-			"fixed top-1/2 left-1/2 z-50 w-full -translate-x-1/2 -translate-y-1/2 outline-none bg-card text-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-90 data-open:zoom-in-90 ring-border grid max-w-[calc(100%-2rem)] gap-4 rounded-xl p-6 text-sm shadow-lg ring-1 duration-150 sm:max-w-md",
+			"fixed top-1/2 left-1/2 z-50 w-full -translate-x-1/2 -translate-y-1/2 outline-none bg-card text-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-98 data-open:zoom-in-96 data-open:slide-in-from-bottom-1.5 ring-border grid max-w-[calc(100%-2rem)] gap-4 rounded-xl p-6 text-sm shadow-lg ring-1 transition-none duration-250 ease-(--ease-smooth) data-closed:duration-150 sm:max-w-md",
 			className
 		)}
 		{...restProps}

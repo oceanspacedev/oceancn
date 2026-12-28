@@ -35,7 +35,7 @@ onBeforeUnmount(unregisterError)
     :data-invalid="item.invalid.value ? '' : undefined"
     :hidden="!item.invalid.value"
     :role="item.invalid.value ? 'alert' : undefined"
-    :class="cn('text-destructive-text mt-2 text-[13px]', props.class)"
+    :class="cn('text-destructive-text mt-2 text-[13px] animate-in fade-in-0 slide-in-from-top-1 duration-250 ease-(--ease-smooth)', props.class)"
   >
     <slot :invalid="item.invalid.value">
       {{ fallback }}

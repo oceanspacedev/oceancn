@@ -7,7 +7,7 @@ import {
   AccordionHeader,
   AccordionTrigger,
 } from "reka-ui"
-import { PhCaretDown, PhCaretUp } from "@phosphor-icons/vue"
+import { PhCaretDown } from "@phosphor-icons/vue"
 
 const props = defineProps<AccordionTriggerProps & { class?: HTMLAttributes["class"] }>()
 
@@ -28,8 +28,7 @@ const delegatedProps = reactiveOmit(props, "class")
     >
       <slot />
       <slot name="icon">
-        <PhCaretDown data-slot="accordion-trigger-icon" class="pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden" />
-        <PhCaretUp data-slot="accordion-trigger-icon" class="pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline" />
+        <PhCaretDown data-slot="accordion-trigger-icon" class="pointer-events-none shrink-0 transition-transform duration-250 ease-(--ease-smooth) group-aria-expanded/accordion-trigger:rotate-180" />
       </slot>
     </AccordionTrigger>
   </AccordionHeader>

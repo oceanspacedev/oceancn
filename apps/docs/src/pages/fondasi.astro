@@ -1,6 +1,7 @@
 ---
 import PageHeader from "../components/PageHeader.astro"
 import Base from "../layouts/Base.astro"
+import { MotionTiles } from "../site/motion"
 
 const colors = [
   {
@@ -32,10 +33,10 @@ const radii = [
 ]
 ---
 
-<Base title="Fondasi" description="Warna, tipografi dan radius Ocean UI.">
+<Base title="Fondasi" description="Warna, tipografi, radius dan gerak Ocean UI.">
   <PageHeader
     title="Fondasi"
-    description="Warna, tipografi dan radius yang dipakai semua komponen. Di proyek Anda, nilainya ada di berkas CSS utama."
+    description="Warna, tipografi, radius dan gerak yang dipakai semua komponen. Di proyek Anda, nilainya ada di berkas CSS utama."
   />
   <div class="grid max-w-5xl grid-cols-1 gap-14 px-4 py-10 sm:px-8 lg:px-12">
     <section class="grid grid-cols-1 gap-6">
@@ -90,6 +91,18 @@ const radii = [
           ))
         }
       </ul>
+    </section>
+
+    <section class="grid grid-cols-1 gap-4">
+      <div class="grid max-w-2xl gap-1">
+        <h2 class="text-xl font-semibold tracking-tight">Gerak</h2>
+        <p class="text-muted-foreground text-sm text-pretty">
+          Hampir semua memakai satu kurva, <code class="text-foreground font-mono text-[13px]">--ease-smooth</code>: cepat di awal, lalu berhenti dengan
+          lembut. Jaraknya pendek, kebanyakan 2 sampai 6 piksel. Untuk orang yang memilih mengurangi gerakan di perangkatnya, perubahan terjadi langsung tanpa
+          bergerak.
+        </p>
+      </div>
+      <MotionTiles client:visible />
     </section>
   </div>
 </Base>

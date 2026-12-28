@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { access, readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { test } from 'node:test'
-import { build, checkParity } from './build.mjs'
+import { build, checkParity, readRules } from './build.mjs'
 
 const root = path.resolve(import.meta.dirname, '..')
 const { output, index } = await build()
@@ -99,4 +99,20 @@ test('a link styled as a button or badge keeps its border', () => {
     assert.doesNotMatch(base, /(?<![\w:-])border-(?:transparent|\[|border)/, `${name}: the base sets a border color, which can win from the variant`)
     assert.match(variants, /outline: "[^"]*border-(?:border|fill)/)
   }
+})
+
+test('the shadcn CLIs can copy the motion rules', async () => {
+  const theme = JSON.parse(output.get('apps/docs/public/r/react/theme.json'))
+  assert.equal(theme.cssVars.theme['ease-smooth'], 'cubic-bezier(0.22, 1, 0.36, 1)')
+  // They turn "&::before" inside "@supports (x: y)" into "@supports (x::before: y)", and the other way round they empty it.
+  for (const [name, rule] of Object.entries(theme.css).filter(([name]) => name.startsWith('@utility'))) {
+    for (const [selector, inner] of Object.entries(rule).filter(([, inner]) => typeof inner === 'object')) {
+      assert.match(selector, /^&/, `${name} has an at-rule inside: ${selector}`)
+      assert.ok(Object.values(inner).every((value) => typeof value === 'string'), `${name} nests twice: ${selector}`)
+    }
+  }
+  assert.deepEqual(readRules('@theme inline { --a: 1; @keyframes k { to { top: 0 } } }\n@utility u { left: 1px !important; }'), {
+    '@keyframes k': { to: { top: '0' } },
+    '@utility u': { left: '1px !important' },
+  })
 })

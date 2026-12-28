@@ -172,6 +172,23 @@ export function readTokens(css) {
   return vars
 }
 
+/** Reads motion.css into the nested "css" shape that the shadcn CLIs expect. Its variables go to readTokens. */
+export function readRules(css) {
+  const convert = (nodes) =>
+    Object.fromEntries(
+      nodes
+        .filter((node) => node.type !== 'comment')
+        .map((node) => {
+          const text = (value) => value.replace(/\s+/g, ' ')
+          if (node.type === 'decl') return [node.prop, text(node.value) + (node.important ? ' !important' : '')]
+          return [node.type === 'rule' ? text(node.selector) : `@${node.name} ${text(node.params)}`, convert(node.nodes)]
+        }),
+    )
+  // The CLIs put keyframes in the theme themselves.
+  const nodes = postcss.parse(css).nodes.flatMap((node) => (node.name === 'theme' ? node.nodes.filter(({ name }) => name === 'keyframes') : [node]))
+  return convert(nodes)
+}
+
 /** shadcn's shared variants, with accordion heights for all three primitives. */
 function baseCss(upstream) {
   const height =
@@ -252,8 +269,9 @@ export function checkParity(index) {
 export async function build() {
   const config = JSON.parse(await read('oceanui.config.json'))
   const registryUrl = (process.env.OCEANUI_REGISTRY_URL ?? config.registryUrl).replace(/\/$/, '')
-  const [tokens, ours, fallback, tailwind, patches] = await Promise.all([
+  const [tokens, motion, ours, fallback, tailwind, patches] = await Promise.all([
     read('packages/styles/tokens.css'),
+    read('packages/styles/motion.css'),
     read('packages/styles/components.css').then(parseStyle),
     read('upstream/react/style-nova.css').then(parseStyle),
     read('upstream/react/tailwind.css'),
@@ -292,8 +310,8 @@ export async function build() {
       type: 'registry:theme',
       title: 'Ocean UI theme',
       dependencies: ['@fontsource-variable/inter'],
-      css: { '@import "@fontsource-variable/inter"': {} },
-      cssVars: readTokens(tokens),
+      css: { '@import "@fontsource-variable/inter"': {}, ...readRules(motion) },
+      cssVars: readTokens(`${tokens}\n${motion}`),
     }
     for (const item of [theme, ...items]) output.set(`${registry}/${item.name}.json`, json(item))
     index[framework] = Object.fromEntries(
