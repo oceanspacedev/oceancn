@@ -1,0 +1,9 @@
+---
+import { frameworks, type Framework } from "../lib/frameworks"
+import { FrameworkCode, highlight } from "../site/code"
+type Props = { code: Record<Framework["id"], string>; class?: string }
+const { code } = Astro.props
+const codes = await Promise.all(frameworks.map(async ({ id, label, lang }) => ({ id, label, lines: await highlight(code[id], lang) })))
+---
+
+<FrameworkCode {codes} className={Astro.props.class} />

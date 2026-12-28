@@ -1,57 +1,80 @@
 ---
-import { Code } from "astro:components"
+import CodeBox from "../components/CodeBox.astro"
 import Command from "../components/Command.astro"
+import Contents from "../components/Contents.astro"
+import FrameworkCode from "../components/FrameworkCode.astro"
+import PageHeader from "../components/PageHeader.astro"
 import Base from "../layouts/Base.astro"
-import { addCommand, frameworks } from "../lib/frameworks"
+import { addCommand, frameworks, link } from "../lib/frameworks"
+import { PerFrameworkTable } from "../site/tables"
 
 const usage = {
   react: `import { Button } from "@/components/ui/button"\n\nexport function Simpan() {\n  return <Button>Simpan</Button>\n}`,
   vue: `<script setup lang="ts">\nimport { Button } from "@/components/ui/button"\n</script>\n\n<template>\n  <Button>Simpan</Button>\n</template>`,
-  svelte: `<script lang="ts">\n  import { Button } from "$lib/components/ui/button/index.js"\n</script>\n\n<Button>Simpan</Button>`,
+  svelte: `<script lang="ts">\n  import { Button } from "@/components/ui/button"\n</script>\n\n<Button>Simpan</Button>`,
 }
+const theme = `:root {\n  --primary: oklch(55% 0.18 160); /* warna tombol utama */\n  --radius: 0.75rem; /* sudut yang lebih bulat */\n}`
+const differences = [
+  { what: "Kelas CSS", react: "className", vue: "class", svelte: "class" },
+  { what: "Nilai awal", react: "defaultValue", vue: "default-value", svelte: "value" },
+  { what: "Nilai dari kode", react: "value, onValueChange", vue: "v-model", svelte: "bind:value" },
+  { what: "Buka dan tutup", react: "open, onOpenChange", vue: "v-model:open", svelte: "bind:open" },
+  { what: "Tombol sebagai pemicu", react: "render={<Button />}", vue: "as-child", svelte: "class={buttonVariants()}" },
+  { what: "Ikon", react: "PlusIcon", vue: "PhPlus", svelte: "PlusIcon" },
+]
+const contents = [
+  { id: "pasang", title: "1. Pasang" },
+  { id: "pakai", title: "2. Pakai" },
+  { id: "ubah", title: "3. Ubah tampilannya" },
+  { id: "beda", title: "Beda antar framework" },
+]
+const h2 = "scroll-mt-20 text-xl font-semibold tracking-tight"
+const code = "bg-recessed rounded-sm px-1 py-0.5 font-mono text-[13px]"
 ---
 
-<Base title="Mulai" description="Memasang Ocean UI di proyek React, Vue atau Svelte.">
-  <div class="mx-auto grid grid-cols-1 max-w-3xl gap-8">
-    <header>
-      <h1 class="text-2xl font-semibold tracking-tight">Mulai</h1>
-      <p class="text-muted-foreground mt-1.5 text-base text-pretty">
-        Ocean UI dipasang lewat CLI shadcn yang sudah ada. Kode komponennya masuk ke proyek Anda dan bisa diubah.
-      </p>
-    </header>
-    {
-      frameworks.map((framework) => (
-        <div data-for={framework.id} class="grid grid-cols-1 gap-8">
-          <h2 data-for-label class="border-hairline border-t pt-6 text-lg font-semibold">
-            {framework.label}
-          </h2>
-          <section class="grid grid-cols-1 gap-3">
-            <h3 class="text-base font-semibold">1. Siapkan shadcn</h3>
-            <p class="text-muted-foreground">
-              Jalankan di proyek {framework.label} yang sudah memakai Tailwind CSS 4. Lewati langkah ini kalau proyeknya sudah
-              punya <code class="font-mono text-[13px]">components.json</code>.
-            </p>
-            <Command code={`npx ${framework.cli} ${framework.init}`} />
-          </section>
-          <section class="grid grid-cols-1 gap-3">
-            <h3 class="text-base font-semibold">2. Pasang tema</h3>
-            <p class="text-muted-foreground">Mengganti warna, radius dan font bawaan dengan milik Ocean UI.</p>
-            <Command code={addCommand(framework, "theme")} />
-          </section>
-          <section class="grid grid-cols-1 gap-3">
-            <h3 class="text-base font-semibold">3. Tambahkan komponen</h3>
-            <Command code={addCommand(framework, "button")} />
-            <div class="border-fill bg-card min-w-0 overflow-hidden rounded-lg border">
-              <Code
-                code={usage[framework.id]}
-                lang={framework.lang}
-                themes={{ light: "github-light", dark: "github-dark" }}
-                defaultColor={false}
-              />
-            </div>
-          </section>
-        </div>
-      ))
-    }
+<Base title="Mulai" description="Memasang dan memakai Ocean UI di proyek React, Vue atau Svelte.">
+  <PageHeader title="Mulai" description="Satu perintah untuk React, Vue dan Svelte. Kodenya masuk ke proyek Anda dan bebas diubah." />
+  <div class="grid grid-cols-1 gap-16 px-4 py-10 sm:px-8 lg:px-12 xl:grid-cols-[minmax(0,1fr)_13rem]">
+    <div class="grid max-w-3xl min-w-0 grid-cols-1 content-start gap-14">
+      <section class="grid grid-cols-1 gap-4">
+        <h2 id="pasang" class={h2}>1. Pasang</h2>
+        <p>Jalankan di folder proyek Anda. Framework-nya dikenali sendiri, dan yang belum ada ikut disiapkan: Tailwind CSS, alias <code class={code}>@</code>, shadcn dan tema.</p>
+        <Command code={addCommand("button")} />
+        <p>
+          Butuh beberapa sekaligus? Tulis namanya berderet, misalnya <code class={code}>add button card dialog</code>. Sudah memakai shadcn?
+          Perintah yang sama menambahkan komponen di samping yang sudah ada, dan berkas yang pernah Anda ubah tidak ditimpa.
+        </p>
+      </section>
+
+      <section class="grid grid-cols-1 gap-4">
+        <h2 id="pakai" class={h2}>2. Pakai</h2>
+        <p>Impornya sama di ketiga framework.</p>
+        <FrameworkCode code={usage} />
+      </section>
+
+      <section class="grid grid-cols-1 gap-4">
+        <h2 id="ubah" class={h2}>3. Ubah tampilannya</h2>
+        <p>
+          Semua komponen memakai variabel di berkas CSS utama proyek Anda. Ubah nilainya di sana, dan semuanya ikut berubah.
+          Daftarnya ada di <a href={link("/fondasi")} class="text-link underline underline-offset-4">Fondasi</a>.
+        </p>
+        <CodeBox code={theme} lang="css" />
+      </section>
+
+      <section class="grid grid-cols-1 gap-4">
+        <h2 id="beda" class={h2}>Beda antar framework</h2>
+        <p>Nama komponen, bagian, varian dan ukurannya sama. Yang berbeda hanya hal yang memang milik framework-nya.</p>
+        <PerFrameworkTable {frameworks} rows={differences} />
+        <p>
+          Beberapa komponen masih diisi dengan cara yang berbeda karena pustaka di baliknya berbeda, terutama
+          <a href={link("/komponen/calendar")} class="text-link underline underline-offset-4">Calendar</a>,
+          <a href={link("/komponen/chart")} class="text-link underline underline-offset-4">Chart</a>,
+          <a href={link("/komponen/combobox")} class="text-link underline underline-offset-4">Combobox</a> dan
+          <a href={link("/komponen/pagination")} class="text-link underline underline-offset-4">Pagination</a>. Contoh untuk tiap
+          framework ada di halamannya.
+        </p>
+      </section>
+    </div>
+    <Contents items={contents} />
   </div>
 </Base>

@@ -17,7 +17,7 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
     >
       <CheckboxPrimitive.Indicator
         data-slot="checkbox-indicator"
-        className="grid place-content-center text-current transition-none [&>svg]:size-3"
+        className="grid place-content-center text-current transition-none [&>svg]:size-3 [&>svg]:[clip-path:inset(0)] [&>svg]:transition-[clip-path] [&>svg]:duration-250 [&>svg]:ease-(--ease-smooth) [&>svg]:starting:[clip-path:inset(0_100%_0_0)]"
       >
         <CheckIcon className="in-data-indeterminate:hidden" />
         <MinusIcon className="hidden in-data-indeterminate:block" />

@@ -1,26 +1,14 @@
-import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount } from "@oceanui/react/avatar"
+import { Avatar, AvatarFallback } from "@oceanui/react/avatar"
 
 export default function AvatarDemo() {
   return (
-    <div className="flex items-center gap-6">
-      <Avatar size="sm">
+    <div className="flex items-center gap-3">
+      <Avatar>
         <AvatarFallback>RA</AvatarFallback>
       </Avatar>
       <Avatar>
         <AvatarFallback>BS</AvatarFallback>
       </Avatar>
-      <Avatar size="lg">
-        <AvatarFallback>DW</AvatarFallback>
-      </Avatar>
-      <AvatarGroup>
-        <Avatar>
-          <AvatarFallback>RA</AvatarFallback>
-        </Avatar>
-        <Avatar>
-          <AvatarFallback>BS</AvatarFallback>
-        </Avatar>
-        <AvatarGroupCount>+4</AvatarGroupCount>
-      </AvatarGroup>
     </div>
   )
 }

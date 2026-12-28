@@ -1,19 +1,20 @@
 ---
 import "../styles/global.css"
-import Segmented from "../components/Segmented.astro"
 import { groups } from "../data/components"
-import { availability } from "../lib/frameworks"
+import { link, repository } from "../lib/frameworks"
+import { BarActions, MenuButton, Search } from "../site/navigation"
 
-type Props = { title: string; description?: string }
+type Props = { title: string; description: string }
 const { title, description } = Astro.props
 const here = Astro.url.pathname.replace(/\/$/, "") || "/"
+const isHere = (path: string) => (here === (link(path).replace(/\/$/, "") || "/") ? "page" : undefined)
 const guides = [
-  { href: "/", name: "Ringkasan" },
-  { href: "/mulai", name: "Mulai" },
-  { href: "/fondasi", name: "Fondasi" },
+  { path: "/", name: "Beranda" },
+  { path: "/mulai", name: "Mulai" },
+  { path: "/fondasi", name: "Fondasi" },
 ]
-const link =
-  "flex h-8 items-center rounded-lg px-3 text-[13px] font-medium outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:bg-accent"
+const item =
+  "text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-ring aria-[current=page]:bg-accent aria-[current=page]:text-foreground flex h-8 items-center rounded-lg px-3 text-[13px] outline-none focus-visible:ring-2 aria-[current=page]:font-medium"
 ---
 
 <!doctype html>
@@ -21,9 +22,9 @@ const link =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={link("/favicon.svg")} />
     <title>{title === "Ocean UI" ? title : `${title} · Ocean UI`}</title>
-    {description && <meta name="description" content={description} />}
+    <meta name="description" content={description} />
     <script is:inline>
       try {
         const root = document.documentElement
@@ -39,80 +40,56 @@ const link =
       href="#isi"
       class="bg-card sr-only z-50 rounded-lg px-3 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Langsung ke isi</a
     >
-    <header
-      class="bg-card border-border sticky top-0 z-30 flex flex-wrap items-center gap-x-4 gap-y-2 border-b px-4 py-2.5 lg:px-6"
-    >
-      <a href="/" class="mr-auto text-base font-semibold tracking-tight">Ocean UI</a>
-      <Segmented
-        label="Framework"
-        name="fw"
-        options={[
-          { value: "react", label: "React" },
-          { value: "vue", label: "Vue" },
-          { value: "svelte", label: "Svelte" },
-          { value: "all", label: "Bandingkan" },
-        ]}
-      />
-      <Segmented
-        label="Tema"
-        name="theme"
-        options={[
-          { value: "light", label: "Terang" },
-          { value: "dark", label: "Gelap" },
-        ]}
-      />
+    <header class="bg-background border-hairline sticky top-0 z-30 flex h-12 items-center border-b">
+      <div class="lg:border-hairline flex h-full flex-1 items-center gap-2 px-4 lg:w-64 lg:flex-none lg:border-r lg:px-6">
+        <MenuButton />
+        <a href={link("/")} class="focus-visible:ring-ring flex items-center gap-2 rounded-sm font-semibold outline-none focus-visible:ring-2">
+          <img src={link("/favicon.svg")} alt="" class="size-5" />
+          Ocean UI
+        </a>
+      </div>
+      <BarActions {repository} />
     </header>
-    <div class="mx-auto flex max-w-[90rem] flex-col lg:flex-row">
+    <div class="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
       <nav
+        id="menu"
+        popover
         aria-label="Halaman"
-        class="border-border bg-card no-scrollbar top-[57px] shrink-0 border-b lg:sticky lg:h-[calc(100dvh-57px)] lg:w-60 lg:overflow-y-auto lg:border-r lg:border-b-0"
+        class="bg-background text-foreground border-hairline no-scrollbar m-0 h-dvh w-72 overflow-y-auto border-r p-3 backdrop:bg-black/30 lg:sticky lg:top-12 lg:block lg:h-[calc(100dvh-3rem)] lg:w-auto"
       >
-        <details class="group lg:hidden">
-          <summary class="cursor-pointer px-4 py-3 font-medium">Daftar halaman</summary>
-          <div class="px-2 pb-3" data-nav-mobile></div>
-        </details>
-        <div class="hidden p-3 lg:block" data-nav>
+        <Search />
+        <section data-group>
           <ul class="grid gap-px">
             {
               guides.map((guide) => (
                 <li>
-                  <a href={guide.href} class={link} aria-current={here === guide.href ? "page" : undefined}>
+                  <a href={link(guide.path)} class={item} aria-current={isHere(guide.path)}>
                     {guide.name}
                   </a>
                 </li>
               ))
             }
           </ul>
-          {
-            groups.map((group) => (
-              <section>
-                <h2 class="text-muted-foreground mt-5 mb-1 px-3 text-[13px] font-medium">{group.title}</h2>
-                <ul class="grid gap-px">
-                  {group.items.map((item) => (
-                    <li>
-                      <a
-                        href={`/komponen/${item.slug}`}
-                        class={link}
-                        aria-current={here === `/komponen/${item.slug}` ? "page" : undefined}
-                      >
-                        {item.name}
-                        {availability(item).missing.length > 0 && (
-                          <span class="text-muted-foreground ml-auto text-xs font-normal">
-                            {availability(item)
-                              .available.map(({ label }) => label)
-                              .join(", ")}
-                          </span>
-                        )}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))
-          }
-        </div>
+        </section>
+        {
+          groups.map((group) => (
+            <section data-group>
+              <h2 class="mt-6 mb-1 px-3 text-[13px] font-semibold">{group.title}</h2>
+              <ul class="grid gap-px">
+                {group.items.map((entry) => (
+                  <li data-find={`${entry.name} ${entry.description}`.toLowerCase()}>
+                    <a href={link(`/komponen/${entry.slug}`)} class={item} aria-current={isHere(`/komponen/${entry.slug}`)}>
+                      {entry.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+        <p data-nothing hidden class="text-muted-foreground px-3 py-2 text-[13px]">Tidak ada yang cocok.</p>
       </nav>
-      <main id="isi" class="min-w-0 flex-1 px-4 py-8 lg:px-10 lg:py-10">
+      <main id="isi" class="min-w-0">
         <slot />
       </main>
     </div>
@@ -123,48 +100,81 @@ const link =
           localStorage.setItem(key, value)
         } catch {}
       }
-      const state: Record<string, { get: () => string; set: (value: string) => void }> = {
-        fw: {
-          get: () => root.dataset.fw!,
-          set: (value) => {
-            root.dataset.fw = value
-            save("oceanui-fw", value)
-          },
-        },
-        theme: {
-          get: () => (root.classList.contains("dark") ? "dark" : "light"),
-          set: (value) => {
-            root.classList.toggle("dark", value === "dark")
-            save("oceanui-theme", value)
-          },
-        },
-      }
-      for (const group of document.querySelectorAll<HTMLElement>("[data-segmented]")) {
-        const { get, set } = state[group.dataset.segmented!]
-        const buttons = [...group.querySelectorAll<HTMLButtonElement>("button")]
-        const render = () => buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.value === get())))
-        for (const button of buttons) {
-          button.addEventListener("click", () => {
-            set(button.dataset.value!)
-            render()
-          })
-        }
-        render()
-      }
-      for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
-        button.addEventListener("click", async () => {
-          try {
-            await navigator.clipboard.writeText(button.dataset.copy!)
-            button.textContent = "Tersalin"
-          } catch {
-            button.textContent = "Gagal menyalin"
-          }
-          setTimeout(() => (button.textContent = "Salin"), 1500)
+
+      const frameworks = [...document.querySelectorAll<HTMLButtonElement>('[data-frameworks] button')]
+      const showFramework = () => frameworks.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.value === root.dataset.fw)))
+      for (const button of frameworks) {
+        button.addEventListener("click", () => {
+          const before = button.getBoundingClientRect().top
+          root.dataset.fw = button.dataset.value!
+          save("oceanui-fw", button.dataset.value!)
+          showFramework()
+          // Code higher up gets longer or shorter too. Keep the button under the pointer.
+          scrollBy({ top: button.getBoundingClientRect().top - before, behavior: "instant" })
         })
       }
-      document.querySelector("[data-nav-mobile]")?.append(document.querySelector("[data-nav]")!.cloneNode(true))
-      document.querySelector("[data-nav-mobile] [data-nav]")?.classList.remove("hidden", "p-3")
-      document.querySelector("[data-nav] [aria-current]")?.scrollIntoView({ block: "nearest" })
+      showFramework()
+
+      document.querySelector("[data-theme]")!.addEventListener("click", () => {
+        save("oceanui-theme", root.classList.toggle("dark") ? "dark" : "light")
+      })
+
+      for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+        button.addEventListener("click", async () => {
+          const code = [...button.closest("[data-slot=code-block]")!.querySelectorAll("pre")].find((pre) => pre.checkVisibility())!
+          const lines = [...code.querySelectorAll("[data-slot=code-block-line]")].map((line) => line.textContent!.replace(/\n$/, ""))
+          await navigator.clipboard.writeText(lines.join("\n"))
+          button.dataset.copied = ""
+          button.setAttribute("aria-label", "Tersalin")
+          setTimeout(() => {
+            delete button.dataset.copied
+            button.setAttribute("aria-label", "Salin kode")
+          }, 1500)
+        })
+      }
+
+      const menu = document.querySelector<HTMLElement>("#menu")!
+      const search = document.querySelector<HTMLInputElement>("[data-search]")!
+      const entries = [...document.querySelectorAll<HTMLElement>("[data-find]")]
+      search.addEventListener("input", () => {
+        const words = search.value.toLowerCase().trim().split(/\s+/)
+        for (const entry of entries) entry.hidden = !words.every((word) => entry.dataset.find!.includes(word))
+        for (const group of document.querySelectorAll<HTMLElement>("[data-group]")) {
+          group.hidden = search.value.trim() !== "" && !group.querySelector("[data-find]:not([hidden])")
+        }
+        document.querySelector<HTMLElement>("[data-nothing]")!.hidden = entries.some((entry) => !entry.hidden)
+      })
+      search.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" || !search.value.trim()) return
+        // A name that starts with the text comes before a description that mentions it.
+        const found = entries.filter((entry) => !entry.hidden)
+        const best = found.find((entry) => entry.dataset.find!.startsWith(search.value.toLowerCase().trim())) ?? found[0]
+        best?.querySelector("a")!.click()
+      })
+      const openSearch = () => {
+        if (!search.checkVisibility()) menu.showPopover()
+        search.select()
+      }
+      document.querySelector("[data-open-search]")?.addEventListener("click", openSearch)
+      document.addEventListener("keydown", (event) => {
+        const typing = (event.target as HTMLElement).closest("input, textarea, select, [contenteditable]")
+        if ((event.key === "/" && !typing) || (event.key === "k" && (event.metaKey || event.ctrlKey))) {
+          event.preventDefault()
+          openSearch()
+        }
+      })
+      menu.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" })
+
+      const contents = [...document.querySelectorAll<HTMLAnchorElement>("[data-contents] a")]
+      const sections = contents.map((a) => document.getElementById(a.hash.slice(1))!)
+      const mark = () => {
+        const last = sections.findLastIndex((section) => section.getBoundingClientRect().top < 100) // a link stops at 80
+        contents.forEach((a, index) => a.setAttribute("aria-current", String(index === Math.max(last, 0))))
+      }
+      if (contents.length) {
+        addEventListener("scroll", mark, { passive: true })
+        mark()
+      }
     </script>
   </body>
 </html>

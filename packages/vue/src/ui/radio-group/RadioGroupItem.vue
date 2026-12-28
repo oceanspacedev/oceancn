@@ -33,7 +33,7 @@ const forwardedProps = useForwardProps(delegatedProps)
       class="absolute inset-0 flex items-center justify-center"
     >
       <slot>
-        <PhCircle class="bg-contrast-foreground absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full" />
+        <PhCircle class="bg-contrast-foreground absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full transition-[scale] duration-200 ease-(--ease-smooth) starting:scale-0" />
       </slot>
     </RadioGroupIndicator>
   </RadioGroupItem>

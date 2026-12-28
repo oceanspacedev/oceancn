@@ -7,9 +7,9 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/vue/button.json",
-    "http://localhost:4321/r/vue/input.json",
-    "http://localhost:4321/r/vue/textarea.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/button.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/input.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/textarea.json"
   ],
   "files": [
     {

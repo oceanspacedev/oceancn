@@ -1,0 +1,8 @@
+## Beberapa kemajuan
+
+```html
+<div class="grid w-full max-w-sm gap-4">
+  <Progress value={25} aria-label="Foto terunggah" />
+  <Progress value={100} aria-label="Dokumen terunggah" />
+</div>
+```

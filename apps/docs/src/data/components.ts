@@ -4,8 +4,6 @@ export type Entry = {
   description: string
   /** Components to install. Defaults to the slug. Recipes list several, or none. */
   install?: string[]
-  /** For components that some frameworks lack: what to use there. */
-  instead?: string
 }
 export type Group = { title: string; items: Entry[] }
 
@@ -26,49 +24,19 @@ export const groups: Group[] = [
     title: "Formulir",
     items: [
       { slug: "field", name: "Field", description: "Menyatukan label, input, petunjuk dan pesan kesalahan." },
-      {
-        slug: "form",
-        name: "Form",
-        description: "Menghubungkan isian dengan validasi vee-validate.",
-        instead: "Di React dan Svelte, susun formulir dengan Field.",
-      },
       { slug: "label", name: "Label", description: "Nama untuk sebuah isian." },
       { slug: "input", name: "Input", description: "Isian teks satu baris." },
       { slug: "input-group", name: "Input Group", description: "Input dengan ikon, teks atau tombol di dalamnya." },
       { slug: "input-otp", name: "Input OTP", description: "Isian kode sekali pakai, satu kotak per angka." },
-      {
-        slug: "pin-input",
-        name: "Pin Input",
-        description: "Isian PIN yang bisa disamarkan.",
-        instead: "Di React dan Svelte, pakai Input OTP.",
-      },
-      {
-        slug: "number-field",
-        name: "Number Field",
-        description: "Isian angka dengan tombol tambah dan kurang.",
-        instead: 'Di React dan Svelte, pakai Input dengan type="number".',
-      },
       { slug: "textarea", name: "Textarea", description: "Isian teks beberapa baris." },
       { slug: "select", name: "Select", description: "Memilih satu nilai dari sebuah daftar." },
       { slug: "native-select", name: "Native Select", description: "Select bawaan browser, cocok untuk ponsel." },
       { slug: "combobox", name: "Combobox", description: "Memilih dari daftar panjang sambil mengetik." },
-      {
-        slug: "tags-input",
-        name: "Tags Input",
-        description: "Menambahkan beberapa label bebas dalam satu isian.",
-        instead: "Di React dan Svelte, Combobox dengan pilihan ganda mendekati fungsinya.",
-      },
       { slug: "checkbox", name: "Checkbox", description: "Memilih beberapa opsi, atau menyetujui sesuatu." },
       { slug: "radio-group", name: "Radio Group", description: "Memilih tepat satu dari beberapa opsi." },
       { slug: "switch", name: "Switch", description: "Menyalakan pengaturan yang langsung berlaku." },
       { slug: "slider", name: "Slider", description: "Memilih nilai dalam sebuah rentang." },
       { slug: "calendar", name: "Calendar", description: "Memilih tanggal dari kalender bulanan." },
-      {
-        slug: "range-calendar",
-        name: "Range Calendar",
-        description: "Memilih rentang tanggal.",
-        instead: 'Di React, pakai Calendar dengan mode="range".',
-      },
       {
         slug: "date-picker",
         name: "Date Picker",
@@ -131,12 +99,6 @@ export const groups: Group[] = [
       { slug: "tabs", name: "Tabs", description: "Berpindah tampilan dalam konteks yang sama." },
       { slug: "breadcrumb", name: "Breadcrumb", description: "Posisi halaman di dalam hierarki." },
       { slug: "pagination", name: "Pagination", description: "Berpindah halaman dalam daftar yang panjang." },
-      {
-        slug: "stepper",
-        name: "Stepper",
-        description: "Urutan langkah beserta posisi saat ini.",
-        instead: "shadcn belum menyediakannya untuk React dan Svelte.",
-      },
     ],
   },
   {

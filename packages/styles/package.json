@@ -6,6 +6,7 @@
   "exports": {
     ".": "./index.css",
     "./tokens.css": "./tokens.css",
+    "./motion.css": "./motion.css",
     "./base.css": "./base.css"
   },
   "dependencies": {

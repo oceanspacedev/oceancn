@@ -1,0 +1,416 @@
+{
+  "accordion": [
+    {
+      "id": "accordion--buka-beberapa-sekaligus",
+      "title": "Buka beberapa sekaligus",
+      "text": ""
+    }
+  ],
+  "alert": [
+    {
+      "id": "alert--kesalahan",
+      "title": "Kesalahan",
+      "text": ""
+    },
+    {
+      "id": "alert--singkat",
+      "title": "Singkat",
+      "text": "Judul saja sudah cukup kalau pesannya satu kalimat."
+    }
+  ],
+  "alert-dialog": [
+    {
+      "id": "alert-dialog--kecil",
+      "title": "Kecil",
+      "text": ""
+    }
+  ],
+  "aspect-ratio": [
+    {
+      "id": "aspect-ratio--persegi",
+      "title": "Persegi",
+      "text": ""
+    }
+  ],
+  "attachment": [
+    {
+      "id": "attachment--ukuran",
+      "title": "Ukuran",
+      "text": ""
+    }
+  ],
+  "avatar": [
+    {
+      "id": "avatar--ukuran",
+      "title": "Ukuran",
+      "text": ""
+    },
+    {
+      "id": "avatar--bertumpuk",
+      "title": "Bertumpuk",
+      "text": ""
+    }
+  ],
+  "badge": [
+    {
+      "id": "badge--varian",
+      "title": "Varian",
+      "text": ""
+    },
+    {
+      "id": "badge--warna-status",
+      "title": "Warna status",
+      "text": "Warna `-tint` dan `-text` selalu terbaca, juga di mode gelap."
+    },
+    {
+      "id": "badge--dengan-ikon",
+      "title": "Dengan ikon",
+      "text": ""
+    }
+  ],
+  "breadcrumb": [
+    {
+      "id": "breadcrumb--dengan-bagian-yang-disingkat",
+      "title": "Dengan bagian yang disingkat",
+      "text": ""
+    }
+  ],
+  "bubble": [
+    {
+      "id": "bubble--varian",
+      "title": "Varian",
+      "text": ""
+    }
+  ],
+  "button": [
+    {
+      "id": "button--varian",
+      "title": "Varian",
+      "text": "Pakai satu tombol utama per bagian. Sisanya sekunder, garis tepi atau polos."
+    },
+    {
+      "id": "button--ukuran",
+      "title": "Ukuran",
+      "text": ""
+    },
+    {
+      "id": "button--dengan-ikon",
+      "title": "Dengan ikon",
+      "text": "Beri tahu di sisi mana ikonnya dengan `data-icon`, supaya jarak tepinya pas."
+    },
+    {
+      "id": "button--hanya-ikon",
+      "title": "Hanya ikon",
+      "text": "Selalu tulis `aria-label`, karena pembaca layar tidak melihat ikonnya."
+    },
+    {
+      "id": "button--sedang-memuat",
+      "title": "Sedang memuat",
+      "text": ""
+    }
+  ],
+  "button-group": [
+    {
+      "id": "button-group--tombol-dengan-pilihan-lain",
+      "title": "Tombol dengan pilihan lain",
+      "text": ""
+    },
+    {
+      "id": "button-group--tegak",
+      "title": "Tegak",
+      "text": ""
+    }
+  ],
+  "card": [
+    {
+      "id": "card--kecil",
+      "title": "Kecil",
+      "text": ""
+    },
+    {
+      "id": "card--dengan-tindakan-di-pojok",
+      "title": "Dengan tindakan di pojok",
+      "text": ""
+    }
+  ],
+  "checkbox": [
+    {
+      "id": "checkbox--dengan-keterangan",
+      "title": "Dengan keterangan",
+      "text": ""
+    }
+  ],
+  "dialog": [
+    {
+      "id": "dialog--tanpa-tombol-silang",
+      "title": "Tanpa tombol silang",
+      "text": "Sediakan tombol lain untuk menutupnya."
+    }
+  ],
+  "dropdown-menu": [
+    {
+      "id": "dropdown-menu--tombol-opsi",
+      "title": "Tombol opsi",
+      "text": "Pola umum di ujung baris tabel atau kartu."
+    }
+  ],
+  "empty": [
+    {
+      "id": "empty--hasil-pencarian-kosong",
+      "title": "Hasil pencarian kosong",
+      "text": ""
+    }
+  ],
+  "field": [
+    {
+      "id": "field--dengan-petunjuk",
+      "title": "Dengan petunjuk",
+      "text": ""
+    },
+    {
+      "id": "field--dengan-kesalahan",
+      "title": "Dengan kesalahan",
+      "text": "Tulis cara memperbaikinya, bukan hanya apa yang salah."
+    },
+    {
+      "id": "field--mendatar",
+      "title": "Mendatar",
+      "text": "Untuk switch dan checkbox: teks di kiri, kontrol di kanan."
+    }
+  ],
+  "input": [
+    {
+      "id": "input--dengan-label",
+      "title": "Dengan label",
+      "text": ""
+    },
+    {
+      "id": "input--tidak-valid",
+      "title": "Tidak valid",
+      "text": "`aria-invalid` memberi tepi merah dan memberi tahu pembaca layar."
+    },
+    {
+      "id": "input--nonaktif",
+      "title": "Nonaktif",
+      "text": ""
+    },
+    {
+      "id": "input--berkas",
+      "title": "Berkas",
+      "text": ""
+    }
+  ],
+  "input-group": [
+    {
+      "id": "input-group--dengan-tombol",
+      "title": "Dengan tombol",
+      "text": ""
+    },
+    {
+      "id": "input-group--awalan-dan-akhiran",
+      "title": "Awalan dan akhiran",
+      "text": ""
+    }
+  ],
+  "item": [
+    {
+      "id": "item--varian",
+      "title": "Varian",
+      "text": ""
+    }
+  ],
+  "kbd": [
+    {
+      "id": "kbd--kombinasi",
+      "title": "Kombinasi",
+      "text": ""
+    }
+  ],
+  "label": [
+    {
+      "id": "label--untuk-checkbox",
+      "title": "Untuk checkbox",
+      "text": "Letakkan kontrolnya di dalam label, supaya teksnya ikut bisa diklik."
+    }
+  ],
+  "marker": [
+    {
+      "id": "marker--dengan-garis-bawah",
+      "title": "Dengan garis bawah",
+      "text": ""
+    }
+  ],
+  "native-select": [
+    {
+      "id": "native-select--tidak-valid-dan-nonaktif",
+      "title": "Tidak valid dan nonaktif",
+      "text": ""
+    }
+  ],
+  "popover": [
+    {
+      "id": "popover--rata-akhir",
+      "title": "Rata akhir",
+      "text": ""
+    }
+  ],
+  "progress": [
+    {
+      "id": "progress--beberapa-kemajuan",
+      "title": "Beberapa kemajuan",
+      "text": ""
+    }
+  ],
+  "radio-group": [
+    {
+      "id": "radio-group--dengan-keterangan",
+      "title": "Dengan keterangan",
+      "text": ""
+    }
+  ],
+  "resizable": [
+    {
+      "id": "resizable--atas-dan-bawah",
+      "title": "Atas dan bawah",
+      "text": ""
+    }
+  ],
+  "select": [
+    {
+      "id": "select--pilihan-awal",
+      "title": "Pilihan awal",
+      "text": "Yang disimpan adalah `value`, yang tampil adalah teksnya."
+    },
+    {
+      "id": "select--kecil",
+      "title": "Kecil",
+      "text": ""
+    },
+    {
+      "id": "select--pilihan-nonaktif",
+      "title": "Pilihan nonaktif",
+      "text": ""
+    },
+    {
+      "id": "select--tidak-valid",
+      "title": "Tidak valid",
+      "text": ""
+    }
+  ],
+  "separator": [
+    {
+      "id": "separator--tegak",
+      "title": "Tegak",
+      "text": ""
+    }
+  ],
+  "sheet": [
+    {
+      "id": "sheet--dari-tepi-lain",
+      "title": "Dari tepi lain",
+      "text": ""
+    }
+  ],
+  "skeleton": [
+    {
+      "id": "skeleton--kartu",
+      "title": "Kartu",
+      "text": ""
+    }
+  ],
+  "slider": [
+    {
+      "id": "slider--rentang",
+      "title": "Rentang",
+      "text": "Dua nilai berarti dua pegangan."
+    },
+    {
+      "id": "slider--berjenjang",
+      "title": "Berjenjang",
+      "text": ""
+    }
+  ],
+  "spinner": [
+    {
+      "id": "spinner--ukuran",
+      "title": "Ukuran",
+      "text": "Atur dengan kelas `size-*`."
+    },
+    {
+      "id": "spinner--di-dalam-tombol",
+      "title": "Di dalam tombol",
+      "text": ""
+    }
+  ],
+  "switch": [
+    {
+      "id": "switch--ukuran",
+      "title": "Ukuran",
+      "text": ""
+    },
+    {
+      "id": "switch--nonaktif",
+      "title": "Nonaktif",
+      "text": ""
+    }
+  ],
+  "table": [
+    {
+      "id": "table--dengan-jumlah",
+      "title": "Dengan jumlah",
+      "text": ""
+    }
+  ],
+  "tabs": [
+    {
+      "id": "tabs--garis",
+      "title": "Garis",
+      "text": "Untuk berpindah bagian di dalam satu halaman."
+    }
+  ],
+  "textarea": [
+    {
+      "id": "textarea--dengan-label",
+      "title": "Dengan label",
+      "text": ""
+    },
+    {
+      "id": "textarea--tidak-valid",
+      "title": "Tidak valid",
+      "text": ""
+    }
+  ],
+  "toggle": [
+    {
+      "id": "toggle--garis-tepi",
+      "title": "Garis tepi",
+      "text": ""
+    },
+    {
+      "id": "toggle--ukuran",
+      "title": "Ukuran",
+      "text": ""
+    }
+  ],
+  "toggle-group": [
+    {
+      "id": "toggle-group--pilih-satu",
+      "title": "Pilih satu",
+      "text": "Tanpa `multiple`, hanya satu yang bisa menyala."
+    }
+  ],
+  "tooltip": [
+    {
+      "id": "tooltip--di-tombol-ikon",
+      "title": "Di tombol ikon",
+      "text": "Tooltip melengkapi `aria-label`, bukan menggantikannya."
+    }
+  ],
+  "trace": [
+    {
+      "id": "trace--status-langkah",
+      "title": "Status langkah",
+      "text": ""
+    }
+  ]
+}

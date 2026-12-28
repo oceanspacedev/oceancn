@@ -109,7 +109,7 @@ function CodeBlockCopyButton({
         variant={variant}
         size={size}
         aria-label={copied ? "Copied" : "Copy"}
-        className={cn(className)}
+        className={cn("data-copied:[&>svg]:animate-in data-copied:[&>svg]:fade-in-0 data-copied:[&>svg]:zoom-in-50 data-copied:[&>svg]:blur-in-2 data-copied:[&>svg]:duration-200 data-copied:[&>svg]:ease-(--ease-smooth)", className)}
         onClick={(event) => {
           onClick?.(event)
           navigator.clipboard

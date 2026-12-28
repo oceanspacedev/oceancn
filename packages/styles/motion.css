@@ -1,0 +1,104 @@
+/* Motion. EDIT THIS FILE to change how things move everywhere.
+ *
+ * Learned from affectUI (MIT, see NOTICE.md): one curve that starts fast and settles
+ * softly, small distances of 2 to 6 pixels, and things leave faster than they arrive.
+ * Durations live next to each component in components.css.
+ */
+
+@theme inline {
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-expand: expand 250ms var(--ease-smooth);
+  --animate-collapse: collapse 200ms var(--ease-smooth);
+
+  /* Cut off only while it moves, so the focus rings inside stay whole. */
+  @keyframes expand {
+    from {
+      height: 0;
+      overflow: clip;
+    }
+    to {
+      height: var(--collapsible-panel-height, var(--reka-collapsible-content-height, var(--bits-collapsible-content-height, auto)));
+      overflow: clip;
+    }
+  }
+
+  @keyframes collapse {
+    from {
+      height: var(--collapsible-panel-height, var(--reka-collapsible-content-height, var(--bits-collapsible-content-height, auto)));
+      overflow: clip;
+    }
+    to {
+      height: 0;
+      overflow: clip;
+    }
+  }
+}
+
+/* One highlight that glides between the items of a list. `glide` goes on the list, `glide-on` too while one of its
+ * items is active, and `glide-to` on that item. All of them behind supports-[anchor-scope:all]: elsewhere the item keeps
+ * its own background. Set --glide, --glide-radius, --glide-shadow or --glide-inset on the list to change its looks.
+ *
+ * Keep these flat. The shadcn CLIs copy them into projects, and they garble a selector inside an at-rule. */
+@utility glide {
+  position: relative;
+  isolation: isolate;
+  anchor-scope: --glide-to;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    display: none;
+    inset: 0;
+    border-radius: var(--glide-radius, calc(var(--radius) - 2px));
+    background-color: var(--glide, var(--accent));
+    box-shadow: var(--glide-shadow, none);
+    pointer-events: none;
+    opacity: 0;
+    /* Between two items there is a moment without one. The highlight fades where it is, and glides on if the next comes soon. */
+    transition:
+      opacity 120ms,
+      display 120ms allow-discrete,
+      inset 0s 1000s;
+  }
+}
+
+@utility glide-on {
+  &::before {
+    display: block;
+    position-anchor: --glide-to;
+    inset: var(--glide-inset, anchor(top) anchor(right) anchor(bottom) anchor(left));
+    opacity: 1;
+    transition:
+      inset 180ms var(--ease-smooth),
+      background-color 180ms;
+  }
+}
+
+@utility glide-to {
+  anchor-name: --glide-to;
+  background-color: transparent !important;
+
+  &:not(:focus-visible) {
+    box-shadow: none !important;
+  }
+
+  &::after {
+    opacity: 0 !important;
+  }
+}
+
+/* For people who asked their system for less motion. Things still change, just without moving. */
+@media (prefers-reduced-motion: reduce) {
+  [data-slot]:not([data-slot="spinner"]),
+  [data-slot]::before,
+  [data-slot]::after,
+  [data-slot$="-indicator"] > *,
+  [data-slot$="-trigger"] > svg,
+  [data-slot="input-otp-slot"] > span {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

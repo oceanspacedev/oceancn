@@ -33,7 +33,7 @@ const { copy, copied } = useClipboard({ copiedDuring: 2000, legacy: true })
     :variant="variant"
     :size="size"
     :aria-label="copied ? 'Copied' : 'Copy'"
-    :class="cn(props.class)"
+    :class="cn('data-copied:[&>svg]:animate-in data-copied:[&>svg]:fade-in-0 data-copied:[&>svg]:zoom-in-50 data-copied:[&>svg]:blur-in-2 data-copied:[&>svg]:duration-200 data-copied:[&>svg]:ease-(--ease-smooth)', props.class)"
     @click="copy(props.value)"
   >
     <PhCheck v-if="copied" />

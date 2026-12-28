@@ -4,6 +4,7 @@ import type { HTMLAttributes } from "vue"
 import { reactiveOmit } from "@vueuse/core"
 import { cn } from "../../lib/utils"
 import { ComboboxTrigger, useForwardProps } from "reka-ui"
+import { PhCaretDown } from "@phosphor-icons/vue"
 
 const props = defineProps<ComboboxTriggerProps & { class?: HTMLAttributes["class"] }>()
 
@@ -20,5 +21,6 @@ const forwarded = useForwardProps(delegatedProps)
     tabindex="0"
   >
     <slot />
+    <PhCaretDown v-if="!asChild" class="text-muted-foreground size-4 pointer-events-none" />
   </ComboboxTrigger>
 </template>

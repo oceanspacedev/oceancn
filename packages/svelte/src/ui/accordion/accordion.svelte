@@ -5,14 +5,16 @@
 	let {
 		ref = $bindable(null),
 		value = $bindable(),
+		type = "single",
 		class: className,
 		...restProps
-	}: AccordionPrimitive.RootProps = $props();
+	}: AccordionPrimitive.RootProps | (Omit<Extract<AccordionPrimitive.RootProps, { type: "single" }>, "type"> & { type?: undefined }) = $props();
 </script>
 
 <AccordionPrimitive.Root
 	bind:ref
 	bind:value={value as never}
+	type={type as never}
 	data-slot="accordion"
 	class={cn("flex w-full flex-col", className)}
 	{...restProps}

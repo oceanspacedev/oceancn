@@ -97,7 +97,7 @@ function CommandList({
     <CommandPrimitive.List
       data-slot="command-list"
       className={cn(
-        "overflow-x-hidden overflow-y-auto no-scrollbar max-h-80 scroll-py-2 p-1 outline-none",
+        "overflow-x-hidden overflow-y-auto no-scrollbar max-h-80 scroll-py-2 p-1 outline-none [--glide:var(--fill)] [--glide-radius:var(--radius)] supports-[anchor-scope:all]:glide supports-[anchor-scope:all]:has-data-highlighted:glide-on supports-[anchor-scope:all]:has-data-selected:glide-on",
         className
       )}
       {...props}
@@ -153,7 +153,7 @@ function CommandItem({
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "group/command-item data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 data-highlighted:bg-fill data-selected:bg-fill data-highlighted:text-foreground data-selected:text-foreground relative flex cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 text-sm outline-hidden select-none [&_svg:not([class*=size-])]:size-4",
+        "group/command-item data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 data-highlighted:bg-fill data-selected:bg-fill data-highlighted:text-foreground data-selected:text-foreground relative flex cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 text-sm outline-hidden select-none [&_svg:not([class*=size-])]:size-4 supports-[anchor-scope:all]:data-highlighted:glide-to supports-[anchor-scope:all]:data-selected:glide-to",
         className
       )}
       {...props}

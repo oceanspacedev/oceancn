@@ -1,0 +1,16 @@
+---
+import { codeOf, frameworks, type Framework } from "../lib/frameworks"
+import FrameworkCode from "./FrameworkCode.astro"
+import Preview from "./Preview.astro"
+type Props = { id: string }
+const { id } = Astro.props
+const code = Object.fromEntries(frameworks.map((framework) => [framework.id, codeOf(framework, id)])) as Record<Framework["id"], string>
+---
+
+<!-- Not clipped: some components open their panel in place. -->
+<div class="border-hairline rounded-lg border">
+  <Preview slug={id} />
+  <div data-code class="border-hairline border-t">
+    <FrameworkCode {code} class="rounded-t-none border-0" />
+  </div>
+</div>

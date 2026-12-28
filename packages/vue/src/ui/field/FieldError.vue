@@ -36,7 +36,7 @@ const content = computed(() => {
     v-if="$slots.default || content"
     role="alert"
     data-slot="field-error"
-    :class="cn('font-normal text-destructive-text text-[13px] leading-snug', props.class)"
+    :class="cn('font-normal text-destructive-text text-[13px] leading-snug animate-in fade-in-0 slide-in-from-top-1 duration-250 ease-(--ease-smooth)', props.class)"
   >
     <slot v-if="$slots.default" />
 

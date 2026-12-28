@@ -1,21 +1,21 @@
 <script lang="ts">
-  import { ResizableHandle, ResizablePane, ResizablePaneGroup } from "@oceanui/svelte/resizable"
+  import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@oceanui/svelte/resizable"
 </script>
 
-<ResizablePaneGroup direction="horizontal" class="border-border h-56 w-full max-w-lg rounded-lg border">
-  <ResizablePane defaultSize={35} minSize={20}>
+<ResizablePanelGroup orientation="horizontal" class="border-border h-56 w-full max-w-lg rounded-lg border">
+  <ResizablePanel defaultSize={35} minSize={20}>
     <div class="flex h-full items-center justify-center p-4 text-sm font-medium">Daftar</div>
-  </ResizablePane>
+  </ResizablePanel>
   <ResizableHandle withHandle />
-  <ResizablePane defaultSize={65} minSize={30}>
-    <ResizablePaneGroup direction="vertical">
-      <ResizablePane defaultSize={60}>
+  <ResizablePanel defaultSize={65} minSize={30}>
+    <ResizablePanelGroup orientation="vertical">
+      <ResizablePanel defaultSize={60}>
         <div class="flex h-full items-center justify-center p-4 text-sm font-medium">Isi</div>
-      </ResizablePane>
+      </ResizablePanel>
       <ResizableHandle />
-      <ResizablePane defaultSize={40}>
+      <ResizablePanel defaultSize={40}>
         <div class="flex h-full items-center justify-center p-4 text-sm font-medium">Catatan</div>
-      </ResizablePane>
-    </ResizablePaneGroup>
-  </ResizablePane>
-</ResizablePaneGroup>
+      </ResizablePanel>
+    </ResizablePanelGroup>
+  </ResizablePanel>
+</ResizablePanelGroup>

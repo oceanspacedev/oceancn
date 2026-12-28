@@ -1,61 +1,79 @@
 ---
-import Preview from "../components/Preview.astro"
-import { documented, groups } from "../data/components"
+import Cell from "../components/Cell.astro"
+import Command from "../components/Command.astro"
+import api from "../generated/api.json"
 import Base from "../layouts/Base.astro"
-import { registry } from "../lib/frameworks"
+import { addCommand, link } from "../lib/frameworks"
+// What each component looks like in use. Written in React only: the other two look the same, which test:parity checks.
+import { ButtonGroups, Buttons, Dialogs, DropdownMenus, ToggleGroups, Tooltips } from "../showcase/actions"
+import { Stay } from "../showcase/calendar"
+import { CashFlow } from "../showcase/chart"
+import { Chat } from "../showcase/chat"
+import { Theme } from "../showcase/code"
+import { Avatars, Items, Orders, Plan } from "../showcase/data"
+import { Alerts, Attachments, Badges, Empties, Skeletons, Toasts, Uploads } from "../showcase/feedback"
+import {
+  Checkboxes, Comboboxes, Fields, InputGroups, Inputs, OneTimeCode, RadioGroups, Selects, Sliders, Switches, Textareas,
+} from "../showcase/forms"
+import { Commands, Pages, Questions, TabSets } from "../showcase/navigation"
 
-const total = Object.keys(registry.frameworks.react).length
-const shown = ["button", "field", "card", "table", "tabs", "alert"].map(
-  (slug) => documented.find((entry) => entry.slug === slug)!,
-)
+const total = Object.keys(api).length
 ---
 
-<Base title="Ocean UI" description="Satu style guide untuk React, Vue dan Svelte.">
-  <div class="mx-auto grid grid-cols-1 max-w-5xl gap-10">
-    <header class="max-w-2xl">
-      <h1 class="text-3xl font-semibold tracking-tight text-balance">Satu style guide untuk React, Vue dan Svelte</h1>
-      <p class="text-muted-foreground mt-3 text-base text-pretty">
-        {total} komponen shadcn dengan gaya Kumo. Tampilannya berasal dari satu file, jadi tombol di React, Vue dan Svelte
-        selalu sama. Pilih framework di atas, atau <strong class="text-foreground font-medium">Bandingkan</strong> untuk melihat
-        ketiganya sekaligus.
+<Base title="Ocean UI" description="Komponen shadcn bergaya Kumo untuk React, Vue dan Svelte.">
+  <header class="border-hairline grid grid-cols-1 gap-6 border-b px-4 py-12 sm:px-8 lg:px-12">
+    <div class="max-w-2xl">
+      <h1 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Satu gaya untuk React, Vue dan Svelte</h1>
+      <p class="mt-3 text-base text-pretty">
+        {total} komponen shadcn dengan gaya Kumo. Nama, impor dan tampilannya sama di ketiga framework, dan kodenya masuk ke
+        proyek Anda.
       </p>
-    </header>
-
-    {
-      shown.map((entry) => (
-        <section class="grid grid-cols-1 gap-3">
-          <h2 class="text-base font-semibold">
-            <a href={`/komponen/${entry.slug}`} class="hover:text-link underline-offset-4 hover:underline">
-              {entry.name}
-            </a>
-          </h2>
-          <div class="border-border overflow-hidden rounded-lg border">
-            <Preview slug={entry.slug} />
-          </div>
-        </section>
-      ))
-    }
-
-    <section class="grid grid-cols-1 gap-5">
-      <h2 class="text-base font-semibold">Semua contoh</h2>
-      <div class="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          groups.map((group) => (
-            <div>
-              <h3 class="text-muted-foreground text-[13px] font-medium">{group.title}</h3>
-              <ul class="mt-1.5 grid gap-1">
-                {group.items.map((item) => (
-                  <li>
-                    <a href={`/komponen/${item.slug}`} class="hover:text-link underline-offset-4 hover:underline">
-                      {item.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
-      </div>
-    </section>
+    </div>
+    <div class="grid max-w-3xl grid-cols-1 gap-3">
+      <Command code={addCommand("button")} />
+      <p class="text-muted-foreground">
+        Jalankan di folder proyek Anda. <a href={link("/mulai")} class="text-link underline underline-offset-4">Cara memasang dan memakai</a>
+      </p>
+    </div>
+  </header>
+  <div class="overflow-hidden">
+    <ul class="-mr-px -mb-px grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
+      <Cell slug="button"><Buttons client:visible /></Cell>
+      <Cell slug="button-group"><ButtonGroups client:visible /></Cell>
+      <Cell slug="input"><Inputs client:visible /></Cell>
+      <Cell slug="combobox"><Comboboxes client:visible /></Cell>
+      <Cell slug="select"><Selects client:visible /></Cell>
+      <Cell slug="input-group"><InputGroups client:visible /></Cell>
+      <Cell slug="checkbox"><Checkboxes client:visible /></Cell>
+      <Cell slug="switch"><Switches client:visible /></Cell>
+      <Cell slug="radio-group"><RadioGroups client:visible /></Cell>
+      <Cell slug="field"><Fields client:visible /></Cell>
+      <Cell slug="calendar"><Stay client:visible /></Cell>
+      <Cell slug="slider"><Sliders client:visible /></Cell>
+      <Cell slug="tabs"><TabSets client:visible /></Cell>
+      <Cell slug="toggle-group"><ToggleGroups client:visible /></Cell>
+      <Cell slug="dropdown-menu"><DropdownMenus client:visible /></Cell>
+      <Cell slug="dialog"><Dialogs client:visible /></Cell>
+      <Cell slug="tooltip"><Tooltips client:visible /></Cell>
+      <Cell slug="toast"><Toasts client:visible /></Cell>
+      <Cell slug="alert"><Alerts client:visible /></Cell>
+      <Cell slug="badge"><Badges client:visible /></Cell>
+      <Cell slug="progress"><Uploads client:visible /></Cell>
+      <Cell slug="table"><Orders client:visible /></Cell>
+      <Cell slug="chart"><CashFlow client:visible /></Cell>
+      <Cell slug="card"><Plan client:visible /></Cell>
+      <Cell slug="bubble"><Chat client:visible /></Cell>
+      <Cell slug="command"><Commands client:visible /></Cell>
+      <Cell slug="input-otp"><OneTimeCode client:visible /></Cell>
+      <Cell slug="avatar"><Avatars client:visible /></Cell>
+      <Cell slug="item"><Items client:visible /></Cell>
+      <Cell slug="attachment"><Attachments client:visible /></Cell>
+      <Cell slug="accordion"><Questions client:visible /></Cell>
+      <Cell slug="skeleton"><Skeletons client:visible /></Cell>
+      <Cell slug="empty"><Empties client:visible /></Cell>
+      <Cell slug="textarea"><Textareas client:visible /></Cell>
+      <Cell slug="code-block"><Theme client:visible /></Cell>
+      <Cell slug="pagination"><Pages client:visible /></Cell>
+    </ul>
   </div>
 </Base>

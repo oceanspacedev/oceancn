@@ -7,12 +7,16 @@
 // Input:   upstream/                    shadcn sources, from `pnpm sync`
 //          components/                  components shadcn lacks in a framework, by hand
 //          packages/styles/*.css        tokens and component styles, by hand
+//          apps/docs/src/examples/*.md  examples for the style guide, written once for all three
 // Output:  packages/{react,vue,svelte}/src/{ui,hooks,lib}
 //          packages/styles/base.css
 //          apps/docs/public/r/          registry JSON for the shadcn CLIs
+//          apps/docs/src/generated/     previews, examples and API tables for the style guide
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import postcss from 'postcss'
+import { exportsOf, propsOf } from './lib/api.mjs'
+import { parseExamples, writeExample } from './lib/examples.mjs'
 import { frameworks, importsOf, rewriteImports } from './lib/frameworks.mjs'
 import { applyStyle, parseStyle } from './lib/style.mjs'
 
@@ -47,14 +51,22 @@ const packageName = (specifier) =>
     .slice(0, specifier.startsWith('@') ? 2 : 1)
     .join('/')
 
-/** shadcn's sources plus our own. A component comes from one of the two, never a mix. */
-async function readSources(framework) {
+/**
+ * shadcn's sources plus our own. A component comes from one of the two, never a mix: ours is used where
+ * oceanui.config.json says it replaces shadcn's.
+ */
+async function readSources(framework, { exclude, replace }) {
   const [upstream, ours] = await Promise.all([readTree(`upstream/${framework}`), readTree(`components/${framework}`)])
   const { componentOf } = frameworks[framework]
-  const uiOf = (tree) => new Set([...tree.keys()].filter((file) => file.startsWith('ui/')).map(componentOf))
-  const theirs = uiOf(upstream)
-  for (const name of uiOf(ours)) {
-    if (theirs.has(name)) throw new Error(`${framework}: "${name}" is now in upstream/ too. Remove one of the two.`)
+  const componentIn = (file) => (file.startsWith('ui/') ? componentOf(file) : undefined)
+  const own = new Set([...ours.keys()].map(componentIn))
+  const replaced = new Set(replace[framework])
+  for (const [file] of upstream) {
+    const name = componentIn(file)
+    if (name && own.has(name) && !replaced.has(name)) {
+      throw new Error(`${framework}: "${name}" is now in upstream/ too. Remove one of the two, or list it under replace in oceanui.config.json.`)
+    }
+    if (exclude.includes(name) || replaced.has(name)) upstream.delete(file)
   }
   return new Map([...upstream, ...ours])
 }
@@ -160,6 +172,23 @@ export function readTokens(css) {
   return vars
 }
 
+/** Reads motion.css into the nested "css" shape that the shadcn CLIs expect. Its variables go to readTokens. */
+export function readRules(css) {
+  const convert = (nodes) =>
+    Object.fromEntries(
+      nodes
+        .filter((node) => node.type !== 'comment')
+        .map((node) => {
+          const text = (value) => value.replace(/\s+/g, ' ')
+          if (node.type === 'decl') return [node.prop, text(node.value) + (node.important ? ' !important' : '')]
+          return [node.type === 'rule' ? text(node.selector) : `@${node.name} ${text(node.params)}`, convert(node.nodes)]
+        }),
+    )
+  // The CLIs put keyframes in the theme themselves.
+  const nodes = postcss.parse(css).nodes.flatMap((node) => (node.name === 'theme' ? node.nodes.filter(({ name }) => name === 'keyframes') : [node]))
+  return convert(nodes)
+}
+
 /** shadcn's shared variants, with accordion heights for all three primitives. */
 function baseCss(upstream) {
   const height =
@@ -173,27 +202,41 @@ function baseCss(upstream) {
   return `/* Generated from upstream/react/tailwind.css. Do not edit. */\n${css}`
 }
 
-/** One pane per framework. The first one also stands in for frameworks that lack the component. */
-function preview(slug, shown) {
-  const missing = Object.keys(frameworks).filter((id) => !shown.includes(id))
-  const pane = (id, label, tag) => `  <div data-for="${[id, ...(id === shown[0] ? missing : [])].join(' ')}" data-preview class="grid min-w-0 grid-cols-1 content-start gap-4 p-6">
+const EXTENSIONS = { react: 'tsx', vue: 'vue', svelte: 'svelte' }
+
+/** One pane per framework. Astro only hydrates components it can see in a static import, so each preview is a file. */
+function preview(source) {
+  const panes = Object.entries(EXTENSIONS).map(([id, extension]) => {
+    const label = id[0].toUpperCase() + id.slice(1)
+    return { id, label, tag: `${label}Demo`, extension }
+  })
+  const pane = ({ id, label, tag }) => `  <div data-for="${id}" data-preview class="grid min-w-0 grid-cols-1 content-start gap-4 p-6">
     <p data-for-label class="text-muted-foreground text-[13px] font-medium">${label}</p>
     <div class="flex min-h-32 items-center justify-center"><${tag} client:visible /></div>
   </div>`
-  const demos = [
-    { id: 'react', label: 'React', tag: 'ReactDemo', extension: 'tsx' },
-    { id: 'vue', label: 'Vue', tag: 'VueDemo', extension: 'vue' },
-    { id: 'svelte', label: 'Svelte', tag: 'SvelteDemo', extension: 'svelte' },
-  ].filter(({ id }) => shown.includes(id))
   return `---
 // Generated by scripts/build.mjs. Do not edit.
-${demos.map(({ tag, extension }) => `import ${tag} from "../../demos/${slug}.${extension}"`).join('\n')}
+${panes.map(({ tag, extension }) => `import ${tag} from "${source}.${extension}"`).join('\n')}
 ---
 
 <div>
-${demos.map(({ id, label, tag }) => pane(id, label, tag)).join('\n')}
+${panes.map(pane).join('\n')}
 </div>
 `
+}
+
+/** Which parts and props a component has in every framework. */
+function describe(name, trees) {
+  const { react, vue, svelte } = trees
+  const all = (tree) => [...tree].filter(([file]) => file.startsWith(`ui/${name}/`)).map(([, source]) => source).join('\n')
+  const source = react.get(`ui/${name}.tsx`)
+  const others = [vue, svelte].map((tree) => ({ names: exportsOf(tree.get(`ui/${name}/index.ts`)), source: all(tree) }))
+  return {
+    parts: exportsOf(source).filter((part) => /^[A-Z]/.test(part) && others.every(({ names }) => names.includes(part))),
+    props: propsOf(source)
+      .filter(({ name, type }) => !['className', 'type'].includes(name) && /^("[\w-]+"( \| "[\w-]+")*|boolean|number|string)$/.test(type))
+      .filter((prop) => others.every(({ source }) => new RegExp(`\\b${prop.name}\\b`).test(source))),
+  }
 }
 
 /**
@@ -208,31 +251,27 @@ function installSpec(name, versions) {
 }
 
 /**
- * Every component ships in all three frameworks, unless oceanui.config.json says where it exists. That way a
- * component that shadcn adds or drops in one framework stops the build instead of going unnoticed.
+ * Every component ships in all three frameworks. When shadcn adds one to some of them, or drops one, the build
+ * stops until the component exists everywhere (write it in components/) or nowhere (exclude it).
  */
-export function checkParity(index, frameworkOnly) {
+export function checkParity(index) {
   const names = Object.keys(index)
-  const found = {}
   for (const component of new Set(names.flatMap((name) => Object.keys(index[name])))) {
-    const present = names.filter((name) => index[name][component])
-    if (present.length < names.length) found[component] = present
-  }
-  for (const component of new Set([...Object.keys(found), ...Object.keys(frameworkOnly)])) {
-    const present = found[component]?.join(', ') ?? 'all three frameworks'
-    const listed = frameworkOnly[component]?.join(', ') ?? 'nothing'
-    if (present !== listed) {
-      throw new Error(`"${component}" exists in ${present}, but frameworkOnly in oceanui.config.json lists ${listed}`)
+    const missing = names.filter((name) => !index[name][component])
+    if (missing.length) {
+      throw new Error(
+        `"${component}" is missing in ${missing.join(' and ')}. Add it to components/, or list it under exclude in oceanui.config.json.`,
+      )
     }
   }
-  return found
 }
 
 export async function build() {
   const config = JSON.parse(await read('oceanui.config.json'))
   const registryUrl = (process.env.OCEANUI_REGISTRY_URL ?? config.registryUrl).replace(/\/$/, '')
-  const [tokens, ours, fallback, tailwind, patches] = await Promise.all([
+  const [tokens, motion, ours, fallback, tailwind, patches] = await Promise.all([
     read('packages/styles/tokens.css'),
+    read('packages/styles/motion.css'),
     read('packages/styles/components.css').then(parseStyle),
     read('upstream/react/style-nova.css').then(parseStyle),
     read('upstream/react/tailwind.css'),
@@ -241,7 +280,7 @@ export async function build() {
   const styles = { ours, fallback }
   const names = Object.keys(frameworks)
   const versions = await Promise.all(names.map((name) => read(`packages/${name}/package.json`).then((text) => JSON.parse(text).dependencies)))
-  const trees = await Promise.all(names.map(readSources))
+  const trees = await Promise.all(names.map((name) => readSources(name, config)))
 
   const output = new Map([['packages/styles/base.css', baseCss(tailwind)]])
   const index = {}
@@ -271,22 +310,41 @@ export async function build() {
       type: 'registry:theme',
       title: 'Ocean UI theme',
       dependencies: ['@fontsource-variable/inter'],
-      css: { '@import "@fontsource-variable/inter"': {} },
-      cssVars: readTokens(tokens),
+      css: { '@import "@fontsource-variable/inter"': {}, ...readRules(motion) },
+      cssVars: readTokens(`${tokens}\n${motion}`),
     }
     for (const item of [theme, ...items]) output.set(`${registry}/${item.name}.json`, json(item))
     index[framework] = Object.fromEntries(
       items.map((item) => [item.name, { dependencies: item.dependencies, files: item.files.length }]),
     )
   })
-  const partialComponents = checkParity(index, config.frameworkOnly)
+  checkParity(index)
 
-  // Astro only hydrates components it can see in a static import, so write one per demo.
-  const demos = new Set((await readdir(path.join(root, 'apps/docs/src/demos'))).map((file) => file.replace(/\.\w+$/, '')))
-  for (const slug of demos) {
-    output.set(`apps/docs/src/generated/previews/${slug}.astro`, preview(slug, partialComponents[slug] ?? names))
+  const components = Object.keys(index.react).sort()
+  const generated = 'apps/docs/src/generated'
+  const slugs = async (folder) => new Set((await readdir(path.join(root, 'apps/docs/src', folder))).map((file) => file.replace(/\.\w+$/, '')))
+  for (const slug of await slugs('demos')) output.set(`${generated}/previews/${slug}.astro`, preview(`../../demos/${slug}`))
+
+  const examples = {}
+  for (const slug of [...(await slugs('examples'))].sort()) {
+    const parsed = parseExamples(await read(`apps/docs/src/examples/${slug}.md`))
+    examples[slug] = parsed.map(({ id, title, text }) => ({ id: `${slug}--${id}`, title, text }))
+    for (const { id, title, markup } of parsed) {
+      output.set(`${generated}/previews/${slug}--${id}.astro`, preview(`../examples/${slug}--${id}`))
+      for (const [framework, extension] of Object.entries(EXTENSIONS)) {
+        try {
+          output.set(`${generated}/examples/${slug}--${id}.${extension}`, writeExample(markup, framework, components))
+        } catch (error) {
+          throw new Error(`examples/${slug}.md, "${title}": ${error.message}`, { cause: error })
+        }
+      }
+    }
   }
-  output.set('apps/docs/src/generated/registry.json', json({ registryUrl, frameworks: index }))
+  output.set(`${generated}/examples.json`, json(examples))
+
+  const byName = Object.fromEntries(names.map((name, i) => [name, trees[i]]))
+  output.set(`${generated}/api.json`, json(Object.fromEntries(components.map((name) => [name, describe(name, byName)]))))
+  output.set('apps/docs/public/r/index.json', json(components)) // for cli/oceanui.mjs
 
   const usage = names.map((name, i) => {
     const patched = patches.filter((patch) => !patch.frameworks || patch.frameworks.includes(name))
@@ -296,11 +354,11 @@ export async function build() {
   const partial = Object.keys(ours)
     .map((hook) => ({ hook, missing: names.filter((_, i) => !uses(usage[i], hook)) }))
     .filter(({ missing }) => missing.length)
-  return { output, index, frameworkOnly: partialComponents, partial }
+  return { output, index, partial }
 }
 
 async function main() {
-  const { output, index, frameworkOnly, partial } = await build()
+  const { output, index, partial } = await build()
   const dead = partial.filter(({ missing }) => missing.length === 3)
   if (dead.length) throw new Error(`components.css styles unknown hooks: ${dead.map((d) => d.hook).join(', ')}`)
 
@@ -330,7 +388,6 @@ async function main() {
   for (const [framework, components] of Object.entries(index)) {
     console.log(`${framework.padEnd(7)} ${Object.keys(components).length} components`)
   }
-  for (const [name, only] of Object.entries(frameworkOnly)) console.log(`${name}: only in ${only.join(', ')}`)
   if (partial.length) {
     console.log('Hooks that some frameworks do not use:')
     for (const { hook, missing } of partial) console.log(`  ${hook.padEnd(38)} not in ${missing.join(', ')}`)

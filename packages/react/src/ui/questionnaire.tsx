@@ -126,9 +126,9 @@ function QuestionnaireChoice({
       >
         <span
           data-slot="questionnaire-choice-indicator-dot"
-          className="hidden rounded-full group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block bg-contrast-foreground size-2"
+          className="hidden rounded-full group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block bg-contrast-foreground size-2 transition-[scale] duration-200 ease-(--ease-smooth) starting:scale-0"
         />
-        <CheckIcon data-slot="questionnaire-choice-indicator-check" className="hidden group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block size-3" />
+        <CheckIcon data-slot="questionnaire-choice-indicator-check" className="hidden group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block size-3 [clip-path:inset(0)] transition-[clip-path] duration-250 ease-(--ease-smooth) starting:[clip-path:inset(0_100%_0_0)]" />
       </span>
       <QuestionnairePrimitive.ChoiceLabel
         data-slot="questionnaire-choice-label"
@@ -186,7 +186,7 @@ function QuestionnaireError({
   return (
     <QuestionnairePrimitive.Error
       data-slot="questionnaire-error"
-      className={cn("text-destructive-text mt-2 text-[13px]", className)}
+      className={cn("text-destructive-text mt-2 text-[13px] animate-in fade-in-0 slide-in-from-top-1 duration-250 ease-(--ease-smooth)", className)}
       {...props}
     />
   )

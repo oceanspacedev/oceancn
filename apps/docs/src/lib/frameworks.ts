@@ -1,40 +1,40 @@
 import type { Entry } from "../data/components"
-import registry from "../generated/registry.json"
 
 export const frameworks = [
-  { id: "react", label: "React", cli: "shadcn@latest", init: "init -b base", lang: "tsx", extension: "tsx" },
-  { id: "vue", label: "Vue", cli: "shadcn-vue@latest", init: "init", lang: "vue", extension: "vue" },
-  { id: "svelte", label: "Svelte", cli: "shadcn-svelte@latest", init: "init", lang: "svelte", extension: "svelte" },
+  { id: "react", label: "React", lang: "tsx", extension: "tsx" },
+  { id: "vue", label: "Vue", lang: "vue", extension: "vue" },
+  { id: "svelte", label: "Svelte", lang: "svelte", extension: "svelte" },
 ] as const
 
 export type Framework = (typeof frameworks)[number]
 
-export const addCommand = (framework: Framework, ...names: string[]) =>
-  `npx ${framework.cli} add ${names.map((name) => `${registry.registryUrl}/${framework.id}/${name}.json`).join(" ")}`
+export const repository = "https://github.com/oceanspacedev/oceanui"
+
+/** A path on this site, also when it is served from a folder. */
+export const link = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}${path}`
+
+/** The same command for every framework: it finds out which one the project uses. */
+export const addCommand = (...names: string[]) =>
+  `curl -fsSL https://raw.githubusercontent.com/oceanspacedev/oceanui/main/cli/oceanui.mjs | node - add ${names.join(" ")}`
 
 export const installOf = (entry: Entry) => entry.install ?? [entry.slug]
 
-/** The frameworks that have an entry. The first one also stands in for those that lack it. */
-export function availability(entry: Entry) {
-  const has = ({ id }: Framework) => installOf(entry).every((name) => name in registry.frameworks[id])
-  const available = frameworks.filter(has)
-  const missing = frameworks.filter((framework) => !has(framework))
-  const shownFor = (framework: Framework) =>
-    [framework, ...(framework === available[0] ? missing : [])].map(({ id }) => id).join(" ")
-  return { available, missing, shownFor }
+/** Where a component's code lives on GitHub. */
+export const sourceOf = (framework: Framework, slug: string) =>
+  `${repository}/tree/main/packages/${framework.id}/src/ui/${slug}${framework.id === "react" ? ".tsx" : ""}`
+
+const sources = {
+  ...import.meta.glob<string>("../demos/*", { query: "?raw", import: "default", eager: true }),
+  ...import.meta.glob<string>("../generated/examples/*", { query: "?raw", import: "default", eager: true }),
 }
 
-const sources = import.meta.glob<string>("../demos/*", { query: "?raw", import: "default", eager: true })
-
-/** Demo source with the import paths people see in their own project. */
-export function demoSource(framework: Framework, slug: string) {
-  const source = sources[`../demos/${slug}.${framework.extension}`]
+/** The code of a demo or an example, as people would write it in their own project. */
+export function codeOf(framework: Framework, id: string) {
+  const source = sources[`../demos/${id}.${framework.extension}`] ?? sources[`../generated/examples/${id}.${framework.extension}`]
   return source
-    .replace(/"@oceanui\/svelte\/hooks\/([\w-]+)"/g, '"$lib/hooks/$1.svelte.js"')
+    .replace(/"@oceanui\/svelte\/hooks\/([\w-]+)"/g, '"@/hooks/$1.svelte.js"')
     .replace(/"@oceanui\/react\/hooks\/([\w-]+)"/g, '"@/hooks/$1"')
-    .replace(/"@oceanui\/svelte\/([\w-]+)"/g, '"$lib/components/ui/$1/index.js"')
-    .replace(/"@oceanui\/(?:react|vue)\/([\w-]+)"/g, '"@/components/ui/$1"')
+    .replace(/"@oceanui\/(?:react|vue|svelte)\/([\w-]+)"/g, '"@/components/ui/$1"')
+    .replace(new RegExp(`((?:id|for|htmlFor|aria-labelledby|aria-describedby)="[\\w-]+)-${framework.id}"`, "g"), '$1"') // the previews share one page
     .trim()
 }
-
-export { registry }

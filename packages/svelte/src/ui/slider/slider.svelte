@@ -5,10 +5,11 @@
 	let {
 		ref = $bindable(null),
 		value = $bindable(),
+		type = "multiple",
 		orientation = "horizontal",
 		class: className,
 		...restProps
-	}: WithoutChildrenOrChild<SliderPrimitive.RootProps> = $props();
+	}: WithoutChildrenOrChild<SliderPrimitive.RootProps | (Omit<Extract<SliderPrimitive.RootProps, { type: "multiple" }>, "type"> & { type?: undefined })> = $props();
 </script>
 
 <!--
@@ -18,6 +19,7 @@ get along, so we shut typescript up by casting `value` to `never`.
 <SliderPrimitive.Root
 	bind:ref
 	bind:value={value as never}
+	type={type as never}
 	data-slot="slider"
 	{orientation}
 	class={cn(
@@ -45,7 +47,7 @@ get along, so we shut typescript up by casting `value` to `never`.
 			<SliderPrimitive.Thumb
 				data-slot="slider-thumb"
 				index={thumb.index}
-				class="block shrink-0 select-none disabled:pointer-events-none disabled:opacity-50 relative size-4.5 cursor-grab rounded-full border-0 bg-white shadow-[0_0_1px_0.5px_oklch(0%_0_0/0.16),0_1px_2px_oklch(0%_0_0/0.16)] transition-shadow after:absolute after:-inset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden active:cursor-grabbing"
+				class="block shrink-0 select-none disabled:pointer-events-none disabled:opacity-50 relative size-4.5 cursor-grab rounded-full border-0 bg-white shadow-[0_0_1px_0.5px_oklch(0%_0_0/0.16),0_1px_2px_oklch(0%_0_0/0.16)] transition-[box-shadow,scale] duration-150 ease-(--ease-smooth) active:scale-110 after:absolute after:-inset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden active:cursor-grabbing"
 			/>
 		{/each}
 	{/snippet}

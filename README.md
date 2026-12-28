@@ -1,148 +1,93 @@
 # Ocean UI
 
-**Satu style guide untuk React, Vue dan Svelte.** Semua komponen [shadcn](https://ui.shadcn.com) dengan gaya [Kumo](https://github.com/cloudflare/kumo), diatur dari satu tempat.
+**shadcn/ui untuk React, Vue dan Svelte, dengan gaya [Kumo](https://kumo-ui.com).** 65 komponen yang nama, impor dan tampilannya sama di ketiga framework. Kodenya masuk ke proyek Anda dan bebas diubah.
+
+**[Lihat semua komponen dan contohnya](https://oceanspacedev.github.io/oceanui/)**
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/bandingkan-dark.png">
-  <img src="docs/images/bandingkan-light.png" alt="Halaman Button di style guide: tombol yang sama di React, Vue dan Svelte">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/beranda-dark.png">
+  <img src="docs/images/beranda-light.png" alt="Beranda situs Ocean UI: Button, Button Group, Input, Combobox, Select dan Input Group dalam beberapa keadaan">
 </picture>
-
-Tim yang memakai lebih dari satu framework biasanya merawat gaya yang sama berkali-kali. Di sini gaya ditulis sekali, lalu dikompilasi ke komponen shadcn milik tiap framework.
-
-- **Lengkap.** 65 komponen di ketiga framework, termasuk [DataTable](#datatable), ditambah 6 komponen khusus Vue atau Svelte.
-- **Tampilan sama.** Vue dan Svelte dibandingkan dengan React lewat tangkapan layar, di tema terang dan gelap.
-- **Komponen asli tiap framework.** Bukan web component atau pembungkus, jadi cara pakainya sama seperti shadcn biasa.
-- **Kode jadi milik Anda.** Komponen dipasang lewat CLI shadcn dan masuk ke proyek Anda.
-- **Teks mudah dibaca.** Warna teks utama diuji terhadap standar kontras WCAG AA.
-
-| | React | Vue | Svelte |
-| --- | --- | --- | --- |
-| Sumber komponen | [shadcn/ui](https://ui.shadcn.com) | [shadcn-vue](https://www.shadcn-vue.com) | [shadcn-svelte](https://www.shadcn-svelte.com) |
-| Perilaku | Base UI | Reka UI | Bits UI |
-| Ikon | Phosphor | Phosphor | Phosphor |
-
-## Mulai
-
-Perlu [Node](https://nodejs.org) 22.12 atau lebih baru dan [pnpm](https://pnpm.io).
-
-```bash
-git clone https://github.com/oceanspacedev/oceanui.git
-cd oceanui
-pnpm install
-pnpm dev
-```
-
-Buka http://localhost:4321. Pilih framework di kanan atas, atau **Bandingkan** untuk melihat ketiganya sekaligus.
 
 ## Pakai di proyek Anda
 
-> [!NOTE]
-> Registry belum tersedia online. Biarkan `pnpm dev` berjalan selama memasang komponen, atau [terbitkan registry sendiri](#menerbitkan-registry).
+1. Jalankan di folder proyek React, Vue atau Svelte Anda:
 
-Proyek Anda perlu Tailwind CSS 4. Lewati `init` kalau sudah ada `components.json`. Tema cukup dipasang sekali, dan akan mengganti warna, radius dan font bawaan shadcn.
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/oceanspacedev/oceanui/main/cli/oceanui.mjs | node - add button
+   ```
 
-<details open>
-<summary><strong>React</strong></summary>
+2. Pakai. Impornya sama di ketiga framework:
 
-```bash
-npx shadcn@latest init -b base
-npx shadcn@latest add http://localhost:4321/r/react/theme.json
-npx shadcn@latest add http://localhost:4321/r/react/button.json
-```
+   ```tsx
+   import { Button } from "@/components/ui/button"
 
-```tsx
-import { Button } from "@/components/ui/button"
+   <Button>Simpan</Button>
+   ```
 
-export function Simpan() {
-  return <Button>Simpan</Button>
-}
-```
+Itu saja. Perintahnya mengenali framework Anda dan menyiapkan yang belum ada: Tailwind CSS, alias `@/`, shadcn dan tema Ocean UI. Tema mengganti warna, radius dan font proyek, dan hanya dipasang sekali. Di proyek Vite baru, CSS contoh bawaannya dipindahkan ke file `.contoh.css` karena menimpa tema.
 
-</details>
+| Setelah `node -` | Fungsi |
+| --- | --- |
+| `add button card dialog` | Memasang beberapa komponen sekaligus |
+| `add --all` | Memasang semua komponen |
+| `add button --overwrite` | Mengganti komponen dengan versi terbaru |
+| `list` | Menampilkan semua nama komponen |
 
-<details>
-<summary><strong>Vue</strong></summary>
+Komponen yang sudah Anda ubah tidak ditimpa, kecuali dengan `--overwrite`.
 
-```bash
-npx shadcn-vue@latest init
-npx shadcn-vue@latest add http://localhost:4321/r/vue/theme.json
-npx shadcn-vue@latest add http://localhost:4321/r/vue/button.json
-```
+Perlu [Node](https://nodejs.org) 22.12 atau lebih baru. Penyiapan otomatis Tailwind dan alias berlaku untuk proyek Vite dan SvelteKit. Untuk Next.js, Nuxt dan lainnya, siapkan Tailwind CSS 4 lebih dulu.
 
-```vue
-<script setup lang="ts">
-import { Button } from "@/components/ui/button"
-</script>
+### Beda antar framework
 
-<template>
-  <Button>Simpan</Button>
-</template>
-```
+Komponen, varian dan ukurannya sama. Yang berbeda hanya hal yang memang milik framework-nya:
 
-</details>
+| Keperluan | React | Vue | Svelte |
+| --- | --- | --- | --- |
+| Kelas CSS | `className` | `class` | `class` |
+| Nilai awal | `defaultValue` | `default-value` | `value` |
+| Nilai dari kode | `value`, `onValueChange` | `v-model` | `bind:value` |
+| Buka dan tutup | `open`, `onOpenChange` | `v-model:open` | `bind:open` |
+| Tombol sebagai pemicu | `render={<Button />}` | `as-child` | `class={buttonVariants()}` |
+| Ikon | `PlusIcon` | `PhPlus` | `PlusIcon` |
 
-<details>
-<summary><strong>Svelte</strong></summary>
-
-```bash
-npx shadcn-svelte@latest init
-npx shadcn-svelte@latest add http://localhost:4321/r/svelte/theme.json
-npx shadcn-svelte@latest add http://localhost:4321/r/svelte/button.json
-```
-
-```svelte
-<script lang="ts">
-  import { Button } from "$lib/components/ui/button/index.js"
-</script>
-
-<Button>Simpan</Button>
-```
-
-</details>
-
-Untuk komponen lain, ganti `button` dengan nama dari daftar di bawah.
+Beberapa komponen masih diisi dengan cara yang berbeda karena pustaka di baliknya berbeda, terutama `calendar`, `chart`, `combobox` dan `pagination`. Contoh untuk tiap framework ada di halamannya.
 
 ## Komponen
 
 | Kelompok | Komponen |
 | --- | --- |
 | Tindakan | `button` `button-group` `toggle` `toggle-group` `dropdown-menu` `context-menu` `command` |
-| Formulir | `field` `form` (Vue) `label` `input` `input-group` `input-otp` `pin-input` (Vue) `number-field` (Vue) `textarea` `select` `native-select` `combobox` `tags-input` (Vue) `checkbox` `radio-group` `switch` `slider` `calendar` `range-calendar` (Vue, Svelte) |
+| Formulir | `field` `label` `input` `input-group` `input-otp` `textarea` `select` `native-select` `combobox` `checkbox` `radio-group` `switch` `slider` `calendar` |
 | Tampilan data | `card` `table` `data-table` `chart` `item` `badge` `avatar` `carousel` `code-block` `kbd` `empty` |
 | Umpan balik | `alert` `toast` `sonner` `progress` `spinner` `skeleton` `tooltip` |
 | Lapisan | `dialog` `alert-dialog` `sheet` `drawer` `popover` `hover-card` |
-| Navigasi | `sidebar` `navigation-menu` `menubar` `tabs` `breadcrumb` `pagination` `stepper` (Vue) |
+| Navigasi | `sidebar` `navigation-menu` `menubar` `tabs` `breadcrumb` `pagination` |
 | Tata letak | `accordion` `collapsible` `separator` `scroll-area` `resizable` `aspect-ratio` `direction` |
 | Percakapan | `message` `bubble` `message-scroller` `attachment` `marker` `trace` `questionnaire` |
 
-Nama framework dalam kurung berarti komponen itu hanya ada di sana, karena shadcn versi lain tidak punya padanannya. Halaman contohnya menyebutkan penggantinya.
+Situsnya juga memuat dua resep yang disusun dari komponen lain: Date Picker dan Typography.
 
-Style guide juga memuat dua resep yang disusun dari komponen lain: Date Picker dan Typography.
-
-Beberapa komponen tidak disediakan shadcn di semua framework, jadi ditulis di sini: `data-table` di ketiganya, `toast` dan `direction` di Vue dan Svelte, serta `combobox` di Svelte.
+Beberapa komponen tidak disediakan shadcn di semua framework, jadi ditulis di sini: `data-table` di ketiganya, `toast` dan `direction` di Vue dan Svelte, serta `combobox` di Svelte. `combobox` di Vue juga ditulis ulang supaya cara pakainya sama.
 
 ### DataTable
 
 Tabel dengan urutan, pencarian, pilihan baris, halaman dan pengaturan kolom. Semua data dimuat sekaligus di browser. Dibangun di atas [TanStack Table](https://tanstack.com/table).
 
 ```tsx
-import { DataTable, createDataTableColumnHelper } from "@/components/ui/data-table"
+import { DataTable } from "@/components/ui/data-table"
 
-type Faktur = { id: string; pelanggan: string; total: number }
-
-const kolom = createDataTableColumnHelper<Faktur>()
-const columns = kolom.columns([
-  kolom.accessor("id", { header: "Faktur" }),
-  kolom.accessor("pelanggan", { header: "Pelanggan" }),
-  kolom.accessor("total", { header: "Total", meta: { align: "end" } }),
-])
-
-export function DaftarFaktur({ data }: { data: Faktur[] }) {
-  return <DataTable columns={columns} data={data} getRowId={(faktur) => faktur.id} selectable />
-}
+<DataTable
+  data={faktur}
+  columns={[
+    { accessorKey: "id", header: "Faktur" },
+    { accessorKey: "pelanggan", header: "Pelanggan" },
+    { accessorKey: "total", header: "Total", meta: { align: "end" } },
+  ]}
+/>
 ```
 
-Kolom dan pengaturannya sama di Vue dan Svelte.
+Kolom dan pengaturannya sama di Vue dan Svelte. Semua pengaturan di bawah ini opsional.
 
 | Pengaturan | Bawaan | Fungsi |
 | --- | --- | --- |
@@ -166,6 +111,7 @@ Semua gaya ada di `packages/styles`:
 | File | Isi |
 | --- | --- |
 | [`tokens.css`](packages/styles/tokens.css) | Warna, radius dan font |
+| [`motion.css`](packages/styles/motion.css) | Kurva gerak, sorotan yang meluncur, dan aturan untuk orang yang mengurangi gerakan |
 | [`components.css`](packages/styles/components.css) | Gaya tiap komponen, ditulis dengan `@apply` |
 | [`patches.json`](packages/styles/patches.json) | Perbaikan kode shadcn yang tidak bisa dijangkau lewat gaya |
 
@@ -173,7 +119,17 @@ Selama `pnpm dev` berjalan, perubahan langsung terlihat di ketiga framework.
 
 **Mengganti warna merek:** ubah `--primary`, `--ring`, `--link`, `--sidebar-primary`, `--sidebar-ring` dan `--chart-1` di `tokens.css`, masing-masing di `:root` (terang) dan `.dark` (gelap). Lalu jalankan `pnpm test` untuk memeriksa kontrasnya.
 
+**Mengubah rasa geraknya:** ubah `--ease-smooth` di `motion.css`. Durasinya ada di tiap komponen, di `components.css`.
+
 ## Cara kerja
+
+Gaya ditulis sekali, lalu dikompilasi ke komponen shadcn milik tiap framework. Hasilnya komponen asli, bukan web component atau pembungkus.
+
+| | React | Vue | Svelte |
+| --- | --- | --- | --- |
+| Sumber komponen | [shadcn/ui](https://ui.shadcn.com) | [shadcn-vue](https://www.shadcn-vue.com) | [shadcn-svelte](https://www.shadcn-svelte.com) |
+| Perilaku | Base UI | Reka UI | Bits UI |
+| Ikon | Phosphor | Phosphor | Phosphor |
 
 ```mermaid
 flowchart LR
@@ -181,39 +137,72 @@ flowchart LR
   B["packages/styles<br/>satu gaya"] --> C
   C --> D["packages/react, vue, svelte"]
   C --> E["Registry untuk CLI shadcn"]
-  D --> F["Style guide"]
+  D --> F["Situs"]
 ```
+
+Supaya ketiganya tetap sejajar, ini diperiksa otomatis:
+
+- **Isinya.** Build berhenti kalau ada komponen yang belum ada di ketiga framework.
+- **Tampilannya.** Setiap demo dan contoh di Vue dan Svelte dibandingkan dengan React lewat tangkapan layar, di tema terang dan gelap.
+- **Perilakunya.** Komponen interaktif dicoba dengan mouse dan papan ketik di ketiganya.
+- **Kontrasnya.** Warna teks utama diuji terhadap standar WCAG AA.
 
 Ketiga versi shadcn memakai kelas penanda yang sama, misalnya `cn-button`. Build mengganti penanda itu dengan kelas Tailwind dari `components.css`. Penanda yang tidak diatur di sana memakai gaya bawaan shadcn.
 
 ```
 packages/styles     Gaya. Satu-satunya paket yang diedit.
-components          Komponen yang tidak disediakan shadcn, ditulis tangan
+components          Komponen yang ditulis di sini, bukan dari shadcn
+cli                 Perintah untuk memasang komponen
 packages/react      Hasil build, jangan diedit
 packages/vue        Hasil build, jangan diedit
 packages/svelte     Hasil build, jangan diedit
-apps/docs           Situs style guide dan registry
+apps/docs           Situs, contoh dan registry
 upstream            Salinan sumber shadcn dengan versi terkunci
 scripts             Build, sinkronisasi dan tes
 ```
 
 ## Pengembangan
 
+Perlu [Node](https://nodejs.org) 22.12 atau lebih baru dan [pnpm](https://pnpm.io).
+
+```bash
+git clone https://github.com/oceanspacedev/oceanui.git
+cd oceanui
+pnpm install
+pnpm dev
+```
+
+Buka http://localhost:4321. Pilih React, Vue atau Svelte di atas kodenya.
+
 | Perintah | Fungsi |
 | --- | --- |
-| `pnpm dev` | Menjalankan style guide dan memantau perubahan gaya |
+| `pnpm dev` | Menjalankan situs dan memantau perubahan gaya |
 | `pnpm build:style` | Mengompilasi gaya ke ketiga framework |
 | `pnpm build` | Mengompilasi gaya dan membangun situs ke `apps/docs/dist` |
 | `pnpm check` | Memeriksa hasil build, tes, kontras warna dan tipe |
 | `pnpm test:parity` | Membandingkan tampilan ketiga framework. Jalankan `pnpm build` dulu. Perlu Google Chrome. |
 | `pnpm test:behavior` | Mencoba komponen interaktif dengan mouse dan papan ketik di ketiga framework. Syaratnya sama. |
+| `pnpm test:motion` | Merekam apa yang bergerak, lalu memastikan gerakannya sama di ketiga framework. Syaratnya sama. |
 | `pnpm sync --latest` | Mengambil versi shadcn terbaru |
 
 ### Menambah contoh
 
-1. Tulis contoh yang sama di `apps/docs/src/demos/<nama>.tsx`, `.vue` dan `.svelte`. Untuk komponen khusus, cukup framework yang punya.
-2. Daftarkan di [`apps/docs/src/data/components.ts`](apps/docs/src/data/components.ts).
-3. Jalankan `pnpm build && pnpm test:parity`.
+Contoh varian ditulis satu kali di `apps/docs/src/examples/<komponen>.md`, lalu build menghasilkan versi React, Vue dan Svelte-nya:
+
+````md
+## Ukuran
+
+```html
+<div class="flex items-center gap-2">
+  <Button size="sm">Kecil</Button>
+  <Button>Standar</Button>
+</div>
+```
+````
+
+Aturan penulisannya ada di awal [`scripts/lib/examples.mjs`](scripts/lib/examples.mjs). Tabel di bagian Referensi API dibuat dari kode komponennya, jadi tidak perlu ditulis.
+
+Demo utama di atas halaman ditulis per framework di `apps/docs/src/demos`, dan daftar halamannya ada di [`apps/docs/src/data/components.ts`](apps/docs/src/data/components.ts). Contoh di beranda ada di `apps/docs/src/showcase`, cukup dalam React karena tampilannya sama di ketiganya. Setelah selesai, jalankan `pnpm build && pnpm test:parity`.
 
 ### Memperbarui shadcn
 
@@ -222,16 +211,26 @@ pnpm sync --latest
 pnpm build && pnpm check && pnpm test:parity
 ```
 
-Build berhenti dan menyebut penyebabnya kalau ada patch yang tidak cocok lagi dengan sumber baru, atau ada komponen baru yang belum tersedia di semua framework.
+Build berhenti dan menyebut penyebabnya kalau ada patch yang tidak cocok lagi dengan sumber baru, atau ada komponen baru yang belum tersedia di ketiga framework. Tulis versi yang belum ada di `components/`, atau masukkan namanya ke `exclude` di [`oceanui.config.json`](oceanui.config.json).
 
-### Menerbitkan registry
+### Merilis perubahan
 
-Situs dan registry berupa file statis, jadi bisa ditaruh di hosting mana pun.
+Komponen diambil langsung dari cabang `main` di GitHub, jadi perubahan terbit begitu masuk ke `main`. Jalankan `pnpm build:style` dan ikutkan hasilnya di commit. Situsnya ikut diterbitkan ke GitHub Pages.
 
-1. Ubah `registryUrl` di [`oceanui.config.json`](oceanui.config.json) menjadi alamat publik Anda, misalnya `https://ui.contoh.com/r`.
-2. Jalankan `pnpm build`.
-3. Unggah isi `apps/docs/dist`.
+Untuk mencoba registry sebelum terbit, biarkan server ini berjalan:
+
+```bash
+OCEANUI_REGISTRY_URL=http://localhost:4321/r pnpm dev
+```
+
+Lalu di proyek percobaan, dengan `../oceanui` sebagai letak repo ini:
+
+```bash
+OCEANUI_REGISTRY_URL=http://localhost:4321/r node ../oceanui/cli/oceanui.mjs add button
+```
+
+Setelah selesai, jalankan `pnpm build:style` untuk mengembalikan alamat aslinya.
 
 ## Kredit
 
-Dibangun dari [shadcn/ui](https://github.com/shadcn-ui/ui), [shadcn-vue](https://github.com/unovue/shadcn-vue), [shadcn-svelte](https://github.com/huntabyte/shadcn-svelte) dan [Cloudflare Kumo](https://github.com/cloudflare/kumo). Ocean UI tidak berafiliasi dengan proyek-proyek tersebut. Lisensinya ada di [NOTICE.md](NOTICE.md).
+Dibangun dari [shadcn/ui](https://github.com/shadcn-ui/ui), [shadcn-vue](https://github.com/unovue/shadcn-vue), [shadcn-svelte](https://github.com/huntabyte/shadcn-svelte) dan [Cloudflare Kumo](https://github.com/cloudflare/kumo), dengan gerakan yang dipelajari dari [affectUI](https://github.com/flohoeller/affectui). Ocean UI tidak berafiliasi dengan proyek-proyek tersebut. Lisensinya ada di [NOTICE.md](NOTICE.md).

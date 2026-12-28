@@ -1,0 +1,7 @@
+---
+import { Code, highlight } from "../site/code"
+type Props = { code: string; lang: "tsx" | "vue" | "svelte" | "css" }
+const { code, lang } = Astro.props
+---
+
+<Code lines={await highlight(code, lang)} />

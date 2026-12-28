@@ -46,7 +46,7 @@ function Attachment({
 }
 
 const attachmentMediaVariants = cva(
-  "relative flex aspect-square shrink-0 items-center justify-center overflow-hidden group-data-[state=error]/attachment:bg-destructive/10 group-data-[state=error]/attachment:text-destructive [&_svg]:pointer-events-none bg-recessed text-muted-foreground dark:bg-fill w-10 rounded-md group-data-[orientation=vertical]/attachment:w-full group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:rounded-sm [&_svg:not([class*=size-])]:size-4 group-data-[orientation=vertical]/attachment:[&_svg:not([class*=size-])]:size-6 group-data-[size=xs]/attachment:[&_svg:not([class*=size-])]:size-3.5 group-data-[orientation=vertical]/attachment:*:data-[slot=spinner]:size-6!",
+  "relative flex aspect-square shrink-0 items-center justify-center overflow-hidden group-data-[state=error]/attachment:bg-destructive/10 [&_svg]:pointer-events-none bg-recessed text-muted-foreground dark:bg-fill group-data-[state=error]/attachment:text-destructive-text w-10 rounded-md group-data-[orientation=vertical]/attachment:w-full group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:rounded-sm [&_svg:not([class*=size-])]:size-4 group-data-[orientation=vertical]/attachment:[&_svg:not([class*=size-])]:size-6 group-data-[size=xs]/attachment:[&_svg:not([class*=size-])]:size-3.5 group-data-[orientation=vertical]/attachment:*:data-[slot=spinner]:size-6!",
   {
     variants: {
       variant: {
@@ -116,7 +116,7 @@ function AttachmentDescription({
     <span
       data-slot="attachment-description"
       className={cn(
-        "block min-w-0 truncate group-data-[state=error]/attachment:text-destructive/80 text-muted-foreground mt-0.5 text-xs",
+        "block min-w-0 truncate text-muted-foreground group-data-[state=error]/attachment:text-destructive-text mt-0.5 text-xs",
         "max-w-full",
         className
       )}

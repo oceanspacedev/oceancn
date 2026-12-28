@@ -114,168 +114,6 @@
     "replace": "import { PhArrowDown as ArrowDownIcon } from \"@phosphor-icons/vue\"\n"
   },
   {
-    "component": "combobox",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "Opens on click, as React does.",
-    "find": "const props = defineProps<ComboboxRootProps>()\n",
-    "replace": "const props = withDefaults(defineProps<ComboboxRootProps>(), {\n  openOnClick: true,\n})\n"
-  },
-  {
-    "component": "combobox",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "Same input as React: a trigger at the end instead of a search icon at the start, and the same focus ring.",
-    "find": "import { ComboboxInput, useForwardPropsEmits } from \"reka-ui\"\n",
-    "replace": "import { ComboboxInput, ComboboxTrigger, useForwardPropsEmits } from \"reka-ui\"\n"
-  },
-  {
-    "component": "combobox",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "Same input as React: a trigger at the end instead of a search icon at the start, and the same focus ring.",
-    "find": "import { InputGroup, InputGroupAddon } from \"@/registry/bases/reka/ui/input-group\"",
-    "replace": "import { InputGroup, InputGroupAddon, InputGroupButton } from \"@/registry/bases/reka/ui/input-group\""
-  },
-  {
-    "component": "combobox",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "Same input as React: a trigger at the end instead of a search icon at the start, and the same focus ring.",
-    "find": "    <InputGroupAddon>\n      <IconPlaceholder lucide=\"SearchIcon\" tabler=\"IconSearch\" hugeicons=\"Search01Icon\" phosphor=\"MagnifyingGlassIcon\" remixicon=\"RiSearchLine\" class=\"cn-command-input-icon\" />\n    </InputGroupAddon>\n    <ComboboxInput\n      data-slot=\"combobox-input\"\n      :class=\"cn('flex-1 outline-hidden disabled:cursor-not-allowed disabled:opacity-50', props.class)\"\n      v-bind=\"{ ...$attrs, ...forwarded }\"\n    />",
-    "replace": "    <ComboboxInput\n      data-slot=\"input-group-control\"\n      :class=\"cn('cn-input cn-input-group-input w-full min-w-0 flex-1 outline-hidden disabled:cursor-not-allowed disabled:opacity-50', props.class)\"\n      v-bind=\"{ ...$attrs, ...forwarded }\"\n    />\n    <InputGroupAddon v-if=\"showTrigger\" align=\"inline-end\">\n      <ComboboxTrigger as-child>\n        <InputGroupButton size=\"icon-xs\" aria-label=\"Show options\" class=\"data-[state=open]:bg-transparent\">\n          <IconPlaceholder lucide=\"ChevronDownIcon\" tabler=\"IconChevronDown\" hugeicons=\"ArrowDown01Icon\" phosphor=\"CaretDownIcon\" remixicon=\"RiArrowDownSLine\" class=\"cn-combobox-trigger-icon pointer-events-none\" />\n        </InputGroupButton>\n      </ComboboxTrigger>\n    </InputGroupAddon>"
-  },
-  {
-    "component": "combobox",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "Same input as React: a trigger at the end instead of a search icon at the start, and the same focus ring.",
-    "find": "const props = defineProps<ComboboxInputProps & {\n  class?: HTMLAttributes[\"class\"]\n}>()",
-    "replace": "const props = withDefaults(defineProps<ComboboxInputProps & {\n  class?: HTMLAttributes[\"class\"]\n  showTrigger?: boolean\n}>(), {\n  showTrigger: true,\n})"
-  },
-  {
-    "component": "combobox",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "Same input as React: a trigger at the end instead of a search icon at the start, and the same focus ring.",
-    "find": "const delegatedProps = reactiveOmit(props, \"class\")\n\nconst forwarded = useForwardPropsEmits(delegatedProps, emits)\n</script>\n\n<template>\n  <InputGroup",
-    "replace": "const delegatedProps = reactiveOmit(props, \"class\", \"showTrigger\")\n\nconst forwarded = useForwardPropsEmits(delegatedProps, emits)\n</script>\n\n<template>\n  <InputGroup"
-  },
-  {
-    "component": "combobox",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "Same position as React.",
-    "find": "  align: \"center\",\n  sideOffset: 4,",
-    "replace": "  align: \"start\",\n  sideOffset: 6,"
-  },
-  {
-    "component": "tags-input",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
-    "find": "      'flex flex-wrap gap-2 items-center rounded-md border border-input bg-background px-2 py-1 text-sm shadow-xs transition-[color,box-shadow] outline-none',\n      'focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-3',\n      'aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive',\n",
-    "replace": "      'cn-tags-input outline-none',\n"
-  },
-  {
-    "component": "tags-input",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
-    "find": "'text-sm min-h-5 focus:outline-none flex-1 bg-transparent px-1'",
-    "replace": "'cn-tags-input-input min-w-16 flex-1 bg-transparent outline-none'"
-  },
-  {
-    "component": "tags-input",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
-    "find": "'flex h-5 items-center rounded-md bg-secondary data-[state=active]:ring-ring data-[state=active]:ring-2 data-[state=active]:ring-offset-2 ring-offset-background'",
-    "replace": "'cn-tags-input-item'"
-  },
-  {
-    "component": "tags-input",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
-    "find": "'flex rounded bg-transparent mr-1'",
-    "replace": "'cn-tags-input-item-delete'"
-  },
-  {
-    "component": "tags-input",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
-    "find": "'py-0.5 px-2 text-sm rounded bg-transparent'",
-    "replace": "'cn-tags-input-item-text'"
-  },
-  {
-    "component": "pin-input",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
-    "find": "'border-input focus:border-ring focus:ring-ring/50 focus:aria-invalid:ring-destructive/20 dark:bg-input/30 dark:focus:aria-invalid:ring-destructive/40 aria-invalid:border-destructive focus:aria-invalid:border-destructive relative flex h-9 w-9 items-center justify-center border-y border-r text-sm shadow-xs transition-all outline-none text-center first:rounded-l-md first:border-l last:rounded-r-md focus:z-10 focus:ring-3'",
-    "replace": "'cn-pin-input-slot relative flex items-center justify-center text-center outline-none focus:z-10'"
-  },
-  {
-    "component": "stepper",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
-    "find": "'inline-flex items-center justify-center rounded-full text-muted-foreground/50 w-8 h-8'",
-    "replace": "'cn-stepper-indicator inline-flex items-center justify-center rounded-full'"
-  },
-  {
-    "component": "stepper",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
-    "find": "      'group-data-[disabled]:text-muted-foreground group-data-[disabled]:opacity-50',\n      // Active\n      'group-data-[state=active]:bg-primary group-data-[state=active]:text-primary-foreground',\n      // Completed\n      'group-data-[state=completed]:bg-accent group-data-[state=completed]:text-accent-foreground',\n",
-    "replace": "      'group-data-[disabled]:opacity-50',\n"
-  },
-  {
-    "component": "form",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
-    "find": "'text-destructive text-sm'",
-    "replace": "'cn-field-error'"
-  },
-  {
-    "component": "form",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
-    "find": "'text-muted-foreground text-sm'",
-    "replace": "'cn-field-description'"
-  },
-  {
-    "component": "form",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "Readable error color: --destructive is meant for backgrounds.",
-    "find": "'data-[error=true]:text-destructive'",
-    "replace": "'data-[error=true]:text-destructive-text'"
-  },
-  {
     "component": "navigation-menu",
     "frameworks": [
       "svelte"
@@ -310,6 +148,33 @@
     "why": "Takes a default-value, as React's does.",
     "find": "reactiveOmit(props, \"class\", \"size\", \"modelValue\")",
     "replace": "reactiveOmit(props, \"class\", \"size\", \"modelValue\", \"defaultValue\")"
+  },
+  {
+    "component": "native-select",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Starts on the first option when there is no value, as every other select does. Vue leaves it blank.",
+    "find": "import { reactiveOmit, useVModel } from \"@vueuse/core\"\nimport { cn } from \"cn\"\n",
+    "replace": "import { reactiveOmit, useVModel } from \"@vueuse/core\"\nimport { cn } from \"cn\"\nimport { onMounted, ref } from \"vue\"\n"
+  },
+  {
+    "component": "native-select",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Starts on the first option when there is no value, as every other select does. Vue leaves it blank.",
+    "find": "\"modelValue\", \"defaultValue\")\n</script>",
+    "replace": "\"modelValue\", \"defaultValue\")\n\nconst select = ref<HTMLSelectElement>()\nonMounted(() => {\n  if (select.value?.selectedIndex !== -1) return\n  const first = [...select.value.options].find(option => !option.disabled)\n  if (first) modelValue.value = first.value\n})\n</script>"
+  },
+  {
+    "component": "native-select",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Starts on the first option when there is no value, as every other select does. Vue leaves it blank.",
+    "find": "      v-model=\"modelValue\"\n      data-slot=\"native-select\"\n",
+    "replace": "      ref=\"select\"\n      v-model=\"modelValue\"\n      data-slot=\"native-select\"\n"
   },
   {
     "component": "command",
@@ -366,24 +231,6 @@
     "replace": "size-7 p-0"
   },
   {
-    "component": "range-calendar",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "Same month buttons as React and Svelte.",
-    "find": "buttonVariants({ variant: 'outline' })",
-    "replace": "buttonVariants({ variant: 'ghost' })"
-  },
-  {
-    "component": "range-calendar",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "Same month buttons as React and Svelte.",
-    "find": "size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
-    "replace": "size-7 p-0"
-  },
-  {
     "component": "message-scroller",
     "frameworks": [
       "vue"
@@ -391,24 +238,6 @@
     "why": "React and Svelte have a hook for this.",
     "find": "'flex h-max min-h-full flex-col gap-8'",
     "replace": "'cn-message-scroller-content flex h-max min-h-full flex-col'"
-  },
-  {
-    "component": "stepper",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
-    "find": "      'bg-muted',\n",
-    "replace": "      'cn-stepper-separator',\n"
-  },
-  {
-    "component": "stepper",
-    "frameworks": [
-      "vue"
-    ],
-    "why": "shadcn-vue writes this style out without a hook, so give it one to style it in components.css.",
-    "find": "      'group-data-[disabled]:bg-muted group-data-[disabled]:opacity-50',\n      // Completed\n      'group-data-[state=completed]:bg-accent',\n",
-    "replace": "      'group-data-[disabled]:opacity-50',\n"
   },
   {
     "component": "chart",
@@ -617,5 +446,341 @@
     "why": "React and Vue have a hook for this.",
     "find": "grid min-w-32 items-start gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-xl",
     "replace": "cn-chart-tooltip grid min-w-32 items-start"
+  },
+  {
+    "component": "select",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "Choosing one item is the default, as in React and Vue. Bits UI wants the type written out every time.",
+    "find": "\t\tvalue = $bindable(),\n\t\t...restProps\n\t}: SelectPrimitive.RootProps = $props();",
+    "replace": "\t\tvalue = $bindable(),\n\t\ttype = \"single\",\n\t\t...restProps\n\t}: SelectPrimitive.RootProps | (Omit<Extract<SelectPrimitive.RootProps, { type: \"single\" }>, \"type\"> & { type?: undefined }) = $props();"
+  },
+  {
+    "component": "select",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "Choosing one item is the default, as in React and Vue. Bits UI wants the type written out every time.",
+    "find": "<SelectPrimitive.Root bind:open bind:value={value as never} {...restProps} />",
+    "replace": "<SelectPrimitive.Root bind:open bind:value={value as never} type={type as never} {...restProps} />"
+  },
+  {
+    "component": "accordion",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "Choosing one item is the default, as in React and Vue. Bits UI wants the type written out every time.",
+    "find": "\t\tclass: className,\n\t\t...restProps\n\t}: AccordionPrimitive.RootProps = $props();",
+    "replace": "\t\ttype = \"single\",\n\t\tclass: className,\n\t\t...restProps\n\t}: AccordionPrimitive.RootProps | (Omit<Extract<AccordionPrimitive.RootProps, { type: \"single\" }>, \"type\"> & { type?: undefined }) = $props();"
+  },
+  {
+    "component": "accordion",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "Choosing one item is the default, as in React and Vue. Bits UI wants the type written out every time.",
+    "find": "\tbind:value={value as never}\n\tdata-slot=\"accordion\"",
+    "replace": "\tbind:value={value as never}\n\ttype={type as never}\n\tdata-slot=\"accordion\""
+  },
+  {
+    "component": "toggle-group",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "Choosing one item is the default, as in React and Vue. Bits UI wants the type written out every time.",
+    "find": "\t\tclass: className,\n\t\tsize = \"default\",",
+    "replace": "\t\ttype = \"single\",\n\t\tclass: className,\n\t\tsize = \"default\","
+  },
+  {
+    "component": "toggle-group",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "Choosing one item is the default, as in React and Vue. Bits UI wants the type written out every time.",
+    "find": "\t}: ToggleGroupPrimitive.RootProps &\n",
+    "replace": "\t}: (ToggleGroupPrimitive.RootProps | (Omit<Extract<ToggleGroupPrimitive.RootProps, { type: \"single\" }>, \"type\"> & { type?: undefined })) &\n"
+  },
+  {
+    "component": "toggle-group",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "Choosing one item is the default, as in React and Vue. Bits UI wants the type written out every time.",
+    "find": "\tbind:value={value as never}\n\tbind:ref\n\t{orientation}\n\tdata-slot=\"toggle-group\"",
+    "replace": "\tbind:value={value as never}\n\ttype={type as never}\n\tbind:ref\n\t{orientation}\n\tdata-slot=\"toggle-group\""
+  },
+  {
+    "component": "slider",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "The value is a list by default, as in React and Vue. Bits UI wants the type written out every time.",
+    "find": "\t\torientation = \"horizontal\",\n\t\tclass: className,\n\t\t...restProps\n\t}: WithoutChildrenOrChild<SliderPrimitive.RootProps> = $props();",
+    "replace": "\t\ttype = \"multiple\",\n\t\torientation = \"horizontal\",\n\t\tclass: className,\n\t\t...restProps\n\t}: WithoutChildrenOrChild<SliderPrimitive.RootProps | (Omit<Extract<SliderPrimitive.RootProps, { type: \"multiple\" }>, \"type\"> & { type?: undefined })> = $props();"
+  },
+  {
+    "component": "slider",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "The value is a list by default, as in React and Vue. Bits UI wants the type written out every time.",
+    "find": "\tbind:value={value as never}\n\tdata-slot=\"slider\"",
+    "replace": "\tbind:value={value as never}\n\ttype={type as never}\n\tdata-slot=\"slider\""
+  },
+  {
+    "component": "accordion",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "An open item can be closed again, as in React and Svelte.",
+    "find": "const props = defineProps<AccordionRootProps & { class?: HTMLAttributes[\"class\"] }>()",
+    "replace": "const props = withDefaults(defineProps<AccordionRootProps & { class?: HTMLAttributes[\"class\"] }>(), {\n  collapsible: true,\n})"
+  },
+  {
+    "component": "resizable",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "The names React and Vue use.",
+    "find": "\tPaneGroup as ResizablePaneGroup,\n\tPane as ResizablePane,",
+    "replace": "\tPaneGroup as ResizablePaneGroup,\n\tPaneGroup as ResizablePanelGroup,\n\tPane as ResizablePane,\n\tPane as ResizablePanel,"
+  },
+  {
+    "component": "scroll-area",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "The names React and Vue use.",
+    "find": "\tScrollbar as ScrollAreaScrollbar,",
+    "replace": "\tScrollbar as ScrollAreaScrollbar,\n\tScrollbar as ScrollBar,"
+  },
+  {
+    "component": "resizable",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "React's name for it. direction keeps working.",
+    "find": "const props = defineProps<SplitterGroupProps & { class?: HTMLAttributes[\"class\"] }>()\n",
+    "replace": "const props = withDefaults(defineProps<Omit<SplitterGroupProps, \"direction\"> & {\n  orientation?: \"horizontal\" | \"vertical\"\n  direction?: \"horizontal\" | \"vertical\"\n  class?: HTMLAttributes[\"class\"]\n}>(), {\n  orientation: \"horizontal\",\n})\n"
+  },
+  {
+    "component": "resizable",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "React's name for it. direction keeps working.",
+    "find": "const delegatedProps = reactiveOmit(props, \"class\")\n\nconst forwarded = useForwardPropsEmits(delegatedProps, emits)\n</script>\n\n<template>\n  <SplitterGroup\n    v-slot=\"slotProps\"\n    data-slot=\"resizable-panel-group\"\n    v-bind=\"forwarded\"\n",
+    "replace": "const delegatedProps = reactiveOmit(props, \"class\", \"orientation\", \"direction\")\n\nconst forwarded = useForwardPropsEmits(delegatedProps, emits)\n</script>\n\n<template>\n  <SplitterGroup\n    v-slot=\"slotProps\"\n    data-slot=\"resizable-panel-group\"\n    v-bind=\"forwarded\"\n    :direction=\"direction ?? orientation\"\n"
+  },
+  {
+    "component": "resizable",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "React's name for it. direction keeps working.",
+    "find": "\t\tthis: paneGroup = $bindable(),\n\t\tclass: className,\n\t\t...restProps\n\t}: ResizablePrimitive.PaneGroupProps & {\n",
+    "replace": "\t\tthis: paneGroup = $bindable(),\n\t\torientation = \"horizontal\",\n\t\tdirection = orientation,\n\t\tclass: className,\n\t\t...restProps\n\t}: Omit<ResizablePrimitive.PaneGroupProps, \"direction\"> & {\n\t\torientation?: \"horizontal\" | \"vertical\";\n\t\tdirection?: \"horizontal\" | \"vertical\";\n"
+  },
+  {
+    "component": "resizable",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "React's name for it. direction keeps working.",
+    "find": "\tdata-slot=\"resizable-pane-group\"\n",
+    "replace": "\t{direction}\n\tdata-slot=\"resizable-pane-group\"\n"
+  },
+  {
+    "component": "combobox",
+    "frameworks": [
+      "react"
+    ],
+    "why": "Enter picks the first match, as in Vue and Svelte. Base UI highlights nothing until an arrow key is pressed.",
+    "find": "const Combobox = ComboboxPrimitive.Root\n",
+    "replace": "function Combobox<Value, Multiple extends boolean | undefined = false, Item = Value>({\n  autoHighlight = true,\n  ...props\n}: ComboboxPrimitive.Root.Props<Value, Multiple, Item>) {\n  return <ComboboxPrimitive.Root autoHighlight={autoHighlight} {...props} />\n}\n"
+  },
+  {
+    "component": "select",
+    "frameworks": [
+      "react"
+    ],
+    "why": "SelectValue shows the text of the chosen item, as in Vue. Base UI shows its value unless the items are listed a second time.",
+    "find": "const Select = SelectPrimitive.Root\n",
+    "replace": "/** The value and text of every item in the list, so that SelectValue can show the text. */\nfunction itemsIn(children: React.ReactNode): { value: unknown; label: React.ReactNode }[] {\n  return React.Children.toArray(children).flatMap((child) => {\n    if (!React.isValidElement<{ value?: unknown; children?: React.ReactNode }>(child)) return []\n    const { value, children } = child.props\n    return value === undefined ? itemsIn(children) : [{ value, label: children }]\n  })\n}\n\nfunction Select<Value, Multiple extends boolean | undefined = false>({\n  items,\n  children,\n  ...props\n}: SelectPrimitive.Root.Props<Value, Multiple>) {\n  return (\n    <SelectPrimitive.Root items={items ?? itemsIn(children)} {...props}>\n      {children}\n    </SelectPrimitive.Root>\n  )\n}\n"
+  },
+  {
+    "component": "select",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "SelectValue shows the text of the chosen item, as in Vue, also before the list was ever opened. Bits UI only knows the text of items that are mounted, so they are also mounted outside the page.",
+    "find": "\t} = $props();\n</script>\n\n<!-- parity-ignore-upstream: data-[align-trigger=true]",
+    "replace": "\t} = $props();\n\n\tconst offscreen = typeof document === \"undefined\" ? undefined : document.createElement(\"div\");\n</script>\n\n<SelectPrimitive.Portal to={offscreen}>\n\t{@render children?.()}\n</SelectPrimitive.Portal>\n\n<!-- parity-ignore-upstream: data-[align-trigger=true]"
+  },
+  {
+    "component": "select",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "SelectValue shows the text of the chosen item, as in Vue. Without a label Bits UI takes the value; with an empty one it takes the text.",
+    "find": "\t{value}\n\t{label}\n",
+    "replace": "\t{value}\n\tlabel={label ?? \"\"}\n"
+  },
+  {
+    "component": "accordion",
+    "why": "The chevron turns instead of being swapped for another one, so opening is one movement. The turning itself is in components.css.",
+    "find": "pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden",
+    "replace": "pointer-events-none shrink-0"
+  },
+  {
+    "component": "accordion",
+    "frameworks": [
+      "react"
+    ],
+    "why": "The chevron turns instead of being swapped for another one, so opening is one movement. The turning itself is in components.css.",
+    "find": "\n        <IconPlaceholder\n          lucide=\"ChevronUpIcon\"\n          tabler=\"IconChevronUp\"\n          data-slot=\"accordion-trigger-icon\"\n          hugeicons=\"ArrowUp01Icon\"\n          phosphor=\"CaretUpIcon\"\n          remixicon=\"RiArrowUpSLine\"\n          className=\"cn-accordion-trigger-icon pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline\"\n        />",
+    "replace": ""
+  },
+  {
+    "component": "accordion",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "The chevron turns instead of being swapped for another one, so opening is one movement. The turning itself is in components.css.",
+    "find": "\n        <IconPlaceholder\n          lucide=\"ChevronUpIcon\"\n          tabler=\"IconChevronUp\"\n          data-slot=\"accordion-trigger-icon\"\n          hugeicons=\"ArrowUp01Icon\"\n          phosphor=\"CaretUpIcon\"\n          remixicon=\"RiArrowUpSLine\"\n          class=\"cn-accordion-trigger-icon pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline\"\n        />",
+    "replace": ""
+  },
+  {
+    "component": "accordion",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "The chevron turns instead of being swapped for another one, so opening is one movement. The turning itself is in components.css.",
+    "find": "\n\t\t<IconPlaceholder\n\t\t\tlucide=\"ChevronUpIcon\"\n\t\t\ttabler=\"IconChevronUp\"\n\t\t\tdata-slot=\"accordion-trigger-icon\"\n\t\t\thugeicons=\"ArrowUp01Icon\"\n\t\t\tphosphor=\"CaretUpIcon\"\n\t\t\tremixicon=\"RiArrowUpSLine\"\n\t\t\tclass=\"cn-accordion-trigger-icon pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline\"\n\t\t/>",
+    "replace": ""
+  },
+  {
+    "component": "collapsible",
+    "frameworks": [
+      "react"
+    ],
+    "why": "The content grows and shrinks. shadcn leaves it without any style, so it jumps.",
+    "find": "import { Collapsible as CollapsiblePrimitive } from \"@base-ui/react/collapsible\"\n",
+    "replace": "import { Collapsible as CollapsiblePrimitive } from \"@base-ui/react/collapsible\"\nimport { cn } from \"cn\"\n"
+  },
+  {
+    "component": "collapsible",
+    "frameworks": [
+      "react"
+    ],
+    "why": "The content grows and shrinks. shadcn leaves it without any style, so it jumps.",
+    "find": "function CollapsibleContent({ ...props }: CollapsiblePrimitive.Panel.Props) {\n  return (\n    <CollapsiblePrimitive.Panel data-slot=\"collapsible-content\" {...props} />\n  )\n}",
+    "replace": "function CollapsibleContent({\n  className,\n  ...props\n}: CollapsiblePrimitive.Panel.Props) {\n  return (\n    <CollapsiblePrimitive.Panel\n      data-slot=\"collapsible-content\"\n      className={cn(\"cn-collapsible-content\", className)}\n      {...props}\n    />\n  )\n}"
+  },
+  {
+    "component": "collapsible",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "The content grows and shrinks. shadcn leaves it without any style, so it jumps.",
+    "find": "import { CollapsibleContent } from \"reka-ui\"\n\nconst props = defineProps<CollapsibleContentProps>()\n",
+    "replace": "import type { HTMLAttributes } from \"vue\"\nimport { reactiveOmit } from \"@vueuse/core\"\nimport { cn } from \"cn\"\nimport { CollapsibleContent } from \"reka-ui\"\n\nconst props = defineProps<CollapsibleContentProps & { class?: HTMLAttributes[\"class\"] }>()\n\nconst delegatedProps = reactiveOmit(props, \"class\")\n"
+  },
+  {
+    "component": "collapsible",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "The content grows and shrinks. shadcn leaves it without any style, so it jumps.",
+    "find": "    data-slot=\"collapsible-content\"\n    v-bind=\"props\"\n",
+    "replace": "    data-slot=\"collapsible-content\"\n    v-bind=\"delegatedProps\"\n    :class=\"cn('cn-collapsible-content', props.class)\"\n"
+  },
+  {
+    "component": "collapsible",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "The content grows and shrinks. shadcn leaves it without any style, so it jumps.",
+    "find": "\tlet { ref = $bindable(null), ...restProps }: CollapsiblePrimitive.ContentProps = $props();\n</script>\n\n<CollapsiblePrimitive.Content bind:ref data-slot=\"collapsible-content\" {...restProps} />",
+    "replace": "\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\t...restProps\n\t}: CollapsiblePrimitive.ContentProps = $props();\n</script>\n\n<CollapsiblePrimitive.Content\n\tbind:ref\n\tdata-slot=\"collapsible-content\"\n\tclass={cn(\"cn-collapsible-content\", className)}\n\t{...restProps}\n/>"
+  },
+  {
+    "component": "collapsible",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "The content grows and shrinks. shadcn leaves it without any style, so it jumps.",
+    "find": "\timport { Collapsible as CollapsiblePrimitive } from \"bits-ui\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,",
+    "replace": "\timport { Collapsible as CollapsiblePrimitive } from \"bits-ui\";\n\timport { cn } from \"$lib/utils.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,"
+  },
+  {
+    "component": "trace",
+    "frameworks": [
+      "react"
+    ],
+    "why": "Collapsible already grows and shrinks, the same way in every framework.",
+    "find": "h-(--collapsible-panel-height) min-w-0 overflow-hidden transition-[height] data-ending-style:h-0 data-starting-style:h-0",
+    "replace": "min-w-0"
+  },
+  {
+    "component": "trace",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Collapsible already grows and shrinks, the same way in every framework.",
+    "find": "min-w-0 overflow-hidden data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down",
+    "replace": "min-w-0"
+  },
+  {
+    "component": "trace",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "Collapsible already grows and shrinks, the same way in every framework.",
+    "find": "min-w-0 overflow-hidden [--bits-accordion-content-height:var(--bits-collapsible-content-height)] data-open:animate-accordion-down data-closed:animate-accordion-up",
+    "replace": "min-w-0"
+  },
+  {
+    "component": "input-otp",
+    "frameworks": [
+      "react"
+    ],
+    "why": "A new character pops in. That needs an element of its own, made again for every character.",
+    "find": "      {char}\n",
+    "replace": "      {char && (\n        <span key={char} className=\"cn-input-otp-char\">\n          {char}\n        </span>\n      )}\n"
+  },
+  {
+    "component": "input-otp",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "A new character pops in. That needs an element of its own, made again for every character.",
+    "find": "    {{ slot?.char }}\n",
+    "replace": "    <span v-if=\"slot?.char\" :key=\"slot.char\" class=\"cn-input-otp-char\">{{ slot.char }}</span>\n"
+  },
+  {
+    "component": "input-otp",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "A new character pops in. That needs an element of its own, made again for every character.",
+    "find": "\t\t\t{cell.char}\n",
+    "replace": "\t\t\t{#if cell.char}\n\t\t\t\t{#key cell.char}\n\t\t\t\t\t<span class=\"cn-input-otp-char\">{cell.char}</span>\n\t\t\t\t{/key}\n\t\t\t{/if}\n"
+  },
+  {
+    "component": "sidebar",
+    "why": "It opens along with the page, with the curve everything else uses.",
+    "find": "transition-[left,right,width] duration-200 ease-linear",
+    "replace": "transition-[left,right,width] duration-300 ease-(--ease-smooth)"
+  },
+  {
+    "component": "switch",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "Right-to-left is styled in components.css, for every framework.",
+    "find": "\n\t\t\t\"rtl:data-[state=checked]:translate-x-[calc(-100%)]\"",
+    "replace": ""
   }
 ]

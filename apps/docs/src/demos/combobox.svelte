@@ -20,7 +20,7 @@
 <div class="grid w-full max-w-xs gap-5">
   <div class="grid gap-2">
     <Label for="kota-svelte">Kota pengiriman</Label>
-    <Combobox type="single" bind:value={city}>
+    <Combobox bind:value={city}>
       <ComboboxInput id="kota-svelte" placeholder="Cari kota" />
       <ComboboxContent>
         <ComboboxEmpty>Kota tidak ditemukan.</ComboboxEmpty>

@@ -10,8 +10,8 @@
     "reka-ui"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/vue/button.json",
-    "http://localhost:4321/r/vue/native-select.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/button.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/native-select.json"
   ],
   "files": [
     {

@@ -9,7 +9,7 @@
     "reka-ui"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/vue/collapsible.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/vue/collapsible.json"
   ],
   "files": [
     {
@@ -30,7 +30,7 @@
     {
       "path": "ui/trace/TraceCollapsibleContent.vue",
       "type": "registry:ui",
-      "content": "<script setup lang=\"ts\">\nimport type { CollapsibleContentProps } from \"reka-ui\"\nimport type { HTMLAttributes } from \"vue\"\nimport { reactiveOmit } from \"@vueuse/core\"\nimport { cn } from \"@/lib/utils\"\nimport { CollapsibleContent } from \"@/registry/oceanui/ui/collapsible\"\n\nconst props = defineProps<CollapsibleContentProps & { class?: HTMLAttributes[\"class\"] }>()\n\nconst delegatedProps = reactiveOmit(props, \"class\")\n</script>\n\n<template>\n  <CollapsibleContent\n    data-slot=\"trace-collapsible-content\"\n    v-bind=\"delegatedProps\"\n    class=\"duration-200 min-w-0 overflow-hidden data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down\"\n  >\n    <div\n      data-slot=\"trace-collapsible-content-inner\"\n      :class=\"cn('min-w-0 wrap-break-word text-muted-foreground border-hairline mt-2 mb-1 ml-[calc(--spacing(2)-1px)] border-l pr-1 pl-4 leading-relaxed', props.class)\"\n    >\n      <slot />\n    </div>\n  </CollapsibleContent>\n</template>\n"
+      "content": "<script setup lang=\"ts\">\nimport type { CollapsibleContentProps } from \"reka-ui\"\nimport type { HTMLAttributes } from \"vue\"\nimport { reactiveOmit } from \"@vueuse/core\"\nimport { cn } from \"@/lib/utils\"\nimport { CollapsibleContent } from \"@/registry/oceanui/ui/collapsible\"\n\nconst props = defineProps<CollapsibleContentProps & { class?: HTMLAttributes[\"class\"] }>()\n\nconst delegatedProps = reactiveOmit(props, \"class\")\n</script>\n\n<template>\n  <CollapsibleContent\n    data-slot=\"trace-collapsible-content\"\n    v-bind=\"delegatedProps\"\n    class=\"min-w-0\"\n  >\n    <div\n      data-slot=\"trace-collapsible-content-inner\"\n      :class=\"cn('min-w-0 wrap-break-word text-muted-foreground border-hairline mt-2 mb-1 ml-[calc(--spacing(2)-1px)] border-l pr-1 pl-4 leading-relaxed', props.class)\"\n    >\n      <slot />\n    </div>\n  </CollapsibleContent>\n</template>\n"
     },
     {
       "path": "ui/trace/TraceCollapsibleTrigger.vue",

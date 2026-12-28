@@ -1,25 +1,17 @@
 <script setup lang="ts">
-import { ComboboxInput as ComboboxTextInput } from "reka-ui"
 import { ref } from "vue"
-import { PhCheck } from "@phosphor-icons/vue"
 import {
   Combobox,
-  ComboboxAnchor,
+  ComboboxChip,
+  ComboboxChips,
+  ComboboxChipsInput,
+  ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
   ComboboxItem,
-  ComboboxItemIndicator,
   ComboboxList,
-  ComboboxViewport,
 } from "@oceanui/vue/combobox"
 import { Label } from "@oceanui/vue/label"
-import {
-  TagsInput,
-  TagsInputInput,
-  TagsInputItem,
-  TagsInputItemDelete,
-  TagsInputItemText,
-} from "@oceanui/vue/tags-input"
 
 const cities = ["Bandung", "Denpasar", "Jakarta", "Makassar", "Medan", "Surabaya", "Yogyakarta"]
 const city = ref<string>()
@@ -31,47 +23,28 @@ const branches = ref(["Jakarta", "Medan"])
     <div class="grid gap-2">
       <Label for="kota-vue">Kota pengiriman</Label>
       <Combobox v-model="city">
-        <ComboboxAnchor>
-          <ComboboxInput id="kota-vue" placeholder="Cari kota" />
-        </ComboboxAnchor>
-        <ComboboxList>
+        <ComboboxInput id="kota-vue" placeholder="Cari kota" />
+        <ComboboxContent>
           <ComboboxEmpty>Kota tidak ditemukan.</ComboboxEmpty>
-          <ComboboxViewport>
-            <ComboboxItem v-for="name in cities" :key="name" :value="name">
-              {{ name }}
-              <ComboboxItemIndicator>
-                <PhCheck />
-              </ComboboxItemIndicator>
-            </ComboboxItem>
-          </ComboboxViewport>
-        </ComboboxList>
+          <ComboboxList>
+            <ComboboxItem v-for="name in cities" :key="name" :value="name">{{ name }}</ComboboxItem>
+          </ComboboxList>
+        </ComboboxContent>
       </Combobox>
     </div>
     <div class="grid gap-2">
       <Label for="cabang-vue">Cabang</Label>
       <Combobox v-model="branches" multiple>
-        <ComboboxAnchor as-child>
-          <TagsInput v-model="branches">
-            <TagsInputItem v-for="name in branches" :key="name" :value="name">
-              <TagsInputItemText />
-              <TagsInputItemDelete />
-            </TagsInputItem>
-            <ComboboxTextInput as-child>
-              <TagsInputInput id="cabang-vue" placeholder="Tambah cabang" @keydown.enter.prevent />
-            </ComboboxTextInput>
-          </TagsInput>
-        </ComboboxAnchor>
-        <ComboboxList>
+        <ComboboxChips>
+          <ComboboxChip v-for="name in branches" :key="name" :value="name">{{ name }}</ComboboxChip>
+          <ComboboxChipsInput id="cabang-vue" placeholder="Tambah cabang" />
+        </ComboboxChips>
+        <ComboboxContent>
           <ComboboxEmpty>Kota tidak ditemukan.</ComboboxEmpty>
-          <ComboboxViewport>
-            <ComboboxItem v-for="name in cities" :key="name" :value="name">
-              {{ name }}
-              <ComboboxItemIndicator>
-                <PhCheck />
-              </ComboboxItemIndicator>
-            </ComboboxItem>
-          </ComboboxViewport>
-        </ComboboxList>
+          <ComboboxList>
+            <ComboboxItem v-for="name in cities" :key="name" :value="name">{{ name }}</ComboboxItem>
+          </ComboboxList>
+        </ComboboxContent>
       </Combobox>
     </div>
   </div>

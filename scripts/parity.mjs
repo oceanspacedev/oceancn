@@ -1,6 +1,6 @@
-// Renders every demo in React, Vue and Svelte and fails when they do not look the same.
+// Renders every demo and example in React, Vue and Svelte and fails when they do not look the same.
 // Usage: node scripts/parity.mjs [slug…]   (needs a built docs site: pnpm build)
-import { mkdir, readdir, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import pixelmatch from 'pixelmatch'
@@ -50,7 +50,7 @@ const properties = [
 
 const freeze = `
   *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; caret-color: transparent !important; }
-  [data-segmented], [data-for]:not([data-preview]) { visibility: hidden !important; }
+  [data-code], [data-for]:not([data-preview]) { display: none !important; }
   /* Popups are placed on whole pixels, so their triggers have to start on one too. */
   [data-preview] > div { justify-content: flex-start !important; }
 `
@@ -73,6 +73,7 @@ async function capture(browser, base, slug, fw) {
   const page = await open(browser, `${base}/komponen/${slug}`, { fw, onError: (error) => errors.push(error) })
   await page.addStyleTag({ content: freeze })
   await page.mouse.move(0, 0)
+  const size = page.viewport()
   const shots = {}
   const shoot = async (state) => {
     // Reka selects the text of an autofocused input, the others do not. That is behavior, not style.
@@ -82,7 +83,10 @@ async function capture(browser, base, slug, fw) {
       shots[`${state}-${theme}`] = { png: PNG.sync.read(Buffer.from(await page.screenshot())), slots: await readSlots(page, properties) }
     }
   }
+  // Tall enough for every example on the page.
+  await page.setViewport({ ...size, height: Math.max(size.height, await page.evaluate(() => document.documentElement.scrollHeight)) })
   await shoot('closed')
+  await page.setViewport(size)
   if (triggers[slug]) {
     const { action, on = TRIGGER, shows = CONTENT, text } = triggers[slug]
     const trigger = await page.$(`[data-for~="${fw}"][data-preview] :is(${on})`)
@@ -96,6 +100,11 @@ async function capture(browser, base, slug, fw) {
         .catch(() => null)
       if (!opened) errors.push('did not open')
       await new Promise((resolve) => setTimeout(resolve, 250))
+      // The three frameworks share one style, so a title that it hides is missing everywhere and still counts as equal.
+      const hidden = await page.evaluate(() =>
+        [...document.querySelectorAll('[data-slot$="-title"]')].filter((e) => getComputedStyle(e).display === 'none').map((e) => e.dataset.slot),
+      )
+      for (const slot of new Set(hidden)) errors.push(`${slot} is hidden`)
       await shoot('open')
     }
   }
@@ -126,6 +135,9 @@ const slugs = (await readdir(path.join(root, 'apps/docs/src/demos')))
   .map((file) => file.replace('.tsx', ''))
   .filter((slug) => !only.length || only.includes(slug))
 const jobs = [...slugs]
+const examples = Object.entries(JSON.parse(await readFile(path.join(root, 'apps/docs/src/generated/examples.json'), 'utf8')))
+  .filter(([slug]) => slugs.includes(slug))
+  .flatMap(([, list]) => list)
 
 await rm(out, { recursive: true, force: true })
 await mkdir(out, { recursive: true })
@@ -171,6 +183,6 @@ site.close()
 console.log(
   failures
     ? `\n${failures} of ${slugs.length} demos differ. Screenshots are in .parity/`
-    : `✓ ${slugs.length} demos, ${comparisons} comparisons: Vue and Svelte match React in light and dark (not compared: ${Object.keys(different).join(', ')})`,
+    : `✓ ${slugs.length} demos and ${examples.length} examples, ${comparisons} comparisons: Vue and Svelte match React in light and dark (not compared: ${Object.keys(different).join(', ')})`,
 )
-process.exitCode = failures ? 1 : 0
+process.exit(failures ? 1 : 0) // Chrome can leave a socket behind that keeps Node waiting

@@ -1,0 +1,267 @@
+#!/usr/bin/env node
+// Adds Ocean UI components to a React, Vue or Svelte project, and sets the project up first when needed.
+//   curl -fsSL https://raw.githubusercontent.com/oceanspacedev/oceanui/main/cli/oceanui.mjs | node - add button
+// One file without dependencies and without static imports, because Node may read piped code as CommonJS.
+;(async () => {
+  const { spawn } = await import('node:child_process')
+  const { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } = await import('node:fs')
+  const path = await import('node:path')
+
+  const REGISTRY = (process.env.OCEANUI_REGISTRY_URL || 'https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r').replace(/\/$/, '')
+  const frameworks = {
+    react: { label: 'React', cli: 'shadcn@latest', init: ['-b', 'base', '-p', 'nova', '-y', '--no-monorepo'] },
+    vue: { label: 'Vue', cli: 'shadcn-vue@latest', init: ['-p', 'nova', '-y'] },
+    svelte: { label: 'Svelte', cli: 'shadcn-svelte@latest' },
+  }
+  const help = `Ocean UI
+
+  add <komponen...>   Memasang komponen. Proyek yang belum siap disiapkan dulu.
+  list                Menampilkan semua komponen
+
+  --all               Memasang semua komponen
+  --overwrite         Menimpa komponen yang sudah ada dengan versi terbaru
+  --react, --vue, --svelte
+                      Memilih framework, kalau proyek memakai lebih dari satu`
+
+  /** An error the person can act on. It is shown without a stack trace. */
+  class Problem extends Error {}
+
+  const at = (file) => path.join(process.cwd(), file)
+  const read = (file) => readFileSync(at(file), 'utf8')
+  const firstOf = (files) => files.find((file) => existsSync(at(file)))
+
+  /** Runs a command quietly. Its output only matters when it fails. `question` is one it asks anyway: Enter accepts it. */
+  function run(command, args, question) {
+    return new Promise((resolve, reject) => {
+      const windows = process.platform === 'win32'
+      const child = spawn(command, args, { stdio: [question ? 'pipe' : 'ignore', 'pipe', 'pipe'], shell: windows, env: { ...process.env, CI: '1' } })
+      let output = ''
+      let answered = false
+      child.stdin?.on('error', () => {}) // it may be gone before the answer arrives
+      child.stdout.on('data', (chunk) => {
+        output += chunk
+        if (!question || answered || !output.includes(question)) return
+        answered = true
+        child.stdin.write('\r')
+      })
+      child.stderr.on('data', (chunk) => (output += chunk))
+      child.on('error', (error) => reject(new Problem(`${command} tidak bisa dijalankan: ${error.message}`)))
+      child.on('close', (code) => (code === 0 ? resolve(output) : reject(new Problem(`${output.trim()}\n\nPerintah ini gagal: ${command} ${args.join(' ')}`))))
+    })
+  }
+
+  const packages = () => {
+    const { dependencies, devDependencies } = JSON.parse(read('package.json'))
+    return { ...dependencies, ...devDependencies }
+  }
+
+  const manager = () =>
+    ({ 'pnpm-lock.yaml': 'pnpm', 'yarn.lock': 'yarn', 'bun.lock': 'bun', 'bun.lockb': 'bun' })[firstOf(['pnpm-lock.yaml', 'yarn.lock', 'bun.lock', 'bun.lockb'])] ?? 'npm'
+
+  /** The project's own code, without what tools install or generate. */
+  function sources(directory = '.') {
+    return readdirSync(at(directory), { withFileTypes: true }).flatMap((entry) => {
+      const file = path.posix.join(directory, entry.name)
+      if (entry.isDirectory()) return /^(\.|node_modules$|dist$|build$)/.test(entry.name) ? [] : sources(file)
+      return entry.isFile() && /\.([jt]sx?|vue|svelte)$/.test(entry.name) ? [file] : []
+    })
+  }
+
+  function detect(flags) {
+    if (!existsSync(at('package.json'))) throw new Problem('Tidak ada package.json di sini. Jalankan di folder proyek Anda.')
+    const chosen = Object.keys(frameworks).filter((id) => flags.has(`--${id}`))
+    const installed = packages()
+    const found = chosen.length ? chosen : Object.keys(frameworks).filter((id) => installed[id] || (id === 'vue' && installed.nuxt))
+    if (found.length === 1) return found[0]
+    throw new Problem(
+      found.length
+        ? `Proyek ini memakai ${found.map((id) => frameworks[id].label).join(' dan ')}. Tambahkan salah satu: ${found.map((id) => `--${id}`).join(' atau ')}.`
+        : 'React, Vue atau Svelte tidak ditemukan di package.json.',
+    )
+  }
+
+  /** What a new Vite project lacks and shadcn insists on: Tailwind CSS and the @/ alias. SvelteKit 3 is one too. */
+  async function prepareVite() {
+    const config = firstOf(['vite.config.ts', 'vite.config.mts', 'vite.config.js', 'vite.config.mjs'])
+    if (!config) return // Next.js, Nuxt and others: shadcn's own setup says what is missing
+    const typescript = existsSync(at('tsconfig.json'))
+    const pathFiles = typescript ? ['tsconfig.json', 'tsconfig.app.json'].filter((file) => existsSync(at(file))) : ['jsconfig.json']
+    const contents = Object.fromEntries(pathFiles.map((file) => [file, existsSync(at(file)) ? read(file) : '{}\n']))
+    const installed = packages()
+    const needsTailwind = !installed.tailwindcss
+    let source = read(config)
+    const needsAlias = !/["']@["']\s*:|tsconfigPaths/.test(source)
+    const needsPaths = pathFiles.filter((file) => !contents[file].includes('"@/*"')) // `create vue` has it in one of the two
+    if (!needsTailwind && !needsAlias && !needsPaths.length) return
+    console.log(`Menyiapkan ${[needsTailwind && 'Tailwind CSS', (needsAlias || needsPaths.length) && 'alias @/'].filter(Boolean).join(' dan ')}`)
+
+    // Work out every edit before the first one is written, so a project we cannot read stays as it was.
+    const edits = {}
+    let note
+    const manual = (what) => new Problem(`${what}\nAtur sendiri sekali, lalu ulangi perintah ini: https://ui.shadcn.com/docs/installation/vite`)
+    const imports = []
+    if (needsTailwind) {
+      if (!/\bplugins:\s*\[/.test(source)) throw manual(`Daftar plugins tidak ditemukan di ${config}.`)
+      imports.push("import tailwindcss from '@tailwindcss/vite'")
+      source = source.replace(/\bplugins:\s*\[/, (match) => `${match}tailwindcss(), `)
+
+      const entry = firstOf(['src/main.tsx', 'src/main.ts', 'src/main.jsx', 'src/main.js'])
+      const css = entry && read(entry).match(/import\s+["'](\.[^"']+\.css)["']/)?.[1]
+      if (!css) throw manual('File CSS utama tidak ditemukan. Biasanya diimpor di src/main.')
+      const file = path.posix.join('src', css)
+      const text = read(file)
+      // The example page of `create vite` (new and old) and `create vue`. Its styles win from the theme: pale text, dark buttons.
+      if (/--social-bg|rgba\(255, 255, 255, 0\.87\)|@import ["']\.\/base\.css["']/.test(text)) {
+        const example = file.replace(/\.css$/, '.contoh.css')
+        edits[example] = text
+        edits[file] = '@import "tailwindcss";\n'
+        note = `Gaya contoh di ${file} menimpa warna Ocean UI, jadi dipindahkan ke ${example}`
+      } else edits[file] = `@import "tailwindcss";\n${text}`
+    }
+    if (needsAlias) {
+      const alias = "'@': fileURLToPath(new URL('./src', import.meta.url))"
+      if (!source.includes('fileURLToPath')) imports.unshift("import { fileURLToPath } from 'node:url'")
+      if (/\balias:\s*\{/.test(source)) source = source.replace(/\balias:\s*\{/, (match) => `${match} ${alias},`)
+      else if (/\b(alias|resolve):/.test(source) || !source.includes('defineConfig({')) throw manual(`Alias @/ tidak bisa ditambahkan otomatis di ${config}.`)
+      else source = source.replace('defineConfig({', `defineConfig({\n  resolve: { alias: { ${alias} } },`)
+    }
+    for (const file of needsPaths) {
+      const text = contents[file]
+      const paths = '"paths": { "@/*": ["./src/*"] }'
+      if (/"paths"\s*:/.test(text)) throw manual(`${file} sudah punya "paths" tanpa "@/*".`)
+      const options = /("compilerOptions"\s*:\s*\{)(\s*\})?/
+      edits[file] = options.test(text)
+        ? text.replace(options, (_, open, empty) => `${open}\n    ${paths}${empty ? '\n  }' : ','}`)
+        : text.replace(/\{(\s*\})?/, (_, empty) => `{\n  "compilerOptions": {\n    ${paths}\n  }${empty ? '\n}' : ','}`)
+    }
+    if (source !== read(config)) edits[config] = [...imports, source].join('\n')
+
+    const missing = [...(needsTailwind ? ['tailwindcss', '@tailwindcss/vite'] : []), ...(needsAlias && typescript && !installed['@types/node'] ? ['@types/node'] : [])]
+    if (missing.length) await run(manager(), [manager() === 'npm' ? 'install' : 'add', '-D', ...missing])
+    for (const [file, text] of Object.entries(edits)) writeFileSync(at(file), text)
+    if (note) console.log(note)
+  }
+
+  /** SvelteKit brings its own ways to add Tailwind CSS and, in version 2, an alias. */
+  async function prepareKit() {
+    if (!packages().tailwindcss) {
+      console.log('Menyiapkan Tailwind CSS')
+      await run('npx', ['-y', 'sv@latest', 'add', 'tailwindcss=plugins:none', '--no-git-check', '--no-install'])
+      await run(manager(), ['install'])
+    }
+    const config = firstOf(['svelte.config.js', 'svelte.config.ts'])
+    if (config && /^\D*2\b/.test(packages()['@sveltejs/kit'])) {
+      const source = read(config)
+      if (!/["']@["']\s*:/.test(source)) {
+        const place = [/\balias:\s*\{/, /\bkit:\s*\{/].find((pattern) => pattern.test(source))
+        if (!place) throw new Problem(`Alias @/ tidak bisa ditambahkan otomatis di ${config}.\nTambahkan alias: { '@': './src' } di dalam kit, lalu ulangi perintah ini.`)
+        console.log('Menyiapkan alias @/')
+        writeFileSync(at(config), source.replace(place, (match) => (match.startsWith('alias') ? `${match} '@': './src',` : `${match}\n    alias: { '@': './src' },`)))
+      }
+    } else await prepareVite()
+    await run('npx', ['svelte-kit', 'sync']) // writes the aliases shadcn-svelte looks for
+  }
+
+  /** shadcn-svelte asks for everything it is not told, so tell it everything. The folders are those of React and Vue. */
+  function svelteOptions() {
+    const css = readdirSync(at('src'), { recursive: true })
+      .map((file) => path.posix.join('src', String(file).replaceAll('\\', '/')))
+      .find((file) => file.endsWith('.css') && /@import\s+["']tailwindcss["']/.test(read(file)))
+    if (!css) throw new Problem('File CSS yang mengimpor Tailwind tidak ditemukan di src.')
+    const alias = { components: '@/components', lib: '@/lib', utils: '@/lib/utils', hooks: '@/hooks', ui: '@/components/ui' }
+    return ['--preset', 'nova', '--base-color', 'neutral', '--css', css, '--no-reinstall', ...Object.entries(alias).flatMap(([name, value]) => [`--${name}-alias`, value])]
+  }
+
+  async function setup(id) {
+    await (packages()['@sveltejs/kit'] ? prepareKit() : prepareVite())
+    const options = id === 'svelte' ? svelteOptions() : frameworks[id].init
+    console.log('Menyiapkan shadcn')
+    try {
+      await run('npx', ['-y', frameworks[id].cli, 'init', ...options], id === 'svelte' && 'Continue?')
+    } catch (error) {
+      rmSync(at('components.json'), { force: true }) // written first, and it would make the next try skip this step
+      throw error
+    }
+    if (!existsSync(at('components.json'))) throw new Problem(`shadcn belum siap. Jalankan "npx ${frameworks[id].cli} init", lalu ulangi perintah ini.`)
+  }
+
+  /** The theme goes in once. Later runs leave it alone, because people change its colors. */
+  function hasTheme() {
+    const css = JSON.parse(read('components.json')).tailwind?.css
+    return Boolean(css && existsSync(at(css)) && read(css).includes('--color-recessed'))
+  }
+
+  /**
+   * Installs components and returns the files that were left as they were. At the first file someone changed, shadcn's
+   * CLIs ask what to do, and without an answer they stop and still report success. So they may overwrite everything,
+   * and whatever was there before is put back.
+   */
+  async function add(id, names, overwrite) {
+    // shadcn writes this line or leaves it out depending on the order of the components. That is no edit.
+    const code = (content) => content.toString().replace(/^["']use client["'];?\s*/, '')
+    const before = new Map(overwrite ? [] : sources().map((file) => [file, readFileSync(at(file))]))
+    const kept = []
+    const finishFirst = () => {} // Ctrl+C ends the child process, then the files below are still put back
+    process.on('SIGINT', finishFirst)
+    try {
+      await run('npx', ['-y', frameworks[id].cli, 'add', ...names.map((name) => `${REGISTRY}/${id}/${name}.json`), '--yes', '--overwrite'])
+    } finally {
+      for (const [file, content] of before) {
+        const written = existsSync(at(file)) && readFileSync(at(file))
+        if (written && written.equals(content)) continue
+        writeFileSync(at(file), content)
+        if (!written || code(written) !== code(content)) kept.push(file)
+      }
+      process.off('SIGINT', finishFirst)
+    }
+    const files = sources()
+    const absent = names.filter((name) => name !== 'theme' && !files.some((file) => file.includes(`/${name}/`) || path.posix.basename(file).startsWith(`${name}.`)))
+    if (absent.length) throw new Problem(`Tidak terpasang: ${absent.join(', ')}. Coba: npx ${frameworks[id].cli} add ${REGISTRY}/${id}/${absent[0]}.json`)
+    return kept
+  }
+
+  function check(names, index) {
+    for (const name of names) {
+      if (name === 'theme' || index.includes(name)) continue
+      const similar = index.filter((known) => known.includes(name) || name.includes(known))
+      throw new Problem(`Tidak ada komponen "${name}".${similar.length ? ` Mungkin maksud Anda: ${similar.join(', ')}.` : ' Lihat daftarnya dengan "list".'}`)
+    }
+  }
+
+  async function main() {
+    const args = process.argv.slice(2)
+    const flags = new Set(args.filter((arg) => arg.startsWith('-')))
+    const [command, ...names] = args.filter((arg) => !arg.startsWith('-'))
+    const unknown = [...flags].filter((flag) => !['--all', '--overwrite', '--help', '-h', ...Object.keys(frameworks).map((id) => `--${id}`)].includes(flag))
+    if (unknown.length) throw new Problem(`Pilihan tidak dikenal: ${unknown.join(', ')}\n\n${help}`)
+    if (!command || flags.has('--help') || flags.has('-h')) return console.log(help)
+    if (!['add', 'list'].includes(command)) throw new Problem(`Perintah tidak dikenal: ${command}\n\n${help}`)
+
+    const id = command === 'add' && detect(flags) // the list is the same everywhere
+    const response = await fetch(`${REGISTRY}/index.json`).catch((error) => {
+      throw new Problem(`Daftar komponen tidak bisa diambil: ${error.cause?.message ?? error.message}`)
+    })
+    if (!response.ok) throw new Problem(`Daftar komponen tidak bisa diambil: HTTP ${response.status} dari ${REGISTRY}`)
+    const index = await response.json()
+    if (command === 'list') return console.log(index.join('\n'))
+
+    const wanted = flags.has('--all') ? index : [...new Set(names)]
+    if (!wanted.length) throw new Problem('Sebutkan komponennya, misalnya: add button')
+    check(wanted, index)
+
+    if (!existsSync(at('components.json'))) await setup(id)
+    const theme = hasTheme() ? [] : ['theme']
+    console.log(`Memasang ${[...(theme.length ? ['tema'] : []), ...(flags.has('--all') ? ['semua komponen'] : wanted)].join(', ')}`)
+    const kept = await add(id, [...new Set([...theme, ...wanted])], flags.has('--overwrite'))
+    if (kept.length) console.log(`\nDibiarkan karena sudah Anda ubah atau versinya lama:\n${kept.map((file) => `  ${file}`).join('\n')}\nTambahkan --overwrite untuk menggantinya dengan versi terbaru.`)
+
+    const { aliases } = JSON.parse(read('components.json'))
+    const folder = `${aliases.ui ?? `${aliases.components}/ui`}/${wanted.length === 1 ? wanted[0] : '<komponen>'}`
+    console.log(`\nSelesai. Impor dari "${folder}${folder.startsWith('#') ? '/index.js' : ''}".`) // # imports need the full path
+  }
+
+  await main().catch((error) => {
+    console.error(error instanceof Problem ? error.message : error)
+    process.exitCode = 1
+  })
+})()

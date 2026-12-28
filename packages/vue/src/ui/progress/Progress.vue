@@ -31,7 +31,7 @@ const delegatedProps = reactiveOmit(props, "class")
   >
     <ProgressIndicator
       data-slot="progress-indicator"
-      class="size-full flex-1 transition-all bg-primary rounded-full duration-300 ease-out"
+      class="size-full flex-1 transition-all bg-primary rounded-full duration-500 ease-(--ease-smooth)"
       :style="`transform: translateX(-${100 - (props.modelValue ?? 0)}%);`"
     />
   </ProgressRoot>

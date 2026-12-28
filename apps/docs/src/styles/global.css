@@ -20,20 +20,10 @@ html[data-fw="all"] [data-preview] + [data-preview] {
   border-top: 1px solid var(--hairline);
 }
 
-.astro-code {
-  overflow-x: auto;
-  padding: 1rem;
-  font-size: 13px;
-  line-height: 20px;
-}
-
-.astro-code,
-.astro-code span {
-  color: var(--shiki-light);
-  background-color: transparent;
-}
-
-.dark .astro-code,
-.dark .astro-code span {
-  color: var(--shiki-dark);
+/* On the home page, what is in a cell may use its full width. */
+.cell > astro-island {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
 }

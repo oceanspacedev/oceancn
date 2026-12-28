@@ -8,7 +8,7 @@ import {
 </script>
 
 <template>
-  <Accordion type="single" collapsible default-value="biaya" class="w-full max-w-md">
+  <Accordion default-value="biaya" class="w-full max-w-md">
     <AccordionItem value="biaya">
       <AccordionTrigger>Bagaimana cara menghitung biayanya?</AccordionTrigger>
       <AccordionContent>Tagihan dihitung per anggota aktif setiap bulan.</AccordionContent>

@@ -7,8 +7,8 @@
     "tailwind-variants"
   ],
   "registryDependencies": [
-    "http://localhost:4321/r/svelte/label.json",
-    "http://localhost:4321/r/svelte/separator.json"
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/label.json",
+    "https://raw.githubusercontent.com/oceanspacedev/oceanui/main/apps/docs/public/r/svelte/separator.json"
   ],
   "files": [
     {
@@ -24,7 +24,7 @@
     {
       "target": "field/field-error.svelte",
       "type": "registry:ui",
-      "content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { Snippet } from \"svelte\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\terrors,\n\t\t...restProps\n\t}: WithElementRef<HTMLAttributes<HTMLDivElement>> & {\n\t\tchildren?: Snippet;\n\t\terrors?: Array<{ message?: string } | undefined>;\n\t} = $props();\n\n\tconst hasContent = $derived.by(() => {\n\t\t// has slotted error\n\t\tif (children) return true;\n\n\t\t// no errors\n\t\tif (!errors || errors.length === 0) return false;\n\n\t\t// has an error but no message\n\t\tif (errors.length === 1 && !errors[0]?.message) {\n\t\t\treturn false;\n\t\t}\n\n\t\treturn true;\n\t});\n\n\tconst isMultipleErrors = $derived(errors && errors.length > 1);\n\tconst singleErrorMessage = $derived(errors && errors.length === 1 && errors[0]?.message);\n</script>\n\n{#if hasContent}\n\t<div\n\t\tbind:this={ref}\n\t\trole=\"alert\"\n\t\tdata-slot=\"field-error\"\n\t\tclass={cn(\"font-normal text-destructive-text text-[13px] leading-snug\", className)}\n\t\t{...restProps}\n\t>\n\t\t{#if children}\n\t\t\t{@render children()}\n\t\t{:else if singleErrorMessage}\n\t\t\t{singleErrorMessage}\n\t\t{:else if isMultipleErrors}\n\t\t\t<ul class=\"ml-4 flex list-disc flex-col gap-1\">\n\t\t\t\t{#each errors ?? [] as error, index (index)}\n\t\t\t\t\t{#if error?.message}\n\t\t\t\t\t\t<li>{error.message}</li>\n\t\t\t\t\t{/if}\n\t\t\t\t{/each}\n\t\t\t</ul>\n\t\t{/if}\n\t</div>\n{/if}\n"
+      "content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { Snippet } from \"svelte\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\terrors,\n\t\t...restProps\n\t}: WithElementRef<HTMLAttributes<HTMLDivElement>> & {\n\t\tchildren?: Snippet;\n\t\terrors?: Array<{ message?: string } | undefined>;\n\t} = $props();\n\n\tconst hasContent = $derived.by(() => {\n\t\t// has slotted error\n\t\tif (children) return true;\n\n\t\t// no errors\n\t\tif (!errors || errors.length === 0) return false;\n\n\t\t// has an error but no message\n\t\tif (errors.length === 1 && !errors[0]?.message) {\n\t\t\treturn false;\n\t\t}\n\n\t\treturn true;\n\t});\n\n\tconst isMultipleErrors = $derived(errors && errors.length > 1);\n\tconst singleErrorMessage = $derived(errors && errors.length === 1 && errors[0]?.message);\n</script>\n\n{#if hasContent}\n\t<div\n\t\tbind:this={ref}\n\t\trole=\"alert\"\n\t\tdata-slot=\"field-error\"\n\t\tclass={cn(\"font-normal text-destructive-text text-[13px] leading-snug animate-in fade-in-0 slide-in-from-top-1 duration-250 ease-(--ease-smooth)\", className)}\n\t\t{...restProps}\n\t>\n\t\t{#if children}\n\t\t\t{@render children()}\n\t\t{:else if singleErrorMessage}\n\t\t\t{singleErrorMessage}\n\t\t{:else if isMultipleErrors}\n\t\t\t<ul class=\"ml-4 flex list-disc flex-col gap-1\">\n\t\t\t\t{#each errors ?? [] as error, index (index)}\n\t\t\t\t\t{#if error?.message}\n\t\t\t\t\t\t<li>{error.message}</li>\n\t\t\t\t\t{/if}\n\t\t\t\t{/each}\n\t\t\t</ul>\n\t\t{/if}\n\t</div>\n{/if}\n"
     },
     {
       "target": "field/field-group.svelte",
