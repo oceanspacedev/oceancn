@@ -9,6 +9,7 @@ oceancn/ui is built from the projects below. It is not affiliated with or endors
 | [shadcn-svelte](https://github.com/huntabyte/shadcn-svelte) | Svelte components | MIT, [upstream/svelte/LICENSE](upstream/svelte/LICENSE) |
 | [Cloudflare Kumo](https://github.com/cloudflare/kumo) | Color, size and shape values in `packages/styles` | MIT, below |
 | [affectUI](https://github.com/flohoeller/affectui) | Motion values (curve, durations, distances) in `packages/styles` | MIT, below |
+| [Simple Icons](https://github.com/simple-icons/simple-icons) | Logos of the package managers and frameworks on the site, which belong to their owners | CC0 |
 
 ## Cloudflare Kumo
 
