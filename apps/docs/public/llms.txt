@@ -64,7 +64,7 @@ Belum ada permintaan khusus? Pasang `button` supaya proyeknya siap, lalu tanyaka
 - Proyeknya baru dibuat, atau `git status` bersih: jalankan. Versi lamanya tetap ada di git.
 - Ada perubahan yang belum di-commit: tanya dulu.
 
-Setelah itu jalankan pemeriksaan yang ditampilkannya dan perbaiki yang tersisa. Di React komponen lama memakai Radix dan yang baru Base UI: `asChild` menjadi `render`, `onSelect` di item menu menjadi `onClick`, dan `DropdownMenuLabel` harus ada di dalam `DropdownMenuGroup`.
+Setelah itu jalankan pemeriksaan yang ditampilkannya dan perbaiki yang tersisa. Halaman lama tidak perlu dirapikan lagi kalau tidak diminta. Ikon Lucide di sana juga boleh tetap, cukup samakan di file yang memang Anda ubah. Di React komponen lama memakai Radix dan yang baru Base UI: `asChild` menjadi `render`, `onSelect` di item menu menjadi `onClick`, dan `DropdownMenuLabel` harus ada di dalam `DropdownMenuGroup`.
 
 ## Laravel
 
@@ -121,7 +121,7 @@ Ingin warna merek sendiri? Ubah `--primary` dan `--radius` di CSS utama, di `:ro
 - **Daftar data:** `DataTable`. Pencarian, pengurutan, pilihan baris dan halaman sudah ada di dalamnya, jadi jangan dibuat ulang. Status memakai `Badge`.
 - **Formulir:** `FieldGroup` di dalam `Card`, paling lebar `max-w-lg`. Isian pendek di `Dialog`, yang panjang di halaman atau `Sheet`.
 - **Pengaturan:** satu `Card` per topik, `Field orientation="horizontal"` untuk `Switch`.
-- **Ringkasan angka:** deretan `Card`, grafik di dalam `ChartContainer`.
+- **Ringkasan angka:** deretan `Card` dengan nama angkanya di `CardDescription` dan angkanya di `<CardTitle class="text-2xl tabular-nums">`. Jangan `size="sm"`, itu mengecilkan judulnya. Grafik di dalam `ChartContainer`.
 - **Percakapan:** `MessageScroller`, `Message` dan `Bubble`. Langkah yang dikerjakan AI memakai `Trace`.
 
 ## Komponen
