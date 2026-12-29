@@ -782,5 +782,32 @@
     "why": "Right-to-left is styled in components.css, for every framework.",
     "find": "\n\t\t\t\"rtl:data-[state=checked]:translate-x-[calc(-100%)]\"",
     "replace": ""
+  },
+  {
+    "component": "breadcrumb",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "The type every other child snippet has. With this one, the props do not fit a Link from Inertia.",
+    "find": "child?: Snippet<[{ props: HTMLAnchorAttributes }]>",
+    "replace": "child?: Snippet<[{ props: Record<string, unknown> }]>"
+  },
+  {
+    "component": "chart",
+    "frameworks": [
+      "svelte"
+    ],
+    "why": "Without the type it is never[] where noImplicitAny is off, as in the starter kit of Laravel.",
+    "find": "const themeContents = [];",
+    "replace": "const themeContents: string[] = [];"
+  },
+  {
+    "component": "sonner",
+    "frameworks": [
+      "vue"
+    ],
+    "why": "Unlike in React and Svelte, the styles are a file of their own. Without it a message has no style and pushes the page aside.",
+    "find": "import { Toaster as Sonner } from \"vue-sonner\"",
+    "replace": "import { Toaster as Sonner } from \"vue-sonner\"\nimport \"vue-sonner/style.css\""
   }
 ]

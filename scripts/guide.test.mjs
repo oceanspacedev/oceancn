@@ -26,7 +26,7 @@ test('the skill lists every component', () => {
 
 test('the skill only names parts that all three frameworks have', () => {
   const parts = new Set(Object.values(api).flatMap(({ parts }) => parts))
-  const others = ['Toaster'] // Sonner and Toast both have it
+  const others = ['Toaster', 'Link', 'Form', 'Inertia'] // Sonner and Toast both have the first, the others are from Inertia
   const named = [...skill.matchAll(/`<?([A-Z][a-z]+(?:[A-Z][a-z]+)*)\b[^`]*`/g)].map((match) => match[1])
   assert.ok(named.length > 20)
   assert.deepEqual(named.filter((name) => !parts.has(name) && !others.includes(name)), [])

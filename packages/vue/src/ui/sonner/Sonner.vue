@@ -3,6 +3,7 @@ import type { ToasterProps } from "vue-sonner"
 import { reactiveOmit } from "@vueuse/core"
 import { cn } from "../../lib/utils"
 import { Toaster as Sonner } from "vue-sonner"
+import "vue-sonner/style.css"
 import { PhCheckCircle, PhInfo, PhSpinnerGap, PhWarning, PhXCircle, PhX } from "@phosphor-icons/vue"
 
 const props = defineProps<ToasterProps>()
