@@ -5,7 +5,7 @@ description: Panduan oceancn/ui, komponen tampilan yang dipakai proyek ini (Reac
 
 # oceancn/ui
 
-Komponen shadcn dengan gaya Kumo. Nama, impor dan tampilannya sama di React, Vue dan Svelte. Kodenya disalin ke proyek, biasanya di `src/components/ui`.
+Komponen shadcn dengan gaya Kumo. Nama, impor dan tampilannya sama di React, Vue dan Svelte. Kodenya disalin ke proyek, biasanya di `src/components/ui`, atau `resources/js/components/ui` di Laravel.
 
 ## Cara kerja
 
@@ -36,7 +36,7 @@ Belum ada permintaan khusus? Pasang `button` supaya proyeknya siap, lalu tanyaka
 - Pasang hanya lewat `oceancn`. `shadcn add` memberi gaya yang berbeda.
 - Atur tampilan lewat `variant` dan `size`. Kelas tambahan hanya untuk tata letak: lebar, jarak, posisi.
 - Jangan mengubah isi `components/ui` untuk satu halaman. Buat komponen baru yang memakainya.
-- Jangan memakai `--overwrite` tanpa izin. Itu menghapus perubahan orang.
+- Jangan memakai `--overwrite` tanpa izin. Itu menghapus perubahan orang. Satu pengecualian ada di bagian berikutnya.
 
 **Tampilan**
 
@@ -50,10 +50,33 @@ Belum ada permintaan khusus? Pasang `button` supaya proyeknya siap, lalu tanyaka
 **Perilaku**
 
 - Setiap isian ada di dalam `Field` dengan `FieldLabel`. Kesalahan: `data-invalid` di `Field`, `aria-invalid` di isiannya, dan `FieldError` yang menjelaskan cara memperbaikinya.
+- Tombol yang mengirim formulir selalu ditulis `type="submit"`. Di React dan Svelte, `Button` tanpa itu tidak mengirim apa pun, tanpa error.
 - Tombol yang hanya berisi ikon wajib punya `aria-label`. `Dialog`, `Sheet` dan `Drawer` wajib punya judul.
 - Tindakan yang tidak bisa dibatalkan dikonfirmasi dengan `AlertDialog` dan tombol `destructive`.
 - Buat juga keadaan selain "ada isinya": memuat (`Skeleton` atau `Spinner`), kosong (`Empty` dengan langkah berikutnya), gagal (`Alert`), berhasil (`toast`, dengan satu `<Toaster />` di akar aplikasi).
 - Tulisan di layar mengikuti bahasa yang sudah dipakai proyek.
+
+## Proyek yang sudah memakai shadcn
+
+`add` berhenti kalau proyeknya punya komponen shadcn dengan gaya lain, misalnya bawaan starter kit Laravel. Keduanya tidak dicampur. Perintah dengan `--overwrite` yang ditampilkannya mengganti semua komponen lama sekaligus dan menyesuaikan halaman yang memakainya.
+
+- Proyeknya baru dibuat, atau `git status` bersih: jalankan. Versi lamanya tetap ada di git.
+- Ada perubahan yang belum di-commit: tanya dulu.
+
+Setelah itu jalankan pemeriksaan yang ditampilkannya dan perbaiki yang tersisa. Di React komponen lama memakai Radix dan yang baru Base UI: `asChild` menjadi `render`, `onSelect` di item menu menjadi `onClick`, dan `DropdownMenuLabel` harus ada di dalam `DropdownMenuGroup`.
+
+## Laravel
+
+Komponennya untuk halaman Inertia dengan React, Vue atau Svelte, bukan untuk Blade atau Livewire. Halaman ada di `resources/js/pages`.
+
+- **Data** dikirim controller lewat `Inertia::render`, bukan diambil sendiri di halaman. `DataTable` memuat semua baris di browser. Kalau datanya ribuan, pakai `paginate()` di server dengan `Table` dan `Pagination`.
+- **Formulir** memakai `<Form>` atau `useForm` dari Inertia, dan divalidasi di server. Isi `errors` ditampilkan lewat `data-invalid`, `aria-invalid` dan `FieldError`. Matikan tombolnya selama `processing`.
+- **Tautan** memakai `Link` dari Inertia. Sebagai tombol: `buttonVariants()` di kelasnya. Di dalam komponen lain: `render={<Link href={…} />}` di React, `as-child` di Vue, `{#snippet child({ props })}<Link {...props}>` di Svelte.
+- **Alamat** diambil dari `@/routes` dan `@/actions` kalau proyeknya memakai Wayfinder, bukan ditulis tangan.
+- **Pesan berhasil:** starter kit sudah memasang `sonner`. Kirim dari controller dengan `Inertia::flash("toast", ["type" => "success", "message" => "…"])`, dan jangan memasang `toast` di sampingnya.
+- **Halaman baru** didaftarkan juga di menu, di `resources/js/components` pada file sidebar aplikasinya.
+
+Starter kit mengabaikan `.agents` dan `.claude` di git. Rekan satu tim menjalankan `npx -y oceancn@latest ai` sekali untuk mendapat panduan ini.
 
 ## Beda antar framework
 
@@ -214,12 +237,13 @@ Folder masih kosong? Buat proyeknya dulu, lalu `add`:
 | React | `npm create vite@latest . -- --template react-ts --no-interactive` |
 | Vue | `npm create vite@latest . -- --template vue-ts --no-interactive` |
 | Svelte | `npx -y sv create . --template minimal --types ts --no-add-ons --no-install` |
+| Laravel | `laravel new nama-proyek --react`, atau `--vue`, `--svelte` |
 
-Setelah itu `npm install`. Pakai React kalau orangnya tidak menyebut framework.
+Setelah itu `npm install`, lalu `add` seperti di atas. Pakai React kalau orangnya tidak menyebut framework.
 
 ## Sebelum selesai
 
-- Pemeriksaan tipe dan build proyek lolos.
+- Pemeriksaan tipe dan build proyek lolos. Di Laravel juga `npm run check:fix` dan `php artisan test`.
 - Tidak ada warna tetap, `asChild` di React, atau elemen buatan sendiri yang punya padanan.
 - Bisa dipakai dengan papan ketik, terbaca di mode gelap, dan muat di layar selebar 360 px.
 

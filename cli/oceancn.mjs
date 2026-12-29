@@ -3,8 +3,9 @@
 //   npx oceancn@latest add button
 // Published on npm as "oceancn". It has no dependencies: shadcn's own CLIs do the installing.
 import { spawn } from 'node:child_process'
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { adapt, isOld } from './adapt.mjs'
 
 const REGISTRY = (process.env.OCEANCN_REGISTRY_URL || 'https://raw.githubusercontent.com/oceanspacedev/oceancn/main/apps/docs/public/r').replace(/\/$/, '')
 const frameworks = {
@@ -61,7 +62,7 @@ const runners = {
 const [runner, ...runnerArgs] = runners[launcher]
 /** shadcn-svelte leaves Svelte to whoever installs it. Only yarn dlx has to be told. */
 const command = ([cli, ...args]) => [...runnerArgs, ...(runner === 'yarn' && cli === frameworks.svelte.cli ? ['-p', cli, '-p', 'svelte@5', 'shadcn-svelte'] : [cli]), ...args]
-const start = (args, question) => run(runner, command(args), question)
+const start = (args, question) => asOwnManager(() => run(runner, command(args), question))
 const byHand = (args) => [runner, ...command(args).filter((arg) => !['-y', '-q'].includes(arg))].join(' ')
 
 const packages = () => {
@@ -75,6 +76,26 @@ const manager = () =>
     firstOf(['pnpm-lock.yaml', 'yarn.lock', 'bun.lock', 'bun.lockb', 'package-lock.json'])
   ] ?? launcher
 
+/**
+ * Laravel ships a pnpm-workspace.yaml, also for those who use npm. shadcn's CLIs would switch such a project to pnpm,
+ * so they do not get to see it.
+ */
+async function asOwnManager(action) {
+  const file = at('pnpm-workspace.yaml')
+  const aside = `${file}.oceancn`
+  if (existsSync(aside) && !existsSync(file)) renameSync(aside, file) // left behind by a run that was cut off
+  if (manager() === 'pnpm' || !existsSync(file)) return action()
+  const finishFirst = () => {} // Ctrl+C ends the child process, then the file still goes back
+  process.on('SIGINT', finishFirst)
+  renameSync(file, aside)
+  try {
+    return await action()
+  } finally {
+    renameSync(aside, file)
+    process.off('SIGINT', finishFirst)
+  }
+}
+
 /** Not a plain `install`: pnpm and Yarn refuse to change the lockfile with that when CI is set, as `run` does. */
 const install = (names) => run(manager(), [manager() === 'npm' ? 'install' : 'add', '-D', ...names])
 
@@ -87,11 +108,14 @@ function runLocal(...args) {
 /** React has a file per component, Vue and Svelte a folder. */
 const isInstalled = (name, files) => files.some((file) => file.includes(`/${name}/`) || path.posix.basename(file).startsWith(`${name}.`))
 
+/** Laravel keeps its frontend in resources/, and its Vite plugin brings the @/ alias. */
+const isLaravel = () => Boolean(packages()['laravel-vite-plugin'])
+
 /** The project's own code, without what tools install or generate. */
 function sources(directory = '.', kind = /\.([jt]sx?|vue|svelte)$/) {
   return readdirSync(at(directory), { withFileTypes: true }).flatMap((entry) => {
     const file = path.posix.join(directory, entry.name)
-    if (entry.isDirectory()) return /^(\.|node_modules$|dist$|build$)/.test(entry.name) ? [] : sources(file, kind)
+    if (entry.isDirectory()) return /^(\.|(node_modules|dist|build|vendor|storage|public)$)/.test(entry.name) ? [] : sources(file, kind)
     return entry.isFile() && kind.test(entry.name) ? [file] : []
   })
 }
@@ -102,6 +126,10 @@ function detect(flags) {
   const installed = packages()
   const found = chosen.length ? chosen : Object.keys(frameworks).filter((id) => installed[id] || (id === 'vue' && installed.nuxt))
   if (found.length === 1) return found[0]
+  if (!found.length && existsSync(at('artisan')))
+    throw new Problem(
+      'Proyek Laravel ini belum memakai React, Vue atau Svelte.\n  Proyek baru: laravel new nama-proyek --react (atau --vue, --svelte)\n  Proyek lama: pasang Inertia dulu, lihat https://inertiajs.com',
+    )
   throw new Problem(
     found.length
       ? `Proyek ini memakai ${found.map((id) => frameworks[id].label).join(' dan ')}. Tambahkan salah satu: ${found.map((id) => `--${id}`).join(' atau ')}.`
@@ -117,9 +145,10 @@ async function prepareVite() {
   const pathFiles = typescript ? ['tsconfig.json', 'tsconfig.app.json'].filter((file) => existsSync(at(file))) : ['jsconfig.json']
   const contents = Object.fromEntries(pathFiles.map((file) => [file, existsSync(at(file)) ? read(file) : '{}\n']))
   const installed = packages()
+  const laravel = isLaravel()
   const needsTailwind = !installed.tailwindcss
   let source = read(config)
-  const needsAlias = !/["']@["']\s*:|tsconfigPaths/.test(source)
+  const needsAlias = !laravel && !/["']@["']\s*:|tsconfigPaths/.test(source)
   const needsPaths = pathFiles.filter((file) => !contents[file].includes('"@/*"')) // `create vue` has it in one of the two
   if (!needsTailwind && !needsAlias && !needsPaths.length) return
   console.log(`Menyiapkan ${[needsTailwind && 'Tailwind CSS', (needsAlias || needsPaths.length) && 'alias @/'].filter(Boolean).join(' dan ')}`)
@@ -135,9 +164,9 @@ async function prepareVite() {
     source = source.replace(/\bplugins:\s*\[/, (match) => `${match}tailwindcss(), `)
 
     const entry = firstOf(['src/main.tsx', 'src/main.ts', 'src/main.jsx', 'src/main.js'])
-    const css = entry && read(entry).match(/import\s+["'](\.[^"']+\.css)["']/)?.[1]
-    if (!css) throw manual('File CSS utama tidak ditemukan. Biasanya diimpor di src/main.')
-    const file = path.posix.join('src', css)
+    const imported = entry && read(entry).match(/import\s+["'](\.[^"']+\.css)["']/)?.[1]
+    const file = laravel ? firstOf(['resources/css/app.css']) : imported && path.posix.join('src', imported)
+    if (!file) throw manual(`File CSS utama tidak ditemukan. Biasanya ${laravel ? 'resources/css/app.css' : 'diimpor di src/main'}.`)
     const text = read(file)
     // The example page of `create vite` (new and old) and `create vue`. Its styles win from the theme: pale text, dark buttons.
     if (/--social-bg|rgba\(255, 255, 255, 0\.87\)|@import ["']\.\/base\.css["']/.test(text)) {
@@ -156,7 +185,7 @@ async function prepareVite() {
   }
   for (const file of needsPaths) {
     const text = contents[file]
-    const paths = '"paths": { "@/*": ["./src/*"] }'
+    const paths = `"paths": { "@/*": ["./${laravel ? 'resources/js' : 'src'}/*"] }`
     if (/"paths"\s*:/.test(text)) throw manual(`${file} sudah punya "paths" tanpa "@/*".`)
     const options = /("compilerOptions"\s*:\s*\{)(\s*\})?/
     edits[file] = options.test(text)
@@ -194,10 +223,9 @@ async function prepareKit() {
 
 /** shadcn-svelte asks for everything it is not told, so tell it everything. The folders are those of React and Vue. */
 function svelteOptions() {
-  const css = readdirSync(at('src'), { recursive: true })
-    .map((file) => path.posix.join('src', String(file).replaceAll('\\', '/')))
-    .find((file) => file.endsWith('.css') && /@import\s+["']tailwindcss["']/.test(read(file)))
-  if (!css) throw new Problem('File CSS yang mengimpor Tailwind tidak ditemukan di src.')
+  const folder = isLaravel() ? 'resources' : 'src'
+  const css = sources(folder, /\.css$/).find((file) => /@import\s+["']tailwindcss["']/.test(read(file)))
+  if (!css) throw new Problem(`File CSS yang mengimpor Tailwind tidak ditemukan di ${folder}.`)
   const alias = { components: '@/components', lib: '@/lib', utils: '@/lib/utils', hooks: '@/hooks', ui: '@/components/ui' }
   return ['--preset', 'nova', '--base-color', 'neutral', '--css', css, '--no-reinstall', ...Object.entries(alias).flatMap(([name, value]) => [`--${name}-alias`, value])]
 }
@@ -233,9 +261,9 @@ async function ai() {
 /** A component's examples and API, with this project's own import paths. */
 async function docs(id, names) {
   const aliases = existsSync(at('components.json')) ? JSON.parse(read('components.json')).aliases : {}
-  const ui = aliases.ui ?? (aliases.components ? `${aliases.components}/ui` : '@/components/ui')
+  const ui = uiAlias({ components: '@/components', ...aliases })
   const end = ui.startsWith('#') ? '/index.js' : '' // # imports need the full path
-  const files = sources()
+  const files = existsSync(at('components.json')) && hasTheme() ? sources() : [] // without the theme, what is there is not ours
   const pages = await Promise.all(names.map((name) => download(`${id}/docs/${name}.md`)))
   const written = pages.map((page) =>
     inOurWords(page)
@@ -263,10 +291,115 @@ async function setup(id) {
   if (!existsSync(at('components.json'))) throw new Problem(`shadcn belum siap. Jalankan "${byHand([frameworks[id].cli, 'init'])}", lalu ulangi perintah ini.`)
 }
 
-/** The theme goes in once. Later runs leave it alone, because people change its colors. */
-function hasTheme() {
+/** The project's main CSS file, if components.json names one that exists. */
+function mainCss() {
   const css = JSON.parse(read('components.json')).tailwind?.css
-  return Boolean(css && existsSync(at(css)) && read(css).includes('--color-recessed'))
+  return css && existsSync(at(css)) ? css : undefined
+}
+
+/** The theme goes in once. Later runs leave it alone, because people change its colors. */
+const hasTheme = () => Boolean(mainCss() && read(mainCss()).includes('--color-recessed'))
+
+/** The types that shadcn-svelte's own setup puts next to `cn`. */
+const svelteTypes = `
+export type WithoutChild<T> = T extends { child?: any } ? Omit<T, "child"> : T;
+export type WithoutChildren<T> = T extends { children?: any } ? Omit<T, "children"> : T;
+export type WithoutChildrenOrChild<T> = WithoutChildren<WithoutChild<T>>;
+export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & { ref?: U | null };
+`
+
+/**
+ * Adds what shadcn's setup brings nowadays. A starter kit or an older project has a components.json without it. Nothing
+ * warns about the missing CSS: a switch just never looks switched on.
+ */
+async function complete(id) {
+  const css = mainCss()
+  if (!css) return
+  const own = frameworks[id].cli.replace('@latest', '')
+  const text = read(css)
+  const missing = [
+    !/tw-animate-css|tailwindcss-animate/.test(text) && 'tw-animate-css',
+    !text.includes(`${own}/tailwind.css`) && !text.includes('@custom-variant data-open') && `${own}/tailwind.css`,
+  ].filter(Boolean)
+  const installed = packages()
+  const absent = missing.map((file) => file.split('/')[0]).filter((name) => !installed[name])
+  if (absent.length) await install(absent)
+  if (missing.length) {
+    const last = [...text.matchAll(/^@import .*$/gm)].at(-1)
+    const end = last ? last.index + last[0].length : 0
+    writeFileSync(at(css), `${text.slice(0, end)}${missing.map((file) => `\n@import "${file}";`).join('')}${last ? '' : '\n'}${text.slice(end)}`)
+  }
+  if (id !== 'svelte') return
+  const { utils = '@/lib/utils' } = JSON.parse(read('components.json')).aliases
+  const file = sources().find((file) => file.endsWith(`/${utils.replace(/\.js$/, '').split('/').slice(-2).join('/')}.ts`))
+  if (file && !read(file).includes('WithElementRef')) writeFileSync(at(file), `${read(file).trimEnd()}\n${svelteTypes}`)
+}
+
+const uiAlias = ({ ui, components }) => ui ?? `${components}/ui`
+
+/** The files of the components themselves, wherever this project keeps them. */
+function uiFiles() {
+  const folder = uiAlias(JSON.parse(read('components.json')).aliases).split('/').slice(-2).join('/')
+  return sources().filter((file) => file.includes(`/${folder}/`))
+}
+
+/**
+ * Removes the old version of a file that has another name now: DialogContent.svelte became dialog-content.svelte, and
+ * use-mobile.tsx became use-mobile.ts. On a Mac and on Windows button.svelte even lands in the old Button.svelte, and git
+ * keeps that name: the build on a Linux server would not find it.
+ */
+async function dropOldNames(id) {
+  const files = sources()
+  const ui = new Set(id === 'svelte' ? uiFiles().filter((file) => file.endsWith('.svelte')) : [])
+  for (const file of files) {
+    const name = path.posix.basename(file)
+    const newName = ui.has(file) ? name.replace(/[a-z](?=[A-Z])|[A-Z](?=[A-Z][a-z])/g, '$&-').toLowerCase() : name.replace(/^use-mobile\.tsx$/, 'use-mobile.ts')
+    const ours = path.posix.join(path.posix.dirname(file), newName)
+    if (ours === file) continue
+    if (files.includes(ours)) rmSync(at(file))
+    else if (existsSync(at(ours))) {
+      renameSync(at(file), at(ours))
+      await run('git', ['rm', '--cached', '--quiet', '--ignore-unmatch', '--', file]).catch(() => {}) // not every project uses git
+    }
+  }
+}
+
+/**
+ * In Laravel's React starter kit the Toaster itself listens for the messages that controllers send. Ours does not, so
+ * that part moves to a component of the app.
+ */
+const listensForFlash = () => uiFiles().some((file) => file.endsWith('/sonner.tsx') && read(file).includes('useFlashToast()'))
+const appToaster = (components) => `import { Toaster as Sonner } from '${components}/ui/sonner';
+import { useAppearance } from '@/hooks/use-appearance';
+import { useFlashToast } from '@/hooks/use-flash-toast';
+
+/** Shows the messages that controllers send with Inertia::flash('toast', …). */
+export function Toaster() {
+    const { appearance } = useAppearance();
+
+    useFlashToast();
+
+    return <Sonner theme={appearance} />;
+}
+`
+
+/** Changes the project's own pages to how our components are used. Returns what changed, and what still needs a hand. */
+function adaptPages(id, flash) {
+  const { utils, components } = JSON.parse(read('components.json')).aliases
+  const ui = uiFiles()
+  const pages = sources().filter((file) => !ui.includes(file))
+  if (flash) {
+    const folder = path.posix.dirname(path.posix.dirname(ui.find((file) => file.endsWith('/sonner.tsx'))))
+    writeFileSync(at(`${folder}/app-toaster.tsx`), appToaster(components))
+  }
+  const changed = pages.filter((file) => {
+    let text = adapt(id, read(file), utils)
+    if (flash) text = text.replace(/(import \{ Toaster \} from ["'][^"']*)\/ui\/sonner(["'])/, '$1/app-toaster$2')
+    if (text === read(file)) return false
+    writeFileSync(at(file), text)
+    return true
+  })
+  return { changed, left: pages.filter((file) => isOld(id, read(file))) }
 }
 
 /**
@@ -332,19 +465,46 @@ async function main() {
   if (!wanted.length) throw new Problem('Sebutkan komponennya, misalnya: add button')
   check(wanted, index)
 
+  const tailwind = packages().tailwindcss
+  if (/^\D*[0-3]\./.test(tailwind)) throw new Problem(`oceancn/ui membutuhkan Tailwind CSS 4, dan proyek ini memakai ${tailwind}. Naikkan dulu: npx @tailwindcss/upgrade`)
+
   const ownFont = usesGeist()
+  let old = [] // components of another style. Ours build on each other, so they would end up on top of these.
   if (!existsSync(at('components.json'))) await setup(id)
+  else {
+    if (!hasTheme()) old = index.filter((name) => isInstalled(name, uiFiles()))
+    if (old.length && !flags.has('--overwrite')) {
+      const again = [runner, ...runnerArgs, 'oceancn@latest', ...args, '--overwrite'].join(' ')
+      throw new Problem(
+        `Proyek ini sudah punya ${old.length} komponen shadcn dengan gaya lain: ${old.join(', ')}.\nTampilan dan cara pakainya berbeda dari oceancn/ui, jadi semuanya diganti sekaligus dan halaman yang memakainya ikut disesuaikan.\nPerubahan Anda sendiri di komponen itu ikut terganti.\n\nSimpan dulu pekerjaan Anda di git, lalu jalankan:\n  ${again}`,
+      )
+    }
+    await complete(id)
+  }
+  const flash = old.length > 0 && listensForFlash()
   const theme = hasTheme() ? [] : ['theme']
   console.log(`Memasang ${[...(theme.length ? ['tema'] : []), ...(flags.has('--all') ? ['semua komponen'] : wanted)].join(', ')}`)
-  const kept = await add(id, [...new Set([...theme, ...wanted])], flags.has('--overwrite'))
-  const { css } = JSON.parse(read('components.json')).tailwind ?? {}
-  if (!ownFont && css && existsSync(at(css)) && geist.test(read(css))) writeFileSync(at(css), read(css).replace(geist, '').trimStart())
+  if (old.length) console.log(`Mengganti ${old.length} komponen lama`)
+  const kept = await add(id, [...new Set([...theme, ...wanted, ...old])], flags.has('--overwrite'))
+  const css = mainCss()
+  if (!ownFont && css && geist.test(read(css))) writeFileSync(at(css), read(css).replace(geist, '').trimStart())
+  if (old.length) {
+    await dropOldNames(id)
+    const { changed, left } = adaptPages(id, flash)
+    const list = (title, files) => files.length && console.log(`\n${title}:\n${files.map((file) => `  ${file}`).join('\n')}`)
+    list('Halaman yang ikut disesuaikan', changed)
+    list('Masih memakai cara lama (asChild), sesuaikan sendiri', left)
+    const { scripts = {} } = JSON.parse(read('package.json'))
+    const checks = ['types:check', 'type-check', 'typecheck', 'check'].find((name) => scripts[name])
+    const format = ['check:fix', 'format'].find((name) => scripts[name])
+    if (checks) console.log(`\nPeriksa hasilnya:\n${[format, checks].filter(Boolean).map((name) => `  ${manager()} run ${name}`).join('\n')}`)
+  }
   // Together with the theme, so only once: whoever deletes the guide does not get it back.
   const guided = theme.length > 0 && !guides.some((file) => existsSync(at(file))) && (await writeGuide().then(() => true, () => false))
   if (kept.length) console.log(`\nDibiarkan karena sudah Anda ubah atau versinya lama:\n${kept.map((file) => `  ${file}`).join('\n')}\nTambahkan --overwrite untuk menggantinya dengan versi terbaru.`)
 
   const { aliases } = JSON.parse(read('components.json'))
-  const folder = `${aliases.ui ?? `${aliases.components}/ui`}/${wanted.length === 1 ? wanted[0] : '<komponen>'}`
+  const folder = `${uiAlias(aliases)}/${wanted.length === 1 ? wanted[0] : '<komponen>'}`
   console.log(`\nSelesai. Impor dari "${folder}${folder.startsWith('#') ? '/index.js' : ''}".`) // # imports need the full path
   if (guided) console.log(`Panduan untuk AI ikut dipasang di ${guides.map((file) => file.split('/')[0]).join(' dan ')}. Sekarang cukup minta, misalnya: "Buatkan halaman daftar pelanggan".`)
 }

@@ -23,7 +23,8 @@
     "oceancn": "oceancn.mjs"
   },
   "files": [
-    "oceancn.mjs"
+    "oceancn.mjs",
+    "adapt.mjs"
   ],
   "engines": {
     "node": ">=22.12.0"

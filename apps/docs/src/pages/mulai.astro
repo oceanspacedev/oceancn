@@ -6,6 +6,7 @@ import FrameworkCode from "../components/FrameworkCode.astro"
 import PageHeader from "../components/PageHeader.astro"
 import Base from "../layouts/Base.astro"
 import { frameworks, link, prompt } from "../lib/frameworks"
+import { Code } from "../site/code"
 import { PerFrameworkTable } from "../site/tables"
 
 const usage = {
@@ -13,6 +14,7 @@ const usage = {
   vue: `<script setup lang="ts">\nimport { Button } from "@/components/ui/button"\n</script>\n\n<template>\n  <Button>Simpan</Button>\n</template>`,
   svelte: `<script lang="ts">\n  import { Button } from "@/components/ui/button"\n</script>\n\n<Button>Simpan</Button>`,
 }
+const laravel = ["laravel new nama-proyek --vue", "cd nama-proyek", "npx oceancn@latest add button --overwrite"]
 const theme = `:root {\n  --primary: oklch(55% 0.18 160); /* warna tombol utama */\n  --radius: 0.75rem; /* sudut yang lebih bulat */\n}`
 const differences = [
   { what: "Kelas CSS", react: "className", vue: "class", svelte: "class" },
@@ -26,13 +28,14 @@ const contents = [
   { id: "pasang", title: "1. Pasang" },
   { id: "pakai", title: "2. Pakai" },
   { id: "ubah", title: "3. Ubah tampilannya" },
+  { id: "laravel", title: "Laravel" },
   { id: "beda", title: "Beda antar framework" },
 ]
 const h2 = "scroll-mt-20 text-xl font-semibold tracking-tight"
 const code = "bg-recessed rounded-sm px-1 py-0.5 font-mono text-[13px]"
 ---
 
-<Base title="Mulai" description="Memasang dan memakai oceancn/ui di proyek React, Vue atau Svelte.">
+<Base title="Mulai" description="Memasang dan memakai oceancn/ui di proyek React, Vue, Svelte atau Laravel.">
   <PageHeader title="Mulai" description="Satu perintah untuk React, Vue dan Svelte. Kodenya masuk ke proyek Anda dan bebas diubah." />
   <div class="grid grid-cols-1 gap-16 px-4 py-10 sm:px-8 lg:px-12 xl:grid-cols-[minmax(0,1fr)_13rem]">
     <div class="grid max-w-3xl min-w-0 grid-cols-1 content-start gap-14">
@@ -41,8 +44,9 @@ const code = "bg-recessed rounded-sm px-1 py-0.5 font-mono text-[13px]"
         <p>Tempel prompt ini di AI yang Anda pakai, atau pilih package manager dan jalankan perintahnya sendiri di folder proyek. Framework-nya dikenali sendiri, dan yang belum ada ikut disiapkan: Tailwind CSS, alias <code class={code}>@</code>, shadcn dan tema.</p>
         <Command add={["button"]} {prompt} />
         <p>
-          Butuh beberapa sekaligus? Tulis namanya berderet, misalnya <code class={code}>add button card dialog</code>. Sudah memakai shadcn?
-          Perintah yang sama menambahkan komponen di samping yang sudah ada, dan berkas yang pernah Anda ubah tidak ditimpa.
+          Butuh beberapa sekaligus? Tulis namanya berderet, misalnya <code class={code}>add button card dialog</code>. Komponen
+          yang pernah Anda ubah tidak ditimpa. Sudah memakai shadcn dengan gaya lain? Keduanya tidak dicampur, jadi perintah ini
+          menawarkan untuk mengganti semuanya sekaligus, beserta halaman yang memakainya.
         </p>
         <p>
           Memakai AI? Setelah pemasangan pertama, ia sudah tahu komponen dan aturannya.
@@ -64,6 +68,17 @@ const code = "bg-recessed rounded-sm px-1 py-0.5 font-mono text-[13px]"
           Daftarnya ada di <a href={link("/fondasi")} class="text-link underline underline-offset-4">Fondasi</a>.
         </p>
         <CodeBox code={theme} lang="css" />
+      </section>
+
+      <section class="grid grid-cols-1 gap-4">
+        <h2 id="laravel" class={h2}>Laravel</h2>
+        <p>Berlaku untuk starter kit React, Vue dan Svelte.</p>
+        <Code lines={laravel.map((line) => [{ content: line }])} wrap />
+        <p>
+          Starter kit membawa komponen shadcn dengan gaya lain. <code class={code}>--overwrite</code> cukup sekali: semua komponennya diganti,
+          dan halaman bawaannya ikut disesuaikan, dari halaman masuk sampai pengaturan. Tanpa starter kit, pasang Inertia dengan React,
+          Vue atau Svelte dulu. Blade dan Livewire tidak didukung.
+        </p>
       </section>
 
       <section class="grid grid-cols-1 gap-4">

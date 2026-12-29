@@ -41,4 +41,12 @@ bunx oceancn@latest add button
 
 Framework-nya dikenali sendiri. Yang belum ada ikut disiapkan: Tailwind CSS, alias `@/`, shadcn dan tema.
 
+## Laravel
+
+Untuk starter kit React, Vue dan Svelte, tambahkan `--overwrite` pada pemasangan pertama. Semua komponen bawaannya diganti, dan halamannya ikut disesuaikan:
+
+```bash
+npx oceancn@latest add button --overwrite
+```
+
 Cara pakai dan contohnya ada di [github.com/oceanspacedev/oceancn](https://github.com/oceanspacedev/oceancn).

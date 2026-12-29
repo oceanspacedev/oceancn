@@ -19,7 +19,7 @@ Pakai oceancn/ui untuk semua tampilan di proyek ini. Jalankan `npx -y oceancn@la
 
 Setelah itu cukup minta, misalnya "Buatkan halaman daftar pelanggan" atau "Ubah halaman pesanan yang lama supaya memakai oceancn/ui". AI-nya sudah tahu komponen yang ada, contoh kodenya untuk framework Anda, dan [aturan mainnya](skills/oceancn/SKILL.md). Berlaku untuk proyek yang sudah berjalan maupun folder kosong.
 
-Panduannya tersimpan di `.agents/skills/oceancn` dan `.claude/skills/oceancn`. Simpan di Git supaya AI teman satu tim ikut tahu.
+Panduannya tersimpan di `.agents/skills/oceancn` dan `.claude/skills/oceancn`. Simpan di Git supaya AI teman satu tim ikut tahu. Starter kit Laravel mengabaikan kedua folder itu di Git, jadi di sana tiap orang menjalankan `npx oceancn@latest ai` sekali.
 
 ## Pakai sendiri
 
@@ -56,7 +56,27 @@ Itu saja. Perintahnya mengenali framework Anda dan menyiapkan yang belum ada: Ta
 
 Komponen yang sudah Anda ubah tidak ditimpa, kecuali dengan `--overwrite`.
 
-Perlu [Node](https://nodejs.org) 22.12 atau lebih baru, atau [Bun](https://bun.sh). Penyiapan otomatis Tailwind dan alias berlaku untuk proyek Vite dan SvelteKit. Untuk Next.js, Nuxt dan lainnya, siapkan Tailwind CSS 4 lebih dulu.
+Perlu [Node](https://nodejs.org) 22.12 atau lebih baru, atau [Bun](https://bun.sh). Penyiapan otomatis Tailwind dan alias berlaku untuk proyek Vite, SvelteKit dan Laravel. Untuk Next.js, Nuxt dan lainnya, siapkan Tailwind CSS 4 lebih dulu.
+
+### Laravel
+
+Berlaku untuk [starter kit](https://laravel.com/docs/starter-kits) React, Vue dan Svelte:
+
+```bash
+laravel new nama-proyek --vue
+cd nama-proyek
+npx oceancn@latest add button --overwrite
+```
+
+Starter kit membawa komponen shadcn dengan gaya lain. `--overwrite` mengganti semuanya sekaligus dan menyesuaikan halaman bawaannya: masuk, daftar, dashboard dan pengaturan. Setelah itu `add` dipakai seperti biasa.
+
+Memakai Laravel tanpa starter kit? Pasang [Inertia](https://inertiajs.com) dengan React, Vue atau Svelte, lalu jalankan `add` tanpa `--overwrite`. Blade dan Livewire tidak didukung.
+
+### Sudah memakai shadcn
+
+Tampilan dan cara pakai komponen lamanya berbeda, jadi keduanya tidak dicampur. `add` berhenti sebelum mengubah apa pun dan menampilkan perintah untuk mengganti semuanya sekaligus. Simpan dulu pekerjaan Anda di Git, karena perubahan Anda sendiri di komponen lama ikut terganti.
+
+Perlu Tailwind CSS 4. Proyek dengan versi 3 dinaikkan dulu dengan `npx @tailwindcss/upgrade`.
 
 ### Beda antar framework
 

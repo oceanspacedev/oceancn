@@ -29,7 +29,7 @@ const code = "bg-recessed rounded-sm px-1 py-0.5 font-mono text-[13px]"
         <h2 id="mulai" class={h2}>1. Tempel sekali</h2>
         <p>Di Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI, atau AI lain yang bisa menjalankan perintah di proyek Anda.</p>
         <Code lines={[[{ content: prompt }]]} wrap />
-        <p>Berlaku untuk React, Vue dan Svelte. Proyek yang sudah berjalan diadaptasi, dan folder kosong dibuatkan proyek baru.</p>
+        <p>Berlaku untuk React, Vue dan Svelte, juga di Laravel. Proyek yang sudah berjalan diadaptasi, dan folder kosong dibuatkan proyek baru.</p>
       </section>
 
       <section class="grid grid-cols-1 gap-4">
@@ -56,7 +56,8 @@ const code = "bg-recessed rounded-sm px-1 py-0.5 font-mono text-[13px]"
           contoh dan API untuk framework proyek Anda.
         </p>
         <p>
-          Simpan panduan ini di Git supaya AI teman satu tim ikut tahu. Aturan khusus proyek Anda tulis di <code class={code}>AGENTS.md</code>
+          Simpan panduan ini di Git supaya AI teman satu tim ikut tahu. Starter kit Laravel mengabaikan kedua folder itu, jadi di sana tiap
+          orang menjalankan <code class={code}>npx oceancn@latest ai</code> sekali. Aturan khusus proyek Anda tulis di <code class={code}>AGENTS.md</code>
           atau <code class={code}>CLAUDE.md</code>, karena panduannya diganti saat diperbarui dengan <code class={code}>oceancn ai</code>.
         </p>
       </section>
